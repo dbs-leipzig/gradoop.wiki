@@ -3,7 +3,7 @@
 * [Apache Flink](https://flink.apache.org/)
 
 ## Setup
-The easiest way to use [gradoop](http://www.gradoop.org/) is to add one of the following the maven dependencies to your project.
+The easiest way to use [gradoop](http://www.gradoop.org/) is to add one of the following maven dependencies to your project.
 
 Stable:
 ```
