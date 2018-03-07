@@ -1,4 +1,3 @@
-## Gradoop DataSources
 This section provides an overview of gradoop specific data sources.
 
 ### GraphDataSource
