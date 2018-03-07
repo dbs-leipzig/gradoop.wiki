@@ -1,0 +1,209 @@
+## Gradoop DataSources
+This section provides an overview of gradoop specific data sources.
+
+### GraphDataSource
+A DataSource to transform an external graph into a LogicalGraph without lineage information stored at the resulting EPGM graph. The external graph needs to be represented by a data set of the generalized classes ImportVertex<K> and ImportEdge<K>, while K defines the external identifier type.
+
+**GraphDataSource example**
+```java
+Map<String, Object> propertiesBob = Maps.newHashMap();
+propertiesBob.put("name", "Bob");
+propertiesBob.put("age", 24);
+
+String bobId = "myOwnDomainSpecificIdForBob";
+String aliceId = "myOwnDomainSpecificIdForAlice";
+
+DataSet<ImportVertex<String>> importVertices = env.fromElements(
+        new ImportVertex<>(bobId, "Person", Properties.createFromMap(propertiesBob)),
+        new ImportVertex<>(aliceId, "Person", Properties.createFromMap(propertiesAlice))
+    );
+
+DataSet<ImportEdge<String>> importEdges = env.fromElements(
+        new ImportEdge<>("myOwnEdgeId1", bobId, aliceId, "friendsWith"),
+        new ImportEdge<>("myOwnEdgeId2", aliceId, bobId, "friendsWith")
+    );
+
+GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, config);
+```
+
+### EdgeListDataSource
+A DataSource to create a LogicalGraph from an edge list file. Paths can be local (`file://`) or HDFS (`hdfs://`).
+
+**EdgeListDataSource example**
+```java
+DataSource dataSource = new EdgeListDataSource("/path/to/edgelist", ",", config);
+```
+
+**Example edgelist file**\
+This example denotes two edges between three vertices: `2-->0-->1`
+```
+0,1
+2,0
+```
+
+### VertexLabeledEdgeListDataSource
+A special case of a *EdgeListDataSource*. A DataSource to create a LogicalGraph from an edge list file while vertices are annotated with a string label/value. Paths can be local (`file://`) or HDFS (`hdfs://`).
+
+**VertexLabeledEdgeListDataSource example**
+```java
+DataSource dataSource = new VertexLabeledEdgeListDataSource("/path/to/edgelist", " ", "lang", config);
+```
+In this example, the token separator is a single space and the property key for storing the vertex value is named with *lang*.
+
+**Example vertex labeled edgelist file**\
+This example denotes two edges between three vertices: `FR-->EN-->ZH`
+
+```
+0 EN 1 ZH
+2 FR 0 EN
+```
+
+### HBaseDataSource
+A DataSource to create an EPGM instance from a HBase source.
+
+**HBaseDataSource example**
+```java
+HBaseEPGMStore<GraphHead, Vertex, Edge> epgmStore = createEmptyEPGMStore(getExecutionEnvironment());
+
+// load a social graph
+List<PersistentVertex<Edge>> vertices = Lists.newArrayList(getSocialPersistentVertices());
+List<PersistentEdge<Vertex>> edges = Lists.newArrayList(getSocialPersistentEdges());
+List<PersistentGraphHead> graphHeads = Lists.newArrayList(getSocialPersistentGraphHeads());
+
+// write social graph to HBase
+for (PersistentGraphHead g : graphHeads) { epgmStore.writeGraphHead(g); }
+for (PersistentVertex<Edge> v : vertices) { epgmStore.writeVertex(v); }
+for (PersistentEdge<Vertex> e : edges) { epgmStore.writeEdge(e); }
+epgmStore.flush();
+
+// read social graph from HBase via EPGMDatabase
+GraphCollection collection = new HBaseDataSource(epgmStore, config).getGraphCollection();
+```
+
+### CSVDataSource
+A DataSource to create an EPGM instance from CSV files. It expects files separated by vertices, edges and metadata in the following directory structure:
+
+```
+ csvRoot
+   |- vertices.csv # all vertex data
+   |- edges.csv    # all edge data
+   |- metadata.csv # metadata for all data contained in the graph
+```
+
+**CSVDataSource example**
+```java
+DataSource dataSource = new CSVDataSource("/path/to/csv/input", config);
+```
+Each line of the *vertices.csv* should contain an vertex identifier (12 Byte), a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
+
+**Example vertices.csv**
+```
+000000000000000000000000;A;foo|42|13.37
+000000000000000000000001;A;bar|23|19.84
+000000000000000000000002;B;1234|true|0.123
+000000000000000000000003;B;5678|false|4.123
+000000000000000000000004;B;2342||19.84
+```
+Each line of the *edges.csv* should contain an edge identifier (12 Byte), the source vertex identifier, the target vertex identifier, a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
+
+**Example edges.csv**
+```
+000000000000000000000000;000000000000000000000000;000000000000000000000001;a;1234|13.37
+000000000000000000000002;000000000000000000000001;000000000000000000000002;b;3141
+000000000000000000000004;000000000000000000000004;000000000000000000000000;a;|19.84
+000000000000000000000005;000000000000000000000004;000000000000000000000000;b;
+```
+Each line of the *metadata.csv* should contain the label and a comma separated list of (property-label,type) tuples to define the data type of the properties of the edges and vertices.
+
+**Example metadata.csv**
+```
+A;a:string,b:int,c:float
+B;a:long,b:boolean,c:double
+a;a:int,b:float
+b;a:long
+```
+
+### IndexedCSVDataSource
+A DataSource to create an EPGM instance from CSV files indexed by label. It expects files separated by label, e.g. in the following directory structure:
+```
+ csvRoot
+   |- Person.csv     # contains all vertices with label 'Person'
+   |- University.csv # contains all vertices with label 'University'
+   |- knows.csv      # contains all edges with label 'knows'
+   |- studyAy.csv    # contains all edges with label 'studyAt'
+   |- metadata.csv   # Meta data for all data contained in the graph
+```
+The structure of the files and the call of the constructor are equal to *CSVDataSource*.
+
+### JSONDataSource
+A DataSource to create an EPGM instance from JSON files: one for vertex declaration, one for edge declaration and one for the graph declaration. Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in the classes [JSONToGraphHead](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToGraphHead.java), [JSONToVertex](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToVertex.java), [JSONToEdge](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToEdge.java).
+
+**JSONDataSource example**
+```java
+String graphFile = "/path/to/graphs.json";
+String vertexFile = "/path/to/nodes.json";
+String edgeFile = "/path/to/edges.json";
+
+DataSource dataSource = new JSONDataSource(graphFile, vertexFile, edgeFile, config);
+```
+
+**Example nodes.json**
+```
+{"id":"000000000000000000000000","data":{"name":"Dave","gender":"m","city":"Dresden","age":40},"meta":{"label":"Person","graphs":["000000000000000002000000","000000000000000002000001","000000000000000002000002"]}}
+{"id":"000000000000000000000001","data":{"name":"Hadoop"},"meta":{"label":"Tag","graphs":[]}}
+```
+This example denotes two vertices *Person* and *Tag* with different properties. The first one is part of three graphs while the second one has no affiliation to a graph.
+
+### TLFDataSource
+A DataSource to create an EPGM instance from a TLF file. See [The vertex-transitive TLF-planar graphs](https://doi.org/10.1016/j.disc.2008.07.011) for further details about TLF. Paths can be local (file://) or HDFS (hdfs://). The exact format is documented in [TLFFileFormat](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/tlf/functions/TLFFileFormat.java).
+
+**TLFDataSource example**
+```java
+DataSource dataSource = new TLFDataSource("/path/to/file.tlf", config);
+```
+
+**Example file.tlf (with comments)**
+```
+t # 0	// graph head with graph id 0
+v 0 A	// vertex with id 0 and label A
+v 1 B
+e 0 1 a //edge with source id 0, target id 1 and edge label a
+e 0 1 b
+t # 1
+v 0 A
+v 1 B
+e 0 1 a
+e 1 0 b
+```
+
+### FlinkAsciiGraphLoader
+Used the [AsciiGraphLoader](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-common/src/main/java/org/gradoop/common/util/AsciiGraphLoader.java) to generate instances of LogicalGraph and GraphCollection from *Graph Definition Language GDL* (see [GDL on GitHub](https://github.com/s1ck/gdl)). The GDL data can be load from string or file.
+
+**FlinkAsciiGraphLoader example**
+```java
+// create a sample graph
+String graph = "g1:graph[" +
+        "(p1:Person {name: \"Bob\", age: 24})-[:friendsWith]->" +
+        "(p2:Person{name: \"Alice\", age: 30})-[:friendsWith]->(p1)" +
+        "(p2)-[:friendsWith]->(p3:Person {name: \"Jacob\", age: 27})-[:friendsWith]->(p2) " +
+        "(p3)-[:friendsWith]->(p4:Person{name: \"Marc\", age: 40})-[:friendsWith]->(p3) " +
+        "(p4)-[:friendsWith]->(p5:Person{name: \"Sara\", age: 33})-[:friendsWith]->(p4) " +
+        "(c1:Company {name: \"Acme Corp\"}) " +
+        "(c2:Company {name: \"Globex Inc.\"}) " +
+        "(p2)-[:worksAt]->(c1) " +
+        "(p4)-[:worksAt]->(c1) " +
+        "(p5)-[:worksAt]->(c1) " +
+        "(p1)-[:worksAt]->(c2) " +
+        "(p3)-[:worksAt]->(c2) " + "] " +
+        "g2:graph[" +
+        "(p4)-[:friendsWith]->(p6:Person {name: \"Paul\", age: 37})-[:friendsWith]->(p4) " +
+        "(p6)-[:friendsWith]->(p7:Person {name: \"Mike\", age: 23})-[:friendsWith]->(p6) " +
+        "(p8:Person {name: \"Jil\", age: 32})-[:friendsWith]->(p7)-[:friendsWith]->(p8) " +
+        "(p6)-[:worksAt]->(c2) " +
+        "(p7)-[:worksAt]->(c2) " +
+        "(p8)-[:worksAt]->(c1) " + "]";
+
+FlinkAsciiGraphLoader loader = new FlinkAsciiGraphLoader(config);
+loader.initDatabaseFromString(graph);
+GraphCollection c1 = loader.getGraphCollectionByVariables("g1", "g2");
+```
