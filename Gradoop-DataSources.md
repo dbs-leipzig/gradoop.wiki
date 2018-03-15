@@ -58,25 +58,18 @@ This example denotes two edges between three vertices: `FR-->EN-->ZH`
 ```
 
 ### HBaseDataSource
-A DataSource to create an EPGM instance from a HBase source.
+A DataSource to create an EPGM instance from a HBase source. By default, graphs are stored in three tables: `graph_heads`, `vertices` and `edges`. See [HBaseDataSink](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks#hbasedatasink) for an example of the table structures.
 
 **HBaseDataSource example**
 ```java
-HBaseEPGMStore<GraphHead, Vertex, Edge> epgmStore = createEmptyEPGMStore(getExecutionEnvironment());
-
-// load a social graph
-List<PersistentVertex<Edge>> vertices = Lists.newArrayList(getSocialPersistentVertices());
-List<PersistentEdge<Vertex>> edges = Lists.newArrayList(getSocialPersistentEdges());
-List<PersistentGraphHead> graphHeads = Lists.newArrayList(getSocialPersistentGraphHeads());
-
-// write social graph to HBase
-for (PersistentGraphHead g : graphHeads) { epgmStore.writeGraphHead(g); }
-for (PersistentVertex<Edge> v : vertices) { epgmStore.writeVertex(v); }
-for (PersistentEdge<Vertex> e : edges) { epgmStore.writeEdge(e); }
-epgmStore.flush();
-
-// read social graph from HBase via EPGMDatabase
-GraphCollection collection = new HBaseDataSource(epgmStore, config).getGraphCollection();
+// create hbase and gradoop-hbase configuration
+Configuration hBaseConfiguration = HBaseConfiguration.create();
+GradoopHBaseConfig<GraphHead, Vertex, Edge> gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
+// get the EPGM store
+HBaseEPGMStore<GraphHead, Vertex, Edge> store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, GradoopHBaseConfig.getDefaultConfig(env));
+// get GraphCollection from DataSource
+HBaseDataSource hBaseDataSource = new HBaseDataSource(store, cfg);
+GraphCollection collection = hBaseDataSource.getGraphCollection();
 ```
 
 ### CSVDataSource
