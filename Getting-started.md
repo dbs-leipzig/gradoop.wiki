@@ -58,7 +58,7 @@ In the following examples we will work with a rather simple graph, so each opera
 
 As you can see, there are two types of vertices in our graph collection: _Person_ and _Company_. There are also two types of edges: _friend_, denoting that a given _Person_ is friends with another, and _worksAt_, a relation between a _Person_ and a _Company_. In the Extended Property Graph Model (EPGM), these types are called _labels_.
 
-![example graph](https://github.com/aehm03/gradoopquickstart/images/example-graph.png)
+![example graph](https://github.com/aehm03/gradoopquickstart/blob/master/images/example-graph.png)
 
 Each _Person_ has two characteristics a name and and an age, while our companies only have a name as a property. These key-value pairs are the _properties_ of a graph element. Note that there is no schema involved that forces a certain type of graph element to have specific values. E.g. there could be a third company vertex which also holds information about the size of the company or a person with no key-value pair age. 
  
@@ -104,7 +104,7 @@ overlap.writeTo(sink2);
 ```
 To review and validate the results we use the `DOTDataSink` to write the result graphs in the `dot` format which can be compiled into an image with [Graphviz](https://www.graphviz.org). 
 
-![overlap graph](https://github.com/aehm03/gradoopquickstart/images/overlap.png)
+![overlap graph](https://github.com/aehm03/gradoopquickstart/blob/master/images/overlap.png)
 
 The overlap graphs contains all elements that are present in both logical graphs. The fact that even Marcs work relation with Acme Corp. is not part of the overlap may come as a surprise since both vertices are present. However, notice the respective edge was only defined in g1. The remaining set operators combination, exclusion and equality are straightforward to understand from here. You can try them out and observe the results with the method given above. 
 
@@ -129,7 +129,7 @@ components.writeTo(sink3);
 
 Using the datasink again, we can validate our results.
 
-![workspace graph](https://github.com/aehm03/gradoopquickstart/images/workspace.png)
+![workspace graph](https://github.com/aehm03/gradoopquickstart/blob/master/images/workspace.png)
 
 
 Congratulations, you solved your first graph processing problem with gradoop. 
