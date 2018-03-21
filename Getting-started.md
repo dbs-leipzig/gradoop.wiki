@@ -54,7 +54,7 @@ In any case you also need Apache Flink (version 1.3.1.):
 Now you are able to run your gradoop application.
 
 ### Creating an example graph
-In the following examples we will work with a rather simple graph, so each operation and its results can easily be understood and visualized. Consider the following graph collections that consists of three logical graphs, describing two groups of friends.
+In the following examples we will work with a rather simple graph, so each operation and its results can easily be understood and visualized. Consider the following graph collections that consists of two logical graphs, describing two groups of friends.
 
 As you can see, there are two types of vertices in our graph collection: _Person_ and _Company_. There are also two types of edges: _friend_, denoting that a given _Person_ is friends with another, and _worksAt_, a relation between a _Person_ and a _Company_. In the Extended Property Graph Model (EPGM), these types are called _labels_.
 
@@ -91,7 +91,7 @@ String graph = "g1:graph[" +
   "(p8)-[:worksAt]->(c1) " + "]";
 ```
 Note that the edges of Type friend in our example are undirected, to model this property we have to use two mirrored directed edges. You can find detailed information about GDL on [github](https://github.com/s1ck/gdl). GDL is *not* an input format for large scale graphs (as it generates a graph/collection single threaded) and real world data won't be available in this format. However, it is useful to build and evaluate examples like this on they fly and to familiarize  with the gradoop operators. For the import of real and/or large data sets, the [CSV](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/csv/CSVDataSource.java) 
-and [JSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/JSONDataSource.java) data sources are more suitable. You can also check out the [tutorial]() on data import.
+and [JSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/JSONDataSource.java) data sources are more suitable. You can also check out the [DataSources wiki page](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources).
 
 ### Graph Operators
 With the overlap operator we can find all elements that are contained in both our logical graphs:
