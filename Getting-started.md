@@ -56,7 +56,7 @@ Now you are able to run your gradoop application.
 ### Creating an example graph
 In the following examples we will work with a rather simple graph, so each operation and its results can easily be understood and visualized. Consider the following graph collections that consists of two logical graphs, describing two groups of friends.
 
-As you can see, there are two types of vertices in our graph collection: _Person_ and _Company_. There are also two types of edges: _friendWith_, denoting that a given _Person_ is friends with another, and _worksAt_, a relation between a _Person_ and a _Company_. In the Extended Property Graph Model (EPGM), these types are called _labels_.
+As you can see, there are two types of vertices in our graph collection: _Person_ and _Company_. There are also two types of edges: _friendsWith_, denoting that a given _Person_ is friends with another, and _worksAt_, a relation between a _Person_ and a _Company_. In the Extended Property Graph Model (EPGM), these types are called _labels_.
 
 ![example graph](https://github.com/aehm03/gradoopquickstart/blob/master/images/example-graph.png)
 
