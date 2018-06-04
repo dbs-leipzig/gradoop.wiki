@@ -1,7 +1,7 @@
 This section provides an overview of gradoop specific data sources.
 
 ### GraphDataSource
-A DataSource to transform an external graph into a LogicalGraph without lineage information stored at the resulting EPGM graph. The external graph needs to be represented by a data set of the generalized classes ImportVertex<K> and ImportEdge<K>, while K defines the external identifier type.
+A DataSource to transform an external graph into a LogicalGraph with or without lineage information stored at the resulting EPGM graph. The external graph needs to be represented by a data set of the generalized classes ImportVertex<K> and ImportEdge<K>, while K defines the external identifier type.
 
 **GraphDataSource example**
 ```java
@@ -23,6 +23,10 @@ DataSet<ImportEdge<String>> importEdges = env.fromElements(
     );
 
 GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, config);
+```
+To store the lineage identifier in a property, use the respective constructor:
+```
+GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, "myID", config);
 ```
 
 ### EdgeListDataSource
