@@ -25,8 +25,8 @@ DataSet<ImportEdge<String>> importEdges = env.fromElements(
 GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, config);
 ```
 To store the lineage identifier in a property, use the respective constructor:
-```
-GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, "myID", config);
+```java
+... new GraphDataSource(importVertices, importEdges, "myID", config);
 ```
 
 ### EdgeListDataSource
