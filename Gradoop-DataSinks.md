@@ -111,7 +111,7 @@ jsonDataSink.write(dataSource.getGraphCollection(), true);
 ### CSVDataSink
 A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`).
 
-**JSONDataSink example**
+**CSVDataSink example**
 ```java
 LogicalGraph logicalGraph = ...
 DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", config);
@@ -119,7 +119,7 @@ csvDataSink.write(logicalGraph, true);
 ```
  If a metadata file already exists, it can be reused.
 
-**JSONDataSink example (with existing metadata file)**
+**CSVDataSink example (with existing metadata file)**
 ```java
 LogicalGraph logicalGraph = ...
 DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", "/path/to/metadata.csv" config);
