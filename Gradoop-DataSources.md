@@ -18,8 +18,8 @@ DataSet<ImportVertex<String>> importVertices = env.fromElements(
     );
 
 DataSet<ImportEdge<String>> importEdges = env.fromElements(
-        new ImportEdge<>("myOwnEdgeId1", bobId, aliceId, "friendsWith"),
-        new ImportEdge<>("myOwnEdgeId2", aliceId, bobId, "friendsWith")
+        new ImportEdge<>("myOwnEdgeId1", bobId, aliceId, "friendsWith", Properties.createFromMap(propertiesEdge1)),
+        new ImportEdge<>("myOwnEdgeId2", aliceId, bobId, "friendsWith", Properties.createFromMap(propertiesEdge2))
     );
 
 GraphDataSource<String> graphDataSource = new GraphDataSource(importVertices, importEdges, config);
