@@ -85,6 +85,14 @@ store.flush();
 store.close();
 ```
 
+### AccumuloDataSink
+Writes an EPGM representation of a graph or a graph collection to a [Apache Accumulo®](https://accumulo.apache.org/) store. By default, graphs are stored in three tables: `graph`, `vertex` and `edge`.
+
+**AccumuloDataSink example**
+```java
+tbd
+```
+
 ### TLFDataSink
 Writes an EPGM representation into one TLF file. See [The vertex-transitive TLF-planar graphs](https://doi.org/10.1016/j.disc.2008.07.011) for further details about TLF. Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in [TLFFileFormat](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/tlf/functions/TLFFileFormat.java).
 
