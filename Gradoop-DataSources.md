@@ -1,6 +1,21 @@
 This section provides an overview of gradoop specific data sources.
 
-### GraphDataSource
+| Gradoop Data Sources | 
+|------------|
+| [GraphDataSource](#GraphDataSource) |
+| [EdgeListDataSource](#EdgeListDataSource) |
+| [VertexLabeledEdgeListDataSource](#VertexLabeledEdgeListDataSource) |
+| [HBaseDataSource](#HBaseDataSource) |
+| [AccumuloDataSource](#AccumuloDataSource) |
+| [CSVDataSource](#CSVDataSource) |
+| [IndexedCSVDataSource](#IndexedCSVDataSource) |
+| [JSONDataSource](#JSONDataSource) |
+| [TLFDataSource](#TLFDataSource) |
+| [FlinkAsciiGraphLoader](#FlinkAsciiGraphLoader) |
+
+***
+
+### <a name="GraphDataSource"></a>GraphDataSource
 A DataSource to transform an external graph into a LogicalGraph with or without lineage information stored at the resulting EPGM graph. The external graph needs to be represented by a data set of the generalized classes ImportVertex<K> and ImportEdge<K>, while K defines the external identifier type.
 
 **GraphDataSource example**
@@ -29,7 +44,9 @@ To store the lineage identifier in a property, use the respective constructor:
 ... new GraphDataSource(importVertices, importEdges, "myID", config);
 ```
 
-### EdgeListDataSource
+***
+
+### <a name="EdgeListDataSource"></a>EdgeListDataSource
 A DataSource to create a LogicalGraph from an edge list file. Paths can be local (`file://`) or HDFS (`hdfs://`).
 
 **EdgeListDataSource example**
@@ -44,7 +61,9 @@ This example denotes two edges between three vertices: `2-->0-->1`
 2,0
 ```
 
-### VertexLabeledEdgeListDataSource
+***
+
+### <a name="VertexLabeledEdgeListDataSource"></a>VertexLabeledEdgeListDataSource
 A special case of a *EdgeListDataSource*. A DataSource to create a LogicalGraph from an edge list file while vertices are annotated with a string label/value. Paths can be local (`file://`) or HDFS (`hdfs://`).
 
 **VertexLabeledEdgeListDataSource example**
@@ -61,7 +80,9 @@ This example denotes two edges between three vertices: `FR-->EN-->ZH`
 2 FR 0 EN
 ```
 
-### HBaseDataSource
+***
+
+### <a name="HBaseDataSource"></a>HBaseDataSource
 A DataSource to create an EPGM instance from a HBase source. By default, graphs are stored in three tables: `graph_heads`, `vertices` and `edges`. See [HBaseDataSink](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks#hbasedatasink) for an example of the table structures.
 
 **HBaseDataSource example**
@@ -76,7 +97,19 @@ HBaseDataSource hBaseDataSource = new HBaseDataSource(store, cfg);
 GraphCollection collection = hBaseDataSource.getGraphCollection();
 ```
 
-### CSVDataSource
+***
+
+### <a name="AccumuloDataSource"></a>AccumuloDataSource
+A DataSource to create an EPGM instance from a [Apache Accumulo®](https://accumulo.apache.org/) store. By default, graphs are stored in three tables: `graph`, `vertex` and `edge`. See [AccumuloDataSink](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks#AccumuloDataSink) for an example of the table structures.
+
+**AccumuloDataSource example**
+```java
+tbd.
+```
+
+***
+
+### <a name="CSVDataSource"></a>CSVDataSource
 A DataSource to create an EPGM instance from CSV files. It expects files separated by vertices, edges and metadata in the following directory structure:
 
 ```
@@ -119,7 +152,9 @@ a;a:int,b:float
 b;a:long
 ```
 
-### IndexedCSVDataSource
+***
+
+### <a name="IndexedCSVDataSource"></a>IndexedCSVDataSource
 A DataSource to create an EPGM instance from CSV files indexed by label. It expects files separated by label, e.g. in the following directory structure:
 ```
  csvRoot
@@ -129,9 +164,11 @@ A DataSource to create an EPGM instance from CSV files indexed by label. It expe
    |- studyAy.csv    # contains all edges with label 'studyAt'
    |- metadata.csv   # Meta data for all data contained in the graph
 ```
-The structure of the files and the call of the constructor are equal to *CSVDataSource*.
+The structure of the files and the call of the constructor are equal to [CSVDataSource](#CSVDataSource).
 
-### JSONDataSource
+***
+
+### <a name="JSONDataSource"></a>JSONDataSource
 A DataSource to create an EPGM instance from JSON files: one for vertex declaration, one for edge declaration and one for the graph declaration. Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in the classes [JSONToGraphHead](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToGraphHead.java), [JSONToVertex](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToVertex.java), [JSONToEdge](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToEdge.java).
 
 **JSONDataSource example**
@@ -150,7 +187,9 @@ DataSource dataSource = new JSONDataSource(graphFile, vertexFile, edgeFile, conf
 ```
 This example denotes two vertices *Person* and *Tag* with different properties. The first one is part of three graphs while the second one has no affiliation to a graph.
 
-### TLFDataSource
+***
+
+### <a name="TLFDataSource"></a>TLFDataSource
 A DataSource to create an EPGM instance from a TLF file. See [The vertex-transitive TLF-planar graphs](https://doi.org/10.1016/j.disc.2008.07.011) for further details about TLF. Paths can be local (file://) or HDFS (hdfs://). The exact format is documented in [TLFFileFormat](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/tlf/functions/TLFFileFormat.java).
 
 **TLFDataSource example**
@@ -172,7 +211,9 @@ e 0 1 a
 e 1 0 b
 ```
 
-### FlinkAsciiGraphLoader
+***
+
+### <a name="FlinkAsciiGraphLoader"></a>FlinkAsciiGraphLoader
 Used the [AsciiGraphLoader](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-common/src/main/java/org/gradoop/common/util/AsciiGraphLoader.java) to generate instances of LogicalGraph and GraphCollection from *Graph Definition Language GDL* (see [GDL on GitHub](https://github.com/s1ck/gdl)). The GDL data can be load from string or file.
 
 **FlinkAsciiGraphLoader example**
