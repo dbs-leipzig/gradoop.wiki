@@ -1,6 +1,17 @@
 This section provides an overview of gradoop specific data sinks.
+    
+| Gradoop Data Sinks | 
+|------------|
+| [DOTDataSink](#DOTDataSink) |
+| [HBaseDataSink](#HBaseDataSink) |
+| [AccumuloDataSink](#AccumuloDataSink) |
+| [TLFDataSink](#TLFDataSink) |
+| [JSONDataSink](#JSONDataSink) |
+| [CSVDataSink](#CSVDataSink) |
 
-### DOTDataSink
+***
+
+### <a name="DOTDataSink"></a>DOTDataSink
 Writes an EPGM representation into one DOT file. For more information see [the Wikipedia article of DOT](https://en.wikipedia.org/wiki/DOT_(graph_description_language)). The Path can be local (`file://`) or HDFS (`hdfs://`). The format is documented at [DOTFileFormat](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/dot/functions/DOTFileFormat.java).
 
 **DOTDataSink example**
@@ -24,7 +35,9 @@ digraph 0
 }
 ```
 
-### HBaseDataSink
+***
+
+### <a name="HBaseDataSink"></a>HBaseDataSink
 Converts runtime representation of EPGM elements into persistent representations and writes them to HBase. By default, graphs are stored in three tables: `graph_heads`, `vertices` and `edges`. The following example shows the result of inserting the graph below (represented as GDL) in a HBase database.
 
 **Example graph as GDL**
@@ -85,7 +98,9 @@ store.flush();
 store.close();
 ```
 
-### AccumuloDataSink
+***
+
+### <a name="AccumuloDataSink"></a>AccumuloDataSink
 Writes an EPGM representation of a graph or a graph collection to a [Apache Accumulo®](https://accumulo.apache.org/) store. By default, graphs are stored in three tables: `graph`, `vertex` and `edge`.
 
 **AccumuloDataSink example**
@@ -93,7 +108,9 @@ Writes an EPGM representation of a graph or a graph collection to a [Apache Accu
 tbd
 ```
 
-### TLFDataSink
+***
+
+### <a name="TLFDataSink"></a>TLFDataSink
 Writes an EPGM representation into one TLF file. See [The vertex-transitive TLF-planar graphs](https://doi.org/10.1016/j.disc.2008.07.011) for further details about TLF. Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in [TLFFileFormat](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/tlf/functions/TLFFileFormat.java).
 
 **TLFDataSink example**
@@ -103,7 +120,9 @@ DataSink dataSink = new TLFDataSink("/path/to/out.tlf", config);
 dataSink.write(dataSource.getGraphCollection(), true);
 ```
 
-### JSONDataSink
+***
+
+### <a name="JSONDataSink"></a>JSONDataSink
 Write an EPGM representation into three separate JSON files: one for vertex declaration, one for edge declaration and one for the graph declaration.Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in the classes [GraphHeadToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/GraphHeadToJSON.java), [VertexToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/VertexToJSON.java), [EdgeToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/EdgeToJSON.java).
 
 **JSONDataSink example**
@@ -116,8 +135,10 @@ DataSink jsonDataSink = new JSONDataSink(graphFile, vertexFile, edgeFile, config
 jsonDataSink.write(dataSource.getGraphCollection(), true);
 ```
 
-### CSVDataSink
-A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`).
+***
+
+### <a name="CSVDataSink"></a>CSVDataSink
+A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`). Three *.csv files will be created in the specified directory: `edges.csv`, `vertices.csv` and `metadata.csv`. Graph collections are not supported by this Sink at the moment.
 
 **CSVDataSink example**
 ```java
