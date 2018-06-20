@@ -19,6 +19,6 @@
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
 [examples]: https://github.com/dbs-leipzig/gradoop/wiki/Examples
 [model]: https://github.com/dbs-leipzig/gradoop/wiki/Data-Model
-[sources]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
+[sources]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
 [operators]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Operators
