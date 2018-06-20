@@ -13,7 +13,12 @@
 * [Gradoop Data Sources][sources]
 * [Gradoop Data Sinks][sinks]
 
-**[Graph Operators][operators]**
+**Graph Operators**
+* [Unary Logical Graph Operators][unarylogicalgraphoperators]
+* Binary Logical Graph Operators
+* Unary Graph Collection Operators
+* Binary Graph Collection Operators
+* Auxiliary Operators
 
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
@@ -21,4 +26,4 @@
 [model]: https://github.com/dbs-leipzig/gradoop/wiki/Data-Model
 [sources]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
-[operators]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Operators
+[unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
