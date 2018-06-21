@@ -10,7 +10,7 @@ This section provides an overview of unary graph to graph operators, which consu
 
 ***
 
-## Aggregation
+## <a name="Aggregation"></a>Aggregation
 
 In General, aggregation operators are used to combine *N* values into a single one.  
 In the case of Gradoop, they are used to reduce some kind of information that is contained in a graph down to a single value.  
@@ -36,7 +36,7 @@ Now we could use the aggregate function to get some more insights into the infor
 For example, we could be interested in the sum of all the persons ages:
 
 ```java
-// Given we have the graph g1 from the quickstart, we can aggregate the age values and output the result
+// Given the graph g1 from quickstart, we can aggregate the age values and output the result
 SumVertexProperty sumPropertyAge = new SumVertexProperty("age");
 LogicalGraph sumOfPropertyAge = g1.aggregate(sumPropertyAge);
 
@@ -46,24 +46,24 @@ sumOfPropertyAge.writeTo(sink);
 
 ***
 
-## Matching
+## <a name="Matching"></a>Matching
 
 tbd.
 
 ***
 
-## Transformation
+## <a name="Transformation"></a>Transformation
 
 tbd.
 
 ***
 
-## Grouping
+## <a name="Grouping"></a>Grouping
 
 tbd.
 
 ***
 
-## Subgraph
+## <a name="Subgraph"></a>Subgraph
 
 tbd.
