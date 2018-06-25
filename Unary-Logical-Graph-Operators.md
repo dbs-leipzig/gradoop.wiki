@@ -91,4 +91,43 @@ tbd.
 
 ## <a name="Subgraph"></a>Subgraph
 
-tbd.
+A subgraph is a logical graph which contains only vertices and edges that fulfill a given vertex and/or edge predicate. The associated operators are implemented as functions that can be called on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) instance.
+
+There are five different execution strategies that can be applied to the `.subgraph()` operator:
+
+Strategy | Description 
+---------|-------------
+`Subgraph.Strategy.BOTH` | Applies both filter functions on the input vertex and edge data set. This is the standard strategy of the `.subgraph()` function. Note, that this operator does not verify the consistency of the resulting graph.
+`Subgraph.Strategy.BOTH_VERIFIED` | Applies both filter functions on the input vertex and edge data set. In addition, this strategy verifies the consistency of the output graph.
+`Subgraph.Strategy.VERTEX_INDUCED` | Only applies the vertex filter function and adds the incident edges connecting those vertices via a join. This strategy is applied by the `.vertexInducedSubgraph()` function.
+`Subgraph.Strategy.EDGE_INDUCED` | Only applies the edge filter function and computes the connecting vertices. This strategy is applied by the `.edgeInducedSubgraph()` function.
+`Subgraph.Strategy.EDGE_INDUCED_PROJECT_FIRST` | Only applies the edge filter function and computes the resulting vertices via: `DISTINCT((π_source(E) U π_target(E))) \|><\| V`
+
+### Subgraph example
+
+The following code shows examples of the different subgraph functions:
+
+```java
+// Apply vertex and edge filter to the given graph n1 from quickstart
+LogicalGraph subgraph = n1
+    .subgraph(
+        v -> v.getLabel().equals("Person") || v.getLabel().equals("Company"), 
+        e -> e.getLabel().equals("worksAt")
+    );
+
+// Apply vertex and edge filter with verifying the consistency (no "Company" vertices included)
+LogicalGraph verifiedSubgraph = n1
+    .subgraph(
+        v -> v.getLabel().equals("Person") || v.getLabel().equals("Company"), 
+        e -> e.getLabel().equals("friendsWith"),
+        Subgraph.Strategy.BOTH_VERIFIED
+    );
+
+// Apply only a vertex filter function
+LogicalGraph vertexInduced = n1
+    .vertexInducedSubgraph(v -> v.hasProperty("age"));
+
+// Apply only a edge filter function
+LogicalGraph edgeInduced = n1
+    .edgeInducedSubgraph(e -> e.getLabel().equals("worksAt"));
+```
