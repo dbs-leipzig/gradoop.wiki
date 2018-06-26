@@ -62,10 +62,10 @@ LogicalGraph meanAgeAggregation =
 The resulting graph should have the following structure:
 ```java
 n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
-  (p1:Person {name: \"Bob\", age: 24})-[:friendsWith]->(p2:Person{name: \"Alice\", age: 30})-[:friendsWith]->(p1)
-  (p2)-[:friendsWith]->(p3:Person {name: \"Jacob\", age: 27})-[:friendsWith]->(p2)
-  (p3)-[:friendsWith]->(p4:Person{name: \"Marc\", age: 40})-[:friendsWith]->(p3)
-  (p4)-[:friendsWith]->(p5:Person{name: \"Sara\", age: 33})-[:friendsWith]->(p4)
+  (p1:Person {name: "Bob", age: 24})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
+  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 27})-[:friendsWith]->(p2)
+  (p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40})-[:friendsWith]->(p3)
+  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 33})-[:friendsWith]->(p4)
 ]
 ```
 
