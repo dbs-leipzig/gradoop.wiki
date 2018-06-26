@@ -91,9 +91,7 @@ tbd.
 
 ## <a name="Subgraph"></a>Subgraph
 
-A subgraph is a logical graph which contains only vertices and edges that fulfill a given vertex and/or edge predicate. The associated operators are implemented as functions that can be called on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) instance.
-
-There are five different execution strategies that can be applied to the `.subgraph()` operator:
+A subgraph is a logical graph which contains only vertices and edges that fulfill a given vertex and/or edge predicate. The associated operators are implemented as functions `.subgraph()`, `.vertexInducedSubgraph()` and `.edgeInducedSubgraph()` that can be called on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) instance. The former allows one of five available execution strategies to be defined, which are listed in the table below.
 
 Strategy | Description 
 ---------|-------------
@@ -103,6 +101,25 @@ Strategy | Description
 `Subgraph.Strategy.EDGE_INDUCED` | Only applies the edge filter function and computes the connecting vertices. This strategy is applied by the `.edgeInducedSubgraph()` function.
 `Subgraph.Strategy.EDGE_INDUCED_PROJECT_FIRST` | Only applies the edge filter function and computes the resulting vertices via: `DISTINCT((π_source(E) U π_target(E))) \|><\| V`
 
+Frequently used filter expressions are predefined in Gradoop. The following table gives an overview of them and defines whether they can be used as filters for vertices (V) or edges (E) or both.
+
+Predefined Filter | Applicable for | Description 
+---------|-------|------
+`True<>()` | V,E | Filter function represents logical true.
+`False<>()` | V,E | Filter function represents logical false.
+`LabelIsIn<>(String... labels)` | V,E | Filter function to check if an EPGM element's label is in the defined white list.
+`ByLabel<>(String label)` | V,E | Filter function to check if an EPGM element's label is equal to the defined one.
+`BySameId<>(GradoopId id)` | V,E | Filters elements if their identifier is equal to the given identifier.
+`ByDifferentId<>(GradoopId id)` | V,E | Filters elements if their identifier is not equal to the given identifier.
+`ByTargetId<>(GradoopId id)` | E | Filters edges having the specified target vertex id.
+`BySourceId<>(GradoopId id)` | E | Filters edges having the specified source vertex id.
+`ByProperty<>(Property prop)`<br>`ByProperty<>(String key)`<br>`ByProperty<>(String key, PropertyValue value)`| V,E | Filter function to check if an EPGM element has a property with the specified key or key value combination. 
+`InNoGraph<>()` | V,E | This filter returns true, if the element has not graph ids.
+`InGraph<>(GradoopId graphId)` | V,E | This filter returns true, if the element is contained in a graph specified by its id.
+`InAnyGraph<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in any of a set of given graphs.
+`InAllGraphs<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in all of a set of given graphs.
+`VertexRandomFilter<>(float sampleSize, long randomSeed)` | V | Creates a random value for each vertex and filters those that are below a given threshold.
+
 ### Subgraph example
 
 The following code shows examples of the different subgraph functions:
@@ -111,23 +128,23 @@ The following code shows examples of the different subgraph functions:
 // Apply vertex and edge filter to the given graph n1 from quickstart
 LogicalGraph subgraph = n1
     .subgraph(
-        v -> v.getLabel().equals("Person") || v.getLabel().equals("Company"), 
-        e -> e.getLabel().equals("worksAt")
+        new LabelIsIn<>("Person", "Company"), 
+        new ByLabel<>("worksAt")
     );
 
 // Apply vertex and edge filter with verifying the consistency (no "Company" vertices included)
 LogicalGraph verifiedSubgraph = n1
     .subgraph(
-        v -> v.getLabel().equals("Person") || v.getLabel().equals("Company"), 
-        e -> e.getLabel().equals("friendsWith"),
+        new LabelIsIn<>("Person", "Company"), 
+        new ByLabel<>("friendsWith")
         Subgraph.Strategy.BOTH_VERIFIED
     );
 
 // Apply only a vertex filter function
 LogicalGraph vertexInduced = n1
-    .vertexInducedSubgraph(v -> v.hasProperty("age"));
+    .vertexInducedSubgraph(new ByProperty<>("age"));
 
 // Apply only a edge filter function
 LogicalGraph edgeInduced = n1
-    .edgeInducedSubgraph(e -> e.getLabel().equals("worksAt"));
+    .edgeInducedSubgraph(new BySourceId<>(myGradoopId));
 ```
