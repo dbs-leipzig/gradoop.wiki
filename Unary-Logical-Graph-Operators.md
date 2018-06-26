@@ -77,9 +77,52 @@ tbd.
 
 ***
 
-## <a name="Transformation"></a>Transformation
+## <a name="Transformation"></a>Transformation (WIP)
 
-tbd.
+By using the a transformation operation on a `LogicalGraph`, one alter some element of a given graph.
+This alteration can either effect the graph-head, edges or vertices.
+One could also think of a Gradoop transformation as a modification to a `LogicalGraph`.
+A modification, that transforms an EPGM elements data, but not its identity.
+
+The following transformation functions are defined as methods for the `LogicalGraph` class:
+
+Function | Expects
+---------|--------
+transform | graphHeadTransformationFunction, vertexTransformationFunction, edgeTransformationFunction
+transformGraphHead | graphHeadTransformationFunction
+transformVertices | vertexTransformationFunction
+transformEdges | edgeTransformationFunction
+
+### Transformation example
+
+Consider the social graph from the quickstart example.
+Suppose every Person from the graph g1 attended the same university.
+We could add this new information to the graph like this:
+
+```java
+TransformationFunction<Vertex> addPropertyUni = new TransformationFunction<Vertex>() {
+      @Override
+      public Vertex apply(Vertex vertex, Vertex el1) {
+        vertex.setProperty("university", "Leipzig University");
+        return vertex;
+      }
+    };
+
+LogicalGraph n1WithUni = n1
+  .subgraph(v -> v.getLabel().equals("Person"), e -> true)
+  .transformVertices(addPropertyUni);
+```
+
+The result graph should have the following structure
+
+```java
+g1:graph[
+	(p1:Person {name: "Bob", age: 24, university: "Unversity Leipzig"})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
+  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 27, university: "Unversity Leipzig"})-[:friendsWith]->(p2)
+ 	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40, university: "Unversity Leipzig"})-[:friendsWith]->(p3)
+  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 33, university: "Unversity Leipzig"})-[:friendsWith]->(p4)
+]
+```
 
 ***
 
