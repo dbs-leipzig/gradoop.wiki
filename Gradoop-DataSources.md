@@ -89,9 +89,9 @@ A DataSource to create an EPGM instance from a HBase source. By default, graphs 
 ```java
 // create hbase and gradoop-hbase configuration
 Configuration hBaseConfiguration = HBaseConfiguration.create();
-GradoopHBaseConfig<GraphHead, Vertex, Edge> gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
+GradoopHBaseConfig gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
 // get the EPGM store
-HBaseEPGMStore<GraphHead, Vertex, Edge> store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, GradoopHBaseConfig.getDefaultConfig(env));
+HBaseEPGMStore store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, GradoopHBaseConfig.getDefaultConfig(env));
 // get GraphCollection from DataSource
 HBaseDataSource hBaseDataSource = new HBaseDataSource(store, cfg);
 GraphCollection collection = hBaseDataSource.getGraphCollection();
@@ -103,8 +103,23 @@ GraphCollection collection = hBaseDataSource.getGraphCollection();
 A DataSource to create an EPGM instance from a [Apache Accumulo®](https://accumulo.apache.org/) store. By default, graphs are stored in three tables: `graph`, `vertex` and `edge`. See [AccumuloDataSink](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks#AccumuloDataSink) for an example of the table structures.
 
 **AccumuloDataSource example**
+
 ```java
-tbd.
+// flink execution env
+ExecutionEnvironment env = ExecutionEnvironment.createLocalEnvironment();
+// create gradoop accumulo configuration
+GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)  
+  .set(GGradoopAccumuloConfig.ACCUMULO_USER, {user})
+  .set(GGradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
+  .set(GGradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
+  .set(GGradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
+  .set(GGradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
+// create store
+AccumuloStore graphStore = new AccumuloStore(config);
+// create dataSource
+AccumuloDataSource dataSource = new AccumuloDataSource(graphStore);
+
+GraphCollection collection = dataSource.getGraphCollection();
 ```
 
 ***
