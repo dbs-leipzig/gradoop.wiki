@@ -88,9 +88,9 @@ The single edge is stored at `edges` table, including columns to reference to th
 GraphCollection graphCollection = ...
 // create hbase and gradoop-hbase configuration
 Configuration hBaseConfiguration = HBaseConfiguration.create();
-GradoopHBaseConfig<GraphHead, Vertex, Edge> gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
+GradoopHBaseConfig gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
 // get the EPGM store
-HBaseEPGMStore<GraphHead, Vertex, Edge> store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, gradoopConfig);
+HBaseEPGMStore store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, gradoopConfig);
 // create the HBaseDataSink and write the GraphCollection
 DataSink sink = new HBaseDataSink(store, config);
 sink.write(graphCollection, true);
