@@ -105,7 +105,21 @@ Writes an EPGM representation of a graph or a graph collection to a [Apache Accu
 
 **AccumuloDataSink example**
 ```java
-tbd
+// flink execution env
+ExecutionEnvironment env = ExecutionEnvironment.createLocalEnvironment();
+// create gradoop accumulo configuration
+GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)  
+  .set(GGradoopAccumuloConfig.ACCUMULO_USER, {user})
+  .set(GGradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
+  .set(GGradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
+  .set(GGradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
+  .set(GGradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
+// create store
+AccumuloStore graphStore = new AccumuloStore(config);
+// create sink
+AccumuloDataSink dataSink = new AccumuloDataSink(graphStore);
+
+dataSink.write(someOtherSource.getGraphCollection(), true);
 ```
 
 ***
