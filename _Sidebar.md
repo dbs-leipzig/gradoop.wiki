@@ -22,7 +22,7 @@
 
 **Gradoop Store**
 * Store API
-* Gradoop Accumulo Store
+* [Gradoop Accumulo Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Accumulo-Store)
 * Gradoop HBase Store
 
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
