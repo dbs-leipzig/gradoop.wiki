@@ -79,10 +79,9 @@ tbd.
 
 ## <a name="Transformation"></a>Transformation (WIP)
 
-By using the a transformation operation on a `LogicalGraph`, one alter some element of a given graph.
-This alteration can either effect the graph-head, edges or vertices.
-One could also think of a Gradoop transformation as a modification to a `LogicalGraph`.
-A modification, that transforms an EPGM elements data, but not its identity.
+By using the a transformation operation on a `LogicalGraph`, one can alter elements of a given graph.
+This alteration can either affect the graph-head, edges or vertices.
+One could also think of a Gradoop transformation as a modification to a `LogicalGraph` that changes an EPGM elements data, but not its identity or the topological structure of the graph.
 
 The following transformation functions are defined as methods for the `LogicalGraph` class:
 
