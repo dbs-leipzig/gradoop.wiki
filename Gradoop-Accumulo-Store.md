@@ -6,19 +6,37 @@
 
 With this adapter implementation you can use Apache Accumulo as DataSource or DataSink for your graph data.
 
+## Using gradoop accumulo
+
+Compile gradoop accumulo with `mvn clean install -DskipTest=true`. Copy `gradoop-accumulo/target/gradoop-accumulo-<ver>.jar` into your client lib.
+
+Or you can simply use maven pom as below:
+
+```
+<!-- Maven Gradoop Accumulo -->
+<dependency>
+    <groupId>org.gradoop</groupId>
+    <artifactId>gradoop-accumulo</artifactId>
+    <version>${gradoop.version}</version>
+</dependency>
+```
+
 ## Adding a Accumulo Runtime Iterator
-Run the instructions below to build your accumulo runtime iterator:
+
+Before using gradoop accumulo, you must put `gradoop-accumulo-iterator.jar` into your accumulo runtime library.
+
+Run the instructions below to build your accumulo runtime library:
 
 ```
 cd gradoop-store/gradoop-accumulo && mvn clean install
 ```
 
-Then copy `gradoop-accumulo/target/iterator/*.jar` to your accumulo runtime lib path
+Then copy `gradoop-accumulo/target/iterator/*.jar` to your accumulo runtime library path
 (local filesystem or `hdfs`).
 
 If you use a native external lib , just copy it to `$ACCUMULO_HOME/lib/ext`.
 
-For more details about accumulo, please visit [Apache Accumulo](https://accumulo.apache.org/).
+For more details about accumulo's iterator setting, please visit [Apache Accumulo Manual](https://accumulo.apache.org/1.9/accumulo_user_manual.html#_iterators).
 
 ## Creation of an Accumulo based Graph-store
 
