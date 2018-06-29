@@ -8,7 +8,7 @@ With this adapter implementation you can use Apache Accumulo as DataSource or Da
 
 ## Using gradoop accumulo
 
-Compile gradoop accumulo with `mvn clean install -DskipTest=true`. Copy `gradoop-accumulo/target/gradoop-accumulo-<ver>.jar` into your client lib.
+Compile gradoop accumulo with `mvn clean install -DskipTests=true`. Copy `gradoop-accumulo/target/gradoop-accumulo-<ver>.jar` into your client lib.
 
 Or you can simply use maven pom as below:
 
