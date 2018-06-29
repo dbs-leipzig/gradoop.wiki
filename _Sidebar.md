@@ -20,6 +20,11 @@
 * Binary Graph Collection Operators
 * Auxiliary Operators
 
+**Gradoop Store**
+* Store API
+* Gradoop Accumulo Store
+* Gradoop HBase Store
+
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
 [examples]: https://github.com/dbs-leipzig/gradoop/wiki/Examples
