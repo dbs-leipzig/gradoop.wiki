@@ -59,7 +59,7 @@ LogicalGraph meanAgeAggregation =
       }
     });
 ```
-The resulting graph should have the following structure:
+The resulting graph has have the following structure:
 ```java
 n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
   (p1:Person {name: "Bob", age: 24})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
@@ -115,7 +115,7 @@ LogicalGraph n1WithUni = n1
   .transformVertices(addPropertyUni);
 ```
 
-The resulting graph should have the following structure
+The resulting graph has the following structure:
 
 ```java
 g1:graph[
