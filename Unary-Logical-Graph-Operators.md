@@ -77,25 +77,28 @@ tbd.
 
 ***
 
-## <a name="Transformation"></a>Transformation (WIP)
+## <a name="Transformation"></a>Transformation
 
-By using the a transformation operation on a `LogicalGraph`, one can alter elements of a given graph.
+By using the transformation operation on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java), one can alter elements of a given graph.
 This alteration can either affect the graph-head, edges or vertices.
-One could also think of a Gradoop transformation as a modification to a `LogicalGraph` that changes an EPGM elements data, but not its identity or the topological structure of the graph.
+One could also think of a Gradoop transformation as a modification to a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that changes an EPGM elements data, but not its identity or the topological structure of the graph.
+
+Every transformation method of the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) expects a [`TransformationFunction`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/TransformationFunction.java) as input. This interface defines a method called `apply`.
+The method takes the current version of the element and a copy of that element as input. The copy is initialized with the current structural information (i.e. identifiers, graph membership, source / target identifiers). The implementation is able to transform the element by either updating the current version and returning it or by adding necessary information to the new entity and returning it.
 
 The following transformation functions are defined as methods for the `LogicalGraph` class:
 
-Function | Expects
----------|--------
-transform | graphHeadTransformationFunction, vertexTransformationFunction, edgeTransformationFunction
-transformGraphHead | graphHeadTransformationFunction
-transformVertices | vertexTransformationFunction
-transformEdges | edgeTransformationFunction
+Function | Description | Expects
+---------|-------------|--------
+`transform` | Transforms the elements of the logical graph using the given transformation functions. | `TransformationFunction<GraphHead>`, `TransformationFunction<Vertex>`, `TransformationFunction<Edge>`
+`transformGraphHead` | Transforms the graph head of the logical graph using the given transformation function. | `TransformationFunction<GraphHead>`
+`transformVertices` | Transforms the vertices of the logical graph using the given transformation function. | `TransformationFunction<Vertex>`
+`transformEdges` | Transforms the edges of the logical graph using the given transformation function. | `TransformationFunction<Edge>`
 
 ### Transformation example
 
-Consider the social graph from the quickstart example.
-Suppose every Person from the graph g1 attended the same university.
+Consider the social graph from the [quickstart](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started) example.
+Suppose every person from the graph g1 attended the same university.
 We could add this new information to the graph like this:
 
 ```java
@@ -112,14 +115,14 @@ LogicalGraph n1WithUni = n1
   .transformVertices(addPropertyUni);
 ```
 
-The result graph should have the following structure
+The resulting graph should have the following structure
 
 ```java
 g1:graph[
-	(p1:Person {name: "Bob", age: 24, university: "Unversity Leipzig"})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
-  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 27, university: "Unversity Leipzig"})-[:friendsWith]->(p2)
- 	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40, university: "Unversity Leipzig"})-[:friendsWith]->(p3)
-  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 33, university: "Unversity Leipzig"})-[:friendsWith]->(p4)
+	(p1:Person {name: "Bob", age: 24, university: "University Leipzig"})-[:friendsWith]->(p2:Person{name: "Alice", age: 30, university: "University Leipzig"})-[:friendsWith]->(p1)
+  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 27, university: "University Leipzig"})-[:friendsWith]->(p2)
+ 	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40, university: "University Leipzig"})-[:friendsWith]->(p3)
+  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 33, university: "University Leipzig"})-[:friendsWith]->(p4)
 ]
 ```
 
