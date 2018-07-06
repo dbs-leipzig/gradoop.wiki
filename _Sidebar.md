@@ -25,6 +25,8 @@
 * [Gradoop Accumulo Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Accumulo-Store)
 * Gradoop HBase Store
 
+**[Changelog][changelog]**
+
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
 [examples]: https://github.com/dbs-leipzig/gradoop/wiki/Examples
@@ -32,3 +34,4 @@
 [sources]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
 [unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
+[changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
