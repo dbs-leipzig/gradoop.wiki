@@ -157,14 +157,14 @@ Each line of the *edges.csv* should contain an edge identifier (12 Byte), the so
 000000000000000000000004;000000000000000000000004;000000000000000000000000;a;|19.84
 000000000000000000000005;000000000000000000000004;000000000000000000000000;b;
 ```
-Each line of the *metadata.csv* should contain the label and a comma separated list of (property-label,type) tuples to define the data type of the properties of the edges and vertices.
+Each line of the *metadata.csv* should contain the entity type, label and a comma separated list of (property-label,type) tuples to define the data type of the properties of the edges and vertices.
 
 **Example metadata.csv**
 ```
-A;a:string,b:int,c:float
-B;a:long,b:boolean,c:double
-a;a:int,b:float
-b;a:long
+v;A;a:string,b:int,c:float
+v;B;a:long,b:boolean,c:double
+e;a;a:int,b:float
+e;b;a:long
 ```
 
 ***
