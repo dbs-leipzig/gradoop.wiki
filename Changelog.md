@@ -5,6 +5,7 @@
 * IndexedCSVDataSink added
 * Added Gradoop-Store module with Apache Accumulo and HBase support
 * Added Store Api with manual predicate pushdown (for Accumulo DataSource)
+* First Sampling Algorithms
 
 ### Version 0.3.3
 --
