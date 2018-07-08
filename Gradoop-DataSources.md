@@ -109,11 +109,11 @@ A DataSource to create an EPGM instance from a [Apache Accumulo®](https://accum
 ExecutionEnvironment env = ExecutionEnvironment.createLocalEnvironment();
 // create gradoop accumulo configuration
 GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)  
-  .set(GGradoopAccumuloConfig.ACCUMULO_USER, {user})
-  .set(GGradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
-  .set(GGradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
-  .set(GGradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
-  .set(GGradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
+  .set(GradoopAccumuloConfig.ACCUMULO_USER, {user})
+  .set(GradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
+  .set(GradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
+  .set(GradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
+  .set(GradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
 // create store
 AccumuloStore graphStore = new AccumuloStore(config);
 // create dataSource
