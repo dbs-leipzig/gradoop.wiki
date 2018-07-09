@@ -15,7 +15,7 @@
 
 **Graph Operators**
 * [Unary Logical Graph Operators][unarylogicalgraphoperators]
-* Binary Logical Graph Operators
+* [Binary Logical Graph Operators][binarylogicalgraphoperators]
 * Unary Graph Collection Operators
 * Binary Graph Collection Operators
 * Auxiliary Operators
@@ -34,4 +34,5 @@
 [sources]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
 [unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
+[binarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
