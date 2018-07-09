@@ -33,9 +33,9 @@ We use the overlap function to retrieve the common elements in both graphs.
 ```
 The resulting graph looks as follows: 
 
-![Overlap Graph](https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/overlap-result.png |  height=100)
+![Overlap Graph](https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/overlap-result.png)
 
-The overlap graph contain all the common elements of both graphs. There are no common vertices in g1 and g2, hence there are no vertices in the overlap graph.
+The overlap graph contains all the common elements of both graphs. There are no common vertices in g1 and g2, hence there are no vertices in the overlap graph.
 
 ***
 
