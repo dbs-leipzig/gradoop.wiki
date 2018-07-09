@@ -18,7 +18,8 @@ tbd.
 ## <a name="Overlap"></a>Overlap
 
 Given two graphs, the overlap operator extracts their common vertices and edges resulting in a new [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java). 
-It is implemented by the 'overlap()' function of the 'LogicalGraph. The overlap function takes a 'LogicalGraph' as its input and outputs a new 'LogicalGraph' consisting of the common elements in both graphs. 
+It is implemented by the `overlap()` function of the `LogicalGraph`. The overlap function takes a `LogicalGraph` as its input and outputs a new 
+`LogicalGraph` consisting of the common elements in both graphs. 
 
 ### Overlap example
 
@@ -32,7 +33,7 @@ We use the overlap function to retrieve the common elements in both graphs.
 ```
 The resulting graph looks as follows: 
 
-![Overlap Graph](https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/overlap-result.png)
+![Overlap Graph](https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/overlap-result.png |  height=100)
 
 The overlap graph contain all the common elements of both graphs. There are no common vertices in g1 and g2, hence there are no vertices in the overlap graph.
 
