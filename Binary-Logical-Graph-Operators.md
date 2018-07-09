@@ -11,7 +11,28 @@ This section provides an overview of binary graph operators, which consume two g
 
 ## <a name="Combination"></a>Combination
 
-tbd.
+Given two graphs, the combine operator creates a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that includes the edges and vertices of both graphs. 
+It is implemented by the `combine()` function of the `LogicalGraph`. The combine function takes a `LogicalGraph` as its input and outputs a new 
+`LogicalGraph` consisting of the elemtents of both graphs. 
+
+### Combine example
+
+Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
+We use the combine function to retrieve all Person older than 30 of both graphs.
+
+```java
+    // Combine both graphs
+    LogicalGraph combination = n1.combine(n2)
+        // Retrieve the persons that are older than 30
+        .subgraph(
+                v -> v.getLabel().equals("Person") && v.getPropertyValue("age").getInt() >= 30,
+                e -> false
+        );
+```
+The resulting graph looks as follows: 
+
+<img src="https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/combination-result.png" alt="combination graph" height="125">
+
 
 ***
 
@@ -27,8 +48,6 @@ Consider the social graph from our [quickstart section](https://github.com/dbs-l
 We use the overlap function to retrieve the common elements in both graphs.
 
 ```java
-    LogicalGraph n1 = loader.getLogicalGraphByVariable("g1");
-    LogicalGraph n2 = loader.getLogicalGraphByVariable("g2");
     LogicalGraph overlap = n2.overlap(n1);
 ```
 The resulting graph looks as follows: 
@@ -40,8 +59,28 @@ The overlap graph contains all the common elements of both graphs. There are no 
 
 ***
 
-
 ## <a name="Exclusion"></a>Exclusion
+Given two graphs, the combine operator creates a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that includes the edges and vertices of both graphs. 
+It is implemented by the `combine()` function of the `LogicalGraph`. The combine function takes a `LogicalGraph` as its input and outputs a new 
+`LogicalGraph` consisting of the elemtents of both graphs. 
+
+### Exclusion example
+
+Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
+We use the combine function to retrieve all Person older than 30 of both graphs.
+
+```java
+    // Combine both graphs
+    LogicalGraph combination = n1.combine(n2)
+        // Retrieve the persons that are older than 30
+        .subgraph(
+                v -> v.getLabel().equals("Person") && v.getPropertyValue("age").getInt() >= 30,
+                e -> false
+        );
+```
+The resulting graph looks as follows: 
+
+<img src="https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/exclusion-result.png" alt="combination graph" height="125">
 
 
 ***
