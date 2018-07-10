@@ -13,7 +13,7 @@ This section provides an overview of binary graph operators, which consume two g
 
 Given two graphs, the combine operator creates a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that includes the edges and vertices of both graphs. 
 It is implemented by the `combine()` function of the `LogicalGraph`. The combine function takes a `LogicalGraph` as its input and outputs a new 
-`LogicalGraph` consisting of the elemtents of both graphs. 
+`LogicalGraph` that includes the elements of both graphs.
 
 ### Combine example
 
@@ -60,23 +60,17 @@ The overlap graph contains all the common elements of both graphs. There are no 
 ***
 
 ## <a name="Exclusion"></a>Exclusion
-Given two graphs, the combine operator creates a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that includes the edges and vertices of both graphs. 
-It is implemented by the `combine()` function of the `LogicalGraph`. The combine function takes a `LogicalGraph` as its input and outputs a new 
-`LogicalGraph` consisting of the elemtents of both graphs. 
+Given two graphs a and b, the exclusion operator creates a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) that includes the edges and vertices of graph a that do not occur in graph b.
+It is implemented by the `exclude()` function of the `LogicalGraph`. The exclude function takes a `LogicalGraph` as its input and outputs a new 
+`LogicalGraph` consisting of the elemtents of graph a without the elements of graph b. 
 
 ### Exclusion example
 
 Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
-We use the combine function to retrieve all Person older than 30 of both graphs.
+We use the exclude function to retrieve all Person older than 30 of both graphs.
 
 ```java
-    // Combine both graphs
-    LogicalGraph combination = n1.combine(n2)
-        // Retrieve the persons that are older than 30
-        .subgraph(
-                v -> v.getLabel().equals("Person") && v.getPropertyValue("age").getInt() >= 30,
-                e -> false
-        );
+    LogicalGraph exlusion = n1.exclude(n2);
 ```
 The resulting graph looks as follows: 
 
