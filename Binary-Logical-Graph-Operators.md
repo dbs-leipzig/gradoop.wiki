@@ -67,7 +67,7 @@ It is implemented by the `exclude()` function of the `LogicalGraph`. The exclude
 ### Exclusion example
 
 Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
-We use the exclude function to retrieve all Person older than 30 of both graphs.
+We use the exclude function to retrieve all elements from graph n1 that do not occur in n2.
 
 ```java
     LogicalGraph exlusion = n1.exclude(n2);
