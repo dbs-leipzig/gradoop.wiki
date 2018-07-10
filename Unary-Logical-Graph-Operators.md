@@ -73,7 +73,36 @@ n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
 
 ## <a name="Matching"></a>Matching
 
-tbd.
+In graph analytics, pattern matching is one of the most important and challenging tasks.
+The `LogicalGraph` class implements the method `cypher` to apply Cypher queries on the data graph.
+The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
+
+##### `cypher()`
+The method applies an engine that uses vertex homomorphism and edge isomorphism as default morphism strategies.
+As pattern matching is the purpose of this method, only the MATCH and WHERE clauses of the Cypher query language are supported.
+The vertex and edge data of the data graph elements is attached to the resulting vertices. In its more simple forms, the method uses no statistics about the data graph which may result in bad runtime performance.
+Use [GraphStatistics](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/matching/common/statistics/GraphStatistics.java) to provide statistics for the query planner.
+The `cypher` method is overloaded, The following table describes each form of the method in detail:
+
+Signature | Description
+---|---
+`cypher(String query)` | Simplest form. Works as described above
+`cypher(String query, String constructionPattern)` | Allows for the creation of new graph elements based on variable bindings of the match pattern
+`cypher(String query, GraphStatistics graphStatistics)` | Allows handling of existing graph statistics
+`cypher(String query, String constructionPattern, GraphStatistics graphStatistics)` | Allows for both the creation of new graph elements as well as the handling of existing graph statistics
+`cypher(String query, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | If `attachData` is set to `true`, the original vertex and edge data to the result. Possible match strategies are `ISOMORPHISM` and `HOMOMORPHISM`
+`cypher(String query, String constructionPattern, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | Same as above with the additional possibility to define a construction pattern
+
+#### Pattern matching example using Cypher query language
+Consider the social graph form the [quickstart]().
+Say, we are interested in analyzing Marc's circle of friends. Using the `cypher` method, we could define a pattern which describes the relation "friend of Marc"
+
+```java
+String cypherQuery = "MATCH (a:Person)-[:friendsWith]->(b:Person)-[:friendsWith]->(a)," +
+      " WHERE b.name = \"Marc\"";
+
+GraphCollection friendsOfMarc = n1.cypher(cypherQuery);
+```
 
 ***
 
