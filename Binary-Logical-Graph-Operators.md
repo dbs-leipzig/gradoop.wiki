@@ -21,13 +21,13 @@ Consider the social graph from our [quickstart section](https://github.com/dbs-l
 We use the combine function to retrieve all Person older than 30 of both graphs.
 
 ```java
-    // Combine both graphs
-    LogicalGraph combination = n1.combine(n2)
-        // Retrieve the persons that are older than 30
-        .subgraph(
-                v -> v.getLabel().equals("Person") && v.getPropertyValue("age").getInt() >= 30,
-                e -> false
-        );
+// Combine both graphs
+LogicalGraph combination = n1.combine(n2)
+    // Retrieve the persons that are older than 30
+    .subgraph(
+            v -> v.getLabel().equals("Person") && v.getPropertyValue("age").getInt() >= 30,
+            e -> false
+    );
 ```
 The resulting graph looks as follows: 
 
@@ -48,7 +48,7 @@ Consider the social graph from our [quickstart section](https://github.com/dbs-l
 We use the overlap function to retrieve the common elements in both graphs.
 
 ```java
-    LogicalGraph overlap = n2.overlap(n1);
+LogicalGraph overlap = n2.overlap(n1);
 ```
 The resulting graph looks as follows: 
 
@@ -70,7 +70,7 @@ Consider the social graph from our [quickstart section](https://github.com/dbs-l
 We use the exclude function to retrieve all elements from graph n1 that do not occur in n2.
 
 ```java
-    LogicalGraph exlusion = n1.exclude(n2);
+LogicalGraph exlusion = n1.exclude(n2);
 ```
 The resulting graph looks as follows: 
 
