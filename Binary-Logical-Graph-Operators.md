@@ -86,8 +86,8 @@ The operator is implemented by the [`LogicalGraph`](https://github.com/dbs-leipz
 
 Method | Description
 ---------|------------
-equalsByData | Compares the vertices, edges and the label, properties of the `LogicalGraphs` for equality.
-equalsByElementData | Compares the vertices and edges of the `LogicalGraphs` for equality.
+equalsByData | Compares the vertices, edges, graph label and the graph properties of the `LogicalGraphs` for equality.
+equalsByElementData | Compares only vertices and edges of the `LogicalGraphs` for equality.
 equalsByElementIds | Compares the vertices and edges of the `LogicalGraphs` for equality by using their internal ID. Therefore, 2 graphs may have vertices and edges with the same properties without being equal.
 
 
