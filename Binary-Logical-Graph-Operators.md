@@ -82,7 +82,7 @@ The resulting graph looks as follows:
 ## <a name="Equality"></a>Equality
 
 Given two graphs, the equality operator determines whether they are equal.
-The operator is implemented by the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java). The equal operator takes another `Logical Graph` as its input and outputs a `DataSet<Boolean>` that contains a single boolean value.
+The operator is implemented by the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java). The equal operator takes another `LogicalGraph` as its input and outputs a `DataSet<Boolean>` that contains a single boolean value.
 
 Method | Description
 ---------|------------
