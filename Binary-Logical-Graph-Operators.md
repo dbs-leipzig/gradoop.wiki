@@ -79,10 +79,18 @@ equalsByElementData | Compares only vertices and edges of the `LogicalGraphs` fo
 equalsByElementIds | Compares the vertices and edges of the `LogicalGraphs` for equality by using their internal ID. Therefore, 2 graphs may have vertices and edges with the same properties without being equal.
 
 ```java
-DataSet<Boolean> equal = n1.equals(n2)
+DataSet<Boolean> equal = n1.equals(n2);
 ```
 
 ***
 
 ## <a name="VertexFusion"></a>VertexFusion
 
+A vertex fusion searches a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) for a specific pattern which is a graph itself.
+Every part of the search graph that matches the pattern is fused into a single vertex, and thereafter the resulting `LogicalGraph` is returned.
+An empty search graph always results into an empty graph, while an empty pattern graph always returns the whole search graph. The old edges originating from a vertex in the pattern start from the fused vertex and edges that pointed to a vertex in the pattern point to the fused vertex as well. Edges between vertices in the pattern graph, therefore, result in a loop on the fused vertex.
+
+```java
+VertexFusion f = new VertexFusion();
+LogicalGraph fused = f.execute(searchGraph, patternGraph);
+```
