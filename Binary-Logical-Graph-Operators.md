@@ -29,9 +29,7 @@ LogicalGraph combination = n1.combine(n2)
             e -> false
     );
 ```
-The resulting graph looks as follows: 
 
-<img src="https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/combination-result.png" alt="combination graph" height="125">
 
 
 ***
@@ -50,12 +48,6 @@ We use the overlap function to retrieve the common elements in both graphs.
 ```java
 LogicalGraph overlap = n2.overlap(n1);
 ```
-The resulting graph looks as follows: 
-
-<img src="https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/overlap-result.png" alt="overlap graph" height="125">
-
-
-The overlap graph contains all the common elements of both graphs. There are no common vertices in g1 and g2, hence there are no vertices in the overlap graph.
 
 ***
 
@@ -72,10 +64,6 @@ We use the exclude function to retrieve all elements from graph n1 that do not o
 ```java
 LogicalGraph exlusion = n1.exclude(n2);
 ```
-The resulting graph looks as follows: 
-
-<img src="https://raw.githubusercontent.com/wiki/dbs-leipzig/gradoop/images/exclusion-result.png" alt="combination graph" height="125">
-
 
 ***
 
@@ -90,11 +78,11 @@ equalsByData | Compares the vertices, edges, graph label and the graph propertie
 equalsByElementData | Compares only vertices and edges of the `LogicalGraphs` for equality.
 equalsByElementIds | Compares the vertices and edges of the `LogicalGraphs` for equality by using their internal ID. Therefore, 2 graphs may have vertices and edges with the same properties without being equal.
 
-
-
+```java
+DataSet<Boolean> equal = n1.equals(n2)
+```
 
 ***
 
 ## <a name="VertexFusion"></a>VertexFusion
 
-tbd.
