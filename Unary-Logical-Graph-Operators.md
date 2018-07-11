@@ -3,7 +3,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | Unary Logical Graph Operators | 
 |------------|
 | [Aggregation](#Aggregation) |
-| [Matching](#Matching) |
+| [Pattern Matching](#Pattern-Matching) |
 | [Transformation](#Transformation) |
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
@@ -71,37 +71,87 @@ n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
 
 ***
 
-## <a name="Matching"></a>Matching
+## <a name="Pattern-Matching"></a>Pattern Matching
 
 In graph analytics, pattern matching is one of the most important and challenging tasks.
 The `LogicalGraph` class implements the method `cypher` to apply Cypher queries on the data graph.
 The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
 
-##### `cypher()`
+#### `cypher()`
+
 The method applies an engine that uses vertex homomorphism and edge isomorphism as default morphism strategies.
-As pattern matching is the purpose of this method, only the MATCH and WHERE clauses of the Cypher query language are supported.
+As pattern matching is the purpose of this method, only the MATCH and WHERE keywords of the Cypher query language are supported.
 The vertex and edge data of the data graph elements is attached to the resulting vertices. In its more simple forms, the method uses no statistics about the data graph which may result in bad runtime performance.
 Use [GraphStatistics](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/matching/common/statistics/GraphStatistics.java) to provide statistics for the query planner.
-The `cypher` method is overloaded, The following table describes each form of the method in detail:
+The `cypher` method is overloaded.   
+The following table describes each form of the method in detail:
 
 Signature | Description
 ---|---
 `cypher(String query)` | Simplest form. Works as described above
 `cypher(String query, String constructionPattern)` | Allows for the creation of new graph elements based on variable bindings of the match pattern
 `cypher(String query, GraphStatistics graphStatistics)` | Allows handling of existing graph statistics
-`cypher(String query, String constructionPattern, GraphStatistics graphStatistics)` | Allows for both the creation of new graph elements as well as the handling of existing graph statistics
-`cypher(String query, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | If `attachData` is set to `true`, the original vertex and edge data to the result. Possible match strategies are `ISOMORPHISM` and `HOMOMORPHISM`
+`cypher(String query, String constructionPattern, GraphStatistics graphStatistics)` | Allows for both the creation of new graph elements as well as the application of existing graph statistics
+`cypher(String query, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | If `attachData` is set to `true`, the original vertex and edge data is attached to the result. Possible match strategies are `ISOMORPHISM` and `HOMOMORPHISM`
 `cypher(String query, String constructionPattern, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | Same as above with the additional possibility to define a construction pattern
 
-#### Pattern matching example using Cypher query language
+### Pattern matching example using Cypher query language
 Consider the social graph form the [quickstart]().
 Say, we are interested in analyzing Marc's circle of friends. Using the `cypher` method, we could define a pattern which describes the relation "friend of Marc"
 
 ```java
-String cypherQuery = "MATCH (a:Person)-[:friendsWith]->(b:Person)-[:friendsWith]->(a)," +
-      " WHERE b.name = \"Marc\"";
+String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+      " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
+      " WHERE a <> c AND b.name = \"Marc\"";
 
 GraphCollection friendsOfMarc = n1.cypher(cypherQuery);
+```
+
+The query above results in the following graph collection:
+
+```java
+gc[
+    g0:graph[
+	(a:Person {name: Sara, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Jacob, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a)
+    ],
+    g1:graph[
+	(a:Person {name: Jacob, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Sara, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a)
+    ]
+]
+```
+
+A useful feature of the `cypher` method is the ability to define new graph elements based on variable bindings of the match pattern. Let's define a new relation between Marc's friends called 'acquaintances':
+> Note: It is necessary to define the new element with an assigned variable. This could change in the future.
+
+```java
+String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+      " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
+      " WHERE a <> c AND b.name = \"Marc\"";
+
+String constructionPattern = "(b)<-[e0]-(a)-[e_new0:acquaintance]->(c)<-[e1]-(b)," +
+      " (c)-[e_new1:acquaintance]->(a)," +
+      " (c)-[e2]->(b)-[e3]->(a)";
+
+GraphCollection acquaintances = n1.cypher(cypherQuery, constructionPattern);
+```
+
+Resulting graph collection:
+
+```java
+gc[
+    g0:graph[
+	(a:Person {name: Sara, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Jacob, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a),
+	(a)-[:acquaintance]->(c)-[:acquaintance]->(a)
+    ],
+    g1:graph[
+	(a:Person {name: Jacob, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Sara, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a),
+	(c)-[:acquaintance]->(a)-[:acquaintance]->(c)
+    ]
+]
 ```
 
 ***
