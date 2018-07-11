@@ -81,7 +81,17 @@ The resulting graph looks as follows:
 
 ## <a name="Equality"></a>Equality
 
-tbd.
+Given two graphs, the equality operator determines whether they are equal.
+The operator is implemented by the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java). The equal operator takes another `Logical Graph` as its input and outputs a `DataSet<Boolean>` that contains a single boolean value.
+
+Method | Description
+---------|------------
+equalsByData | Compares the vertices, edges and the label, properties of the `LogicalGraphs` for equality.
+equalsByElementData | Compares the vertices and edges of the `LogicalGraphs` for equality.
+equalsByElementIds | Compares the vertices and edges of the `LogicalGraphs` for equality by using their internal ID. Therefore, 2 graphs may have vertices and edges with the same properties without being equal.
+
+
+
 
 ***
 
