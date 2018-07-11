@@ -91,6 +91,8 @@ Every part of the search graph that matches the pattern is fused into a single v
 An empty search graph always results into an empty graph, while an empty pattern graph always returns the whole search graph. The old edges originating from a vertex in the pattern start from the fused vertex and edges that pointed to a vertex in the pattern point to the fused vertex as well. Edges between vertices in the pattern graph, therefore, result in a loop on the fused vertex.
 
 ```java
+LogicalGraph search = ...
+LogicalGraph pattern = ...
 VertexFusion f = new VertexFusion();
 LogicalGraph fused = f.execute(searchGraph, patternGraph);
 ```
