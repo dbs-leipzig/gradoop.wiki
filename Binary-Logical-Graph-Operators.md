@@ -86,11 +86,11 @@ DataSet<Boolean> equal = n1.equals(n2);
 
 ## <a name="VertexFusion"></a>VertexFusion
 
-The general idea of the vertex fusion operator is that everything that appears in a pattern graph is fused into a single vertex into a search graph. A new [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) is returned. An empty search graph always results into an empty graph, while an empty pattern graph always returns the whole search graph. The old edges originating from a vertex in the pattern start from the fused vertex and edges that pointed to a vertex in the pattern point to the fused vertex as well. Edges between vertices in the pattern graph, therefore, result in a loop on the fused vertex.
+The vertex fusion operator searches for a pattern graph inside a graph and fuses the whole pattern into a single vertex. An empty search graph always results into an empty graph, while an empty pattern graph always returns the whole search graph. The old edges originating from a vertex in the pattern start from the fused vertex and edges that pointed to a vertex in the pattern point to the fused vertex as well. Edges between vertices in the pattern graph, therefore, result in a loop on the fused vertex.
 
 ```java
 LogicalGraph searchGraph = ...
-LogicalGraph patternGraph = ...
+LogicalGraph patternGraph = ... // or GraphCollection patternGraphs = ...
 VertexFusion f = new VertexFusion();
 LogicalGraph fusedGraph = f.execute(searchGraph, patternGraph);
 ```
