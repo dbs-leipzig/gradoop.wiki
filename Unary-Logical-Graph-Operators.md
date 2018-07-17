@@ -122,7 +122,7 @@ gc[
 ]
 ```
 
-A useful feature of the `cypher` method is the ability to define new graph elements based on variable bindings of the match pattern. Let's define a new relation between Marc's friends called 'acquaintances':
+A useful feature of the `cypher` method is the ability to define new graph elements based on variable bindings of the match pattern. Let's define a new relation between Marc's friends called 'acquaintance':
 > Note: It is necessary to define the new element with an assigned variable. This could change in the future.
 
 ```java
