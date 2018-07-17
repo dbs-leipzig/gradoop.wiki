@@ -244,9 +244,19 @@ Predefined Filter | Applicable for | Description
 `InAllGraphs<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in all of a set of given graphs.
 `VertexRandomFilter<>(float sampleSize, long randomSeed)` | V | Creates a random value for each vertex and filters those that are below a given threshold.
 
+These filters (and other filters implementing the [`CombinableFilter`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/functions/filters/CombinableFilter.java) interface) may be combined using a logical `and`/`or` or inverted using a logical `not`:
+
+Filter Combination | Resulting Filter
+-------------------|-----------------
+`filter.and(otherFilter)` | Filters `filter` and `otherFilter` combined using a logical `and`, returns a filter accepting objects accepted by both filters.
+`filter.or(otherFilter)` | Filters `filter` and `otherFilter` combined using a logical `or`, returns a filter accepting objects accepted by at least one of the filters.
+`filter.negate()` | Filter `filter` inverted using a logical `not`, returns a filter accepting objects not accepted by the original filter.
+`new And<>(filter1, filter2, ...)` | Combine an arbitrary number of filters `filter1`, `filter2`, ... using a logical `and`. This is semantically equivalent to `filter1.and(filter2).and(...`.
+`new Or<>(filter1, filter2, ...)` | Combine an arbitrary number of filters `filter1`, `filter2`, ... using a logical `or`. This is semantically equivalent to `filter1.or(filter2).or(...`.
+
 ### Subgraph example
 
-The following code shows examples of the different subgraph functions:
+The following code shows examples of the different subgraph functions and the use of combined filters:
 
 ```java
 // Apply vertex and edge filter to the given graph n1 from quickstart
@@ -271,4 +281,10 @@ LogicalGraph vertexInduced = n1
 // Apply only a edge filter function
 LogicalGraph edgeInduced = n1
     .edgeInducedSubgraph(new BySourceId<>(myGradoopId));
+
+// Apply a combined vertex filter function:
+LogicalGraph fromCombinedFilters = n1
+    .vertexInducedSubgraph(
+        new ByLabel<Vertex>("Person").and(new ByProperty<>("Name", PropertyValue.create("Marc")).negate())
+            .or(new ByLabel<>("Company")));
 ```
