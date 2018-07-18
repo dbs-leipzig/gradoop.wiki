@@ -26,6 +26,7 @@
 * Gradoop HBase Store
 
 **[Changelog][changelog]**
+**[JavaDoc (Snapshot)][javadoc]**
 
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
@@ -36,3 +37,4 @@
 [unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
 [binarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
+[javadoc]: https://dbs-leipzig.github.io/gradoop/
