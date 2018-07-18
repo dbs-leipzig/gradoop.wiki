@@ -26,6 +26,7 @@
 * Gradoop HBase Store
 
 **[Changelog][changelog]**
+
 **[JavaDoc (Snapshot)][javadoc]**
 
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
