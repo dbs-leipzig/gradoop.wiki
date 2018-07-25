@@ -61,9 +61,9 @@ GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)
 
 // create store
 AccumuloStore graphStore = new AccumuloStore(config);
+```
 
-
-> let's just add some graph elements
+>let's just add some graph elements
 
 ```
 graphStore.writeGraphHead(graphHead);
@@ -74,7 +74,7 @@ graphStore.flush();
 ```
 
 ## Accessing Data
-> Example for DataSink & DataSource
+### Example for DataSink & DataSource
 
 ```
 // data source
