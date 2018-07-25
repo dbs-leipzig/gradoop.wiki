@@ -61,7 +61,7 @@ GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)
 
 // create store
 AccumuloStore graphStore = new AccumuloStore(config);
-```
+
 
 > let's just add some graph elements
 
