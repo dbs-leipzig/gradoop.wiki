@@ -294,4 +294,30 @@ LogicalGraph fromCombinedFilters = n1
 
 ## <a name="Sampling"></a>Sampling
 
-tbd.
+Graph sampling is a technique to pick a subset of vertices and/or edges from the original graph. This can be used to obtain a smaller graph if the whole graph is known or, if the graph is unknown, to explore the graph. The provided techniques are either vertex based, edge based, traversal based or a combination of these. They are implemented as operators for Gradoops [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) and return the sampled graph. The following sampling methods are provided:
+
+Method | Description
+---------|----------
+[`RandomVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount. Retains all edges which source- and target-vertices were chosen. There may retain some unconnected vertices in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomNonUniformVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomNonUniformVertexSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount and all edges which source- and target-vertices were chosen. A degree-dependent value is taken into account to have a bias towards high-degree vertices. There may retain some unconnected vertices in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomLimitedDegreeVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomLimitedDegreeVertexSampling.java) | Computes a vertex sampling of the graph. Retains all vertices with a degree greater than a given degree threshold and degree type. Also retains randomly chosen vertices with a degree smaller or equal this threshold. Retains all edges which source- and target-vertices were chosen. <br> Parameters: <br> `sampleSize`: relative amount of vertices with degree smaller or equal the given degreeThreshold <br> `randomSeed`: seed-value for the random number generator <br> `degreeThreshold`: threshold for degrees of sampled vertices <br> `degreeType`: type of degree considered for sampling, see [`VertexDegree`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/functions/VertexDegree.java)
+[`RandomVertexNeighborhoodSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexNeighborhoodSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount and includes all neighbors of those vertices in the sampling. Retains all edges which source- and target-vertices were chosen. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator <br> `neighborType`: type of neighborhood considered for sampling, see [`Neighborhood`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/functions/Neighborhood.java)
+[`RandomEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomEdgeSampling.java) | Computes an edge sampling of the graph. Retains randomly chosen edges of a given relative amount and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomVertexEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexEdgeSampling.java) | Computes an edge sampling of the graph. First selects randomly chosen vertices of a given relative amount and all edges which source- and target-vertices were chosen. Then randomly chooses edges of a given relative amount from this set of edges and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `vertexSampleSize`: relative amount of vertices in the sampled graph <br> `edgeSampleSize`: relative amount of edges in the sampled graph <br> `randomSeed`: seed-value for the random number generator <br> `vertexEdgeSamplingType`: can be  _simple_, _nonUniform_ or _nonUniformHybrid_
+
+### Sampling example for RandomLimitedDegreeVertexSampling
+
+```java
+// read the original graph
+LogicalGraph graph = readLogicalGraph("path/to/graph", "json");
+
+// define sampling parameters
+private final float sampleSize = 0.3; // retain vertex with degree smaller or equal degreeThreshold with a probability of 30%
+private final long randomSeed = 0L; // random seed can be 0
+private final long degreeThreshold = 3L; // sample all vertices with degree of degreeType greater than 3
+private final VertexDegree degreeType = VertexDegree.IN // consider in-degree for sampling
+
+// call sampling method
+LogicalGraph sample = graph.callForGraph(new RandomLimitedDegreeVertexSampling(
+      sampleSize, randomSeed, degreeThreshold, degreeType));
+```
