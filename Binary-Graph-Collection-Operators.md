@@ -1,0 +1,63 @@
+This section provides an overview of binary graph collection operators, which consume two [`GraphCollections`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) as input.
+
+| Binary Graph Collection Operators | 
+|------------|
+| [Union](#Union) |
+| [Intersection](#Intersection) |
+| [Difference](#Difference) |
+| [Equality](#Equality) |
+***
+
+## <a name="Union"></a>Union
+
+Given two collections, the union operator creates a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) that includes all logical graphs of both input collections. Graph equality is based on their identifiers.
+
+Method | Description
+---------|------------
+union | Returns the union of both `GraphCollections`.
+
+### Union example
+
+TBD
+
+## <a name="Intersection"></a>Intersection
+
+Given two collections, the intersection operator creates a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) that includes all logical graphs that exist in both input collections. Graph equality is based on their identifiers.
+
+Method | Description
+---------|------------
+intersect | Returns the intersection of both `GraphCollections`.
+intersectWithSmallResult | Returns the intersection of both `GraphCollections`. Alternate implementation that works faster if the other `GraphCollection` is small (e.g. fits in the workers main memory).
+
+### Intersection example
+
+TBD
+
+## <a name="Difference"></a>Difference
+
+Given two collections, the difference operator creates a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) that includes all logical graphs that are contained in that collection but not in the other. Graph equality is based on their identifiers.
+
+Method | Description
+---------|------------
+difference | Returns the difference of both `GraphCollections`.
+differenceWithSmallResult | Returns the difference of both `GraphCollections`. Alternate implementation that works faster if the intermediate result (list of graph identifiers) is small (e.g. fits in the workers main memory).
+
+### Difference example
+
+TBD
+
+## <a name="Equality"></a>Equality
+
+Given two collections, the equality operator determines whether they are equal. The operator is implemented by the [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java). The equality operator takes another `GraphCollection` as its input and outputs a `DataSet<Boolean>` that contains a single boolean value.
+
+Method | Description
+---------|------------
+equalsByGraphIds | Compares IDs of the graph heads of the `GraphCollections` for equality.
+equalsByGraphElementIds | Compares IDs of the vertices and edges of the `GraphCollections` for equality. 
+equalsByGraphElementData | Compares data of the vertices and edges of the `GraphCollections` for equality.
+equalsByGraphData | Compares data of the vertices, edges and graph heads of the `GraphCollections` for equality.
+
+### Equality example
+
+TBD
+
