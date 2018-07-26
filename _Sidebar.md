@@ -37,5 +37,6 @@
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
 [unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
 [binarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators
+[binarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
 [javadoc]: https://dbs-leipzig.github.io/gradoop/
