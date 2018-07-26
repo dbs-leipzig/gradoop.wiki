@@ -17,7 +17,7 @@
 * [Unary Logical Graph Operators][unarylogicalgraphoperators]
 * [Binary Logical Graph Operators][binarylogicalgraphoperators]
 * Unary Graph Collection Operators
-* Binary Graph Collection Operators
+* [Binary Graph Collection Operators][binarygraphcollectionoperators]
 * Auxiliary Operators
 
 **Gradoop Store**
