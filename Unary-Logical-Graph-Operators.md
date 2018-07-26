@@ -7,6 +7,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Transformation](#Transformation) |
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
+| [Sampling](#Sampling) |
 
 ***
 
@@ -288,3 +289,9 @@ LogicalGraph fromCombinedFilters = n1
         new ByLabel<Vertex>("Person").and(new ByProperty<>("Name", PropertyValue.create("Marc")).negate())
             .or(new ByLabel<>("Company")));
 ```
+
+***
+
+## <a name="Sampling"></a>Sampling
+
+tbd.
