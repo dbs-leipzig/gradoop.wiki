@@ -18,7 +18,18 @@ union | Returns the union of both `GraphCollections`.
 
 ### Union example
 
-TBD
+Consider the Social Network example graph, which contains multiple logical graphs with different relations. This example takes two graph collections with different logical graphs from the social network graph and creates the union of both.
+
+```java
+FlinkAsciiGraphLoader loader = getSocialNetworkLoader();
+
+GraphCollection col02 = loader.getGraphCollectionByVariables("g0", "g2");
+GraphCollection col12 = loader.getGraphCollectionByVariables("g1", "g2");
+
+GraphCollection result = col02.union(col12);
+```
+
+`result` now contains the logical graphs `g0`, `g1` and `g2`.
 
 ## <a name="Intersection"></a>Intersection
 
@@ -31,7 +42,18 @@ intersectWithSmallResult | Returns the intersection of both `GraphCollections`. 
 
 ### Intersection example
 
-TBD
+Consider the Social Network example graph, which contains multiple logical graphs with different relations. This example takes two graph collections with different logical graphs from the social network graph and creates the intersection of both.
+
+```java
+FlinkAsciiGraphLoader loader = getSocialNetworkLoader();
+
+GraphCollection col02 = loader.getGraphCollectionByVariables("g0", "g2");
+GraphCollection col12 = loader.getGraphCollectionByVariables("g1", "g2");
+
+GraphCollection result = col02.intersect(col12);
+```
+
+`result` now contains the logical graph `g2`.
 
 ## <a name="Difference"></a>Difference
 
@@ -44,7 +66,18 @@ differenceWithSmallResult | Returns the difference of both `GraphCollections`. A
 
 ### Difference example
 
-TBD
+Consider the Social Network example graph. This graph contains multiple logical graphs with different relations. This example takes two graph collections with different logical graphs from the social network graph and creates the difference of both.
+
+```java
+FlinkAsciiGraphLoader loader = getSocialNetworkLoader();
+
+GraphCollection col02 = loader.getGraphCollectionByVariables("g0", "g2");
+GraphCollection col12 = loader.getGraphCollectionByVariables("g1", "g2");
+
+GraphCollection result = col02.difference(col12);
+```
+
+`result` now contains the logical graph `g0`.
 
 ## <a name="Equality"></a>Equality
 
