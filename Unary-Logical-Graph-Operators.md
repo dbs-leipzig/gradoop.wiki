@@ -209,9 +209,89 @@ g1:graph[
 ***
 
 ## <a name="Grouping"></a>Grouping
+By using the grouping operator you can achieve a structural grouping of vertices and edges to condense a graph and thus help to uncover insights about patterns and statistics hidden in the graph.
 
-tbd.
+### Strategies
 
+Gradoop defines the following two strategies applicable for grouping. By default `GROUP_REDUCE` is used.
+
+Strategy | Description
+---------|-------------
+`GroupingStrategy.GROUP_REDUCE` | Super vertices are computed using one group and reduce step.
+`GroupingStrategy.GROUP_COMBINE` | In contrast to `GROUP_REDUCE` vertices are getting grouped on label and/or property and a super vertex tuple gets created for each group partition using groupCombine. Afterwards super vertex tuples are filtered, grouped and merged via groupReduce to create a final super vertex representing the group.
+
+### Functions
+
+For grouping any of the following functions can be applied to a logical graph object.
+
+Function | Description | Expects
+---------|-------------|--------
+`groupBy` | Groups vertices based on given property keys. | `List<String>` vertexGroupingKeys
+`groupBy` | Groups vertices and edges based on given property keys. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
+`groupBy` | Groups vertices and edges based on given property keys. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html).| `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+
+### Grouping example
+
+Consider the social graph from the quickstart example. For our grouping example we will first extract all nodes of type `Person` and then calculate a rounded age which we are going to use for grouping:
+
+```java
+preprocessedGraph = inputGraph
+  .subgraph(v -> v.getLabel().equals("Person"), e -> true)
+  .transformVertices(new TransformationFunction<Vertex>() {
+      @Override
+      public Vertex apply(Vertex vertex, Vertex el1) {
+        int age = vertex.getPropertyValue("age").getInt();
+        vertex.setProperty("age_rounded", (int)MathUtils.round(age, -1));
+
+        return vertex;
+      }
+    });
+```
+
+```java
+LogicalGraph summarizedGraph = preprocessedGraph
+  .groupBy(Arrays.asList(Grouping.LABEL_SYMBOL, "age_rounded")),
+    singletonList(new CountAggregator("count")),
+    singletonList(Grouping.LABEL_SYMBOL),
+    singletonList(new CountAggregator("count")),
+    GroupingStrategy.GROUP_REDUCE);
+```
+
+The resulting graph is shown below the next example.
+
+### Grouping example using GroupingBuilder
+
+Alternatively you can use the GroupingBuilder which offers [more options](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/Grouping.GroupingBuilder.html).
+The following example leads to the same result as the traditional grouping operation shown above.
+
+```java
+Grouping grouping = Grouping.GroupingBuilder()
+  .setStrategy(GroupingStrategy.GROUP_REDUCE)
+  .addVertexGroupingKey("age_rounded")
+  .useVertexLabel(true)
+  .useEdgeLabel(true)
+  .addVertexAggregator(new CountAggregator())
+  .addEdgeAggregator(new CountAggregator())
+  .build();
+
+// Perform grouping on preprocessedGraph
+LogicalGraph summarizedGraph = preprocessedGraph.callForGraph(grouping);
+```
+The resulting graph has the following structure:
+
+```java
+g0: [
+(v_Person_0:Person {age_rounded:30,count:3L})
+(v_Person_1:Person {age_rounded:40,count:1L})
+(v_Person_2:Person {age_rounded:20,count:1L})
+
+(v_Person_2)-[e_friendsWith_0:friendsWith{count:1L}]->(v_Person_0)
+(v_Person_0)-[e_friendsWith_1:friendsWith{count:1L}]->(v_Person_2)
+(v_Person_1)-[e_friendsWith_2:friendsWith{count:2L}]->(v_Person_0)
+(v_Person_0)-[e_friendsWith_3:friendsWith{count:2L}]->(v_Person_0)
+(v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
+]
+```
 ***
 
 ## <a name="Subgraph"></a>Subgraph
