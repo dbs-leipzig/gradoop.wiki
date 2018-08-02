@@ -3,6 +3,7 @@ This section provides an overview of gradoop specific data sinks.
 | Gradoop Data Sinks | 
 |------------|
 | [DOTDataSink](#DOTDataSink) |
+| [GDLDataSink](#gdldatasink) |
 | [HBaseDataSink](#HBaseDataSink) |
 | [AccumuloDataSink](#AccumuloDataSink) |
 | [TLFDataSink](#TLFDataSink) |
@@ -83,20 +84,7 @@ The `vertices` table contains both vertices with five different columns: row-key
 
 The single edge is stored at `edges` table, including columns to reference to the row-id of the graph (`column=m:g`), label of the edge (`column=m:l`), the row-key of the source vertex (`column=m:s`) and the row-key of the target vertex (`column=m:t`).
 
-**HBaseDataSink example**
-```java
-GraphCollection graphCollection = ...
-// create hbase and gradoop-hbase configuration
-Configuration hBaseConfiguration = HBaseConfiguration.create();
-GradoopHBaseConfig gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
-// get the EPGM store
-HBaseEPGMStore store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, gradoopConfig);
-// create the HBaseDataSink and write the GraphCollection
-DataSink sink = new HBaseDataSink(store, config);
-sink.write(graphCollection, true);
-store.flush();
-store.close();
-```
+### GDLDataSink
 
 ***
 
