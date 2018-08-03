@@ -265,17 +265,15 @@ Alternatively you can use the GroupingBuilder which offers [more options](https:
 The following example leads to the same result as the traditional grouping operation shown above.
 
 ```java
-Grouping grouping = Grouping.GroupingBuilder()
+// Perform grouping on preprocessedGraph
+LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .setStrategy(GroupingStrategy.GROUP_REDUCE)
   .addVertexGroupingKey("age_rounded")
   .useVertexLabel(true)
   .useEdgeLabel(true)
   .addVertexAggregator(new CountAggregator())
   .addEdgeAggregator(new CountAggregator())
-  .build();
-
-// Perform grouping on preprocessedGraph
-LogicalGraph summarizedGraph = preprocessedGraph.callForGraph(grouping);
+  .build().execute(preprocessedGraph);
 ```
 The resulting graph has the following structure:
 
