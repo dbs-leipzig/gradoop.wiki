@@ -222,27 +222,26 @@ Strategy | Description
 
 ### Functions
 
-For grouping any of the following functions can be applied to a logical graph object.
+For grouping any of the following functions can be applied to a [`LogicalGraph`](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/epgm/LogicalGraph.html) object.
 
 Function | Description | Expects
 ---------|-------------|--------
-`groupBy` | Groups vertices based on given property keys. | `List<String>` vertexGroupingKeys
-`groupBy` | Groups vertices and edges based on given property keys. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
-`groupBy` | Groups vertices and edges based on given property keys. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html).| `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+`groupBy` | Groups vertices based on given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
+`groupBy` | Groups vertices and edges based on given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
+`groupBy` | Groups vertices and edges based on given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html) (MaxAggregator, MinAggregator, SumAggregator) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
 
 ### Grouping example
 
 Consider the social graph from the quickstart example. For our grouping example we will first extract all nodes of type `Person` and then calculate a rounded age which we are going to use for grouping:
 
 ```java
-preprocessedGraph = inputGraph
-  .subgraph(v -> v.getLabel().equals("Person"), e -> true)
+LogicalGraph preprocessedGraph = n1
+  .vertexInducedSubgraph(new ByLabel<>("Person"))
   .transformVertices(new TransformationFunction<Vertex>() {
       @Override
       public Vertex apply(Vertex vertex, Vertex el1) {
         int age = vertex.getPropertyValue("age").getInt();
         vertex.setProperty("age_rounded", (int)MathUtils.round(age, -1));
-
         return vertex;
       }
     });
@@ -273,21 +272,22 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .useEdgeLabel(true)
   .addVertexAggregator(new CountAggregator())
   .addEdgeAggregator(new CountAggregator())
-  .build().execute(preprocessedGraph);
+  .build()
+  .execute(preprocessedGraph);
 ```
 The resulting graph has the following structure:
 
 ```java
 g0: [
-(v_Person_0:Person {age_rounded:30,count:3L})
-(v_Person_1:Person {age_rounded:40,count:1L})
-(v_Person_2:Person {age_rounded:20,count:1L})
+    (v_Person_0:Person {age_rounded:30,count:3L})
+    (v_Person_1:Person {age_rounded:40,count:1L})
+    (v_Person_2:Person {age_rounded:20,count:1L})
 
-(v_Person_2)-[e_friendsWith_0:friendsWith{count:1L}]->(v_Person_0)
-(v_Person_0)-[e_friendsWith_1:friendsWith{count:1L}]->(v_Person_2)
-(v_Person_1)-[e_friendsWith_2:friendsWith{count:2L}]->(v_Person_0)
-(v_Person_0)-[e_friendsWith_3:friendsWith{count:2L}]->(v_Person_0)
-(v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
+    (v_Person_2)-[e_friendsWith_0:friendsWith{count:1L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_1:friendsWith{count:1L}]->(v_Person_2)
+    (v_Person_1)-[e_friendsWith_2:friendsWith{count:2L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_3:friendsWith{count:2L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
 ]
 ```
 ***
