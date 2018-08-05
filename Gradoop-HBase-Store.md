@@ -1,5 +1,3 @@
-# HBase Store for Gradoop
-
 [![Apache HBase](https://hbase.apache.org/images/hbase_logo_with_orca_large.png)](https://hbase.apache.org/)
 
 [Apache HBase](https://HBase.apache.org/) Apache HBase&trade; is the Hadoop database,
