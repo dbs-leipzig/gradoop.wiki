@@ -48,16 +48,13 @@ Or you can simply use maven pom as below:
 ## Creation of an Accumulo based Graph-store
 
 ```
-// flink execution env
-ExecutionEnvironment env = ExecutionEnvironment.createLocalEnvironment();
-
 // create gradoop accumulo configuration
-GradoopAccumuloConfig config = GradoopAccumuloConfig.create(env)
-  .set(GradoopAccumuloConfig.ACCUMULO_USER, {user})
-  .set(GradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
-  .set(GradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
-  .set(GradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
-  .set(GradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
+GradoopAccumuloConfig config = GradoopAccumuloConfig.getDefaultConfig()
+  .set(GradoopAccumuloProperty.ACCUMULO_USER, {user})
+  .set(GradoopAccumuloProperty.ACCUMULO_INSTANCE, {instance})
+  .set(GradoopAccumuloProperty.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
+  .set(GradoopAccumuloProperty.ACCUMULO_PASSWD, {password})
+  .set(GradoopAccumuloProperty.ACCUMULO_TABLE_PREFIX, {table prefix});
 
 // create store
 AccumuloStore graphStore = new AccumuloStore(config);
@@ -74,20 +71,27 @@ graphStore.flush();
 ```
 
 ## Accessing Data
+
 ### Example for DataSink & DataSource
+
+Read data from store with flink
 
 ```
 // data source
-DataSource accumuloDataSource = new AccumuloDataSource(config);
-
+GradoopFlinkConfig flinkConfig = GradoopFlinkConfig.createConfig(getExecutionEnvironment());
+DataSource accumuloDataSource = new AccumuloDataSource(graphStore, flinkConfig);
 GraphCollection result = accumuloDataSource.cypher(
     "MATCH (u1:Person)<-[:hasModerator]-(f:Forum)" +
     "(u2:Person)<-[:hasMember]-(f)" +
     "WHERE u1.name = \"Alice\"");
+```
 
+Write data from store with flink
+
+```
 // data sink
-DataSink accumuloSink = new AccumuloDataSink(config);
-
+GradoopFlinkConfig flinkConfig = GradoopFlinkConfig.createConfig(getExecutionEnvironment());
+DataSink accumuloSink = new AccumuloDataSink(graphStore, flinkConfig);
 accumuloSink.write(result);
 ```
 
