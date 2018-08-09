@@ -215,7 +215,7 @@ By using the grouping operator you can achieve a structural grouping of vertices
 
 Gradoop defines the following two strategies applicable for grouping: `GROUP_REDUCE` and `GROUP_COMBINE`. By default `GROUP_REDUCE` is used.
 
-In some cases with bad distribution of vertex grouping keys it may be desirable to combine vertex tuples using a `CombineGroup` transformation to potentially reduce network traffic. This behaviour is represented by the `GROUP_COMBINE` strategy. For more information see [this](https://ci.apache.org/projects/flink/flink-docs-release-1.1/apis/batch/dataset_transformations.html#groupcombine-on-a-grouped-dataset).
+In some cases with bad distribution of vertex grouping keys it may be desirable to combine vertex tuples using a `CombineGroup` transformation to potentially reduce network traffic. This behaviour is represented by the `GROUP_COMBINE` strategy. For more information see [this](https://ci.apache.org/projects/flink/flink-docs-master/dev/batch/dataset_transformations.html#groupcombine-on-a-grouped-dataset).
 
 ### Functions
 
