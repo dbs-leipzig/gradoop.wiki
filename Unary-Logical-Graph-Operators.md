@@ -213,12 +213,9 @@ By using the grouping operator you can achieve a structural grouping of vertices
 
 ### Strategies
 
-Gradoop defines the following two strategies applicable for grouping. By default `GROUP_REDUCE` is used.
+Gradoop defines the following two strategies applicable for grouping: `GROUP_REDUCE` and `GROUP_COMBINE`. By default `GROUP_REDUCE` is used.
 
-Strategy | Description
----------|-------------
-`GroupingStrategy.GROUP_REDUCE` | Super vertices are computed using one group and reduce step.
-`GroupingStrategy.GROUP_COMBINE` | In contrast to `GROUP_REDUCE` vertices are getting grouped on label and/or property and a super vertex tuple gets created for each group partition using groupCombine. Afterwards super vertex tuples are filtered, grouped and merged via groupReduce to create a final super vertex representing the group.
+In some cases with bad distribution of vertex grouping keys it may be desirable to combine vertex tuples using a `CombineGroup` transformation to potentially reduce network traffic. This behaviour is represented by the `GROUP_COMBINE` strategy. For more information see [this](https://ci.apache.org/projects/flink/flink-docs-release-1.1/apis/batch/dataset_transformations.html#groupcombine-on-a-grouped-dataset).
 
 ### Functions
 
@@ -226,9 +223,9 @@ For grouping any of the following functions can be applied to a [`LogicalGraph`]
 
 Function | Description | Expects
 ---------|-------------|--------
-`groupBy` | Groups vertices based on given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
-`groupBy` | Groups vertices and edges based on given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
-`groupBy` | Groups vertices and edges based on given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html) (MaxAggregator, MinAggregator, SumAggregator) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+`groupBy` | Groups vertices based on the given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html) (MaxAggregator, MinAggregator, SumAggregator) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
 
 ### Grouping example
 
@@ -290,6 +287,53 @@ g0: [
     (v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
 ]
 ```
+### Label Groups
+
+Imagine we would not have used a transformation function to remove nodes which are not of type `Person`, but still want to group over our `age_rounded` property for those nodes. For this job we could define a `VertexLabelGroup` as the following example shows:
+
+```java
+// Perform grouping on preprocessedGraph
+LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
+  .setStrategy(GroupingStrategy.GROUP_REDUCE)
+  .useVertexLabel(true)
+  .useEdgeLabel(true)
+  .addVertexLabelGroup("Person", "PersonAge", Arrays.asList("age_rounded"), Arrays.asList(new CountAggregator()))
+  .build()
+  .execute(preprocessedGraph);
+```
+
+This would lead to the following resulting graph:
+
+```java
+g0: [
+  (v_Company_0:Company )
+  (v_PersonAge_1:PersonAge {age_rounded:30,count:3L})
+  (v_PersonAge_2:PersonAge {age_rounded:20,count:1L})
+  (v_PersonAge_3:PersonAge {age_rounded:40,count:1L})
+
+  (v_PersonAge_1)-[e_friendsWith_0:friendsWith]->(v_PersonAge_3)
+  (v_PersonAge_2)-[e_worksAt_1:worksAt]->(v_Company_0)
+  (v_PersonAge_2)-[e_friendsWith_2:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_3)-[e_worksAt_3:worksAt]->(v_Company_0)
+  (v_PersonAge_1)-[e_friendsWith_4:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_3)-[e_friendsWith_5:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_1)-[e_worksAt_6:worksAt]->(v_Company_0)
+  (v_PersonAge_1)-[e_friendsWith_7:friendsWith]->(v_PersonAge_2)
+]
+```
+
+For adding a `VertexLabelGroup` you can use one of the following four functions:
+
+Function | Description | Expects
+---------|-------------|--------
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. | `String` label,<br> `List<String>` groupingKeys
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. | `String` label,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
+
+
+This could be applied analogously for edges using an `EdgeLabelGroup`.
+
 ***
 
 ## <a name="Subgraph"></a>Subgraph
