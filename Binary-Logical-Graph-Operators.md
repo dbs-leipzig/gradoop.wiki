@@ -88,9 +88,43 @@ DataSet<Boolean> equal = n1.equals(n2);
 
 The vertex fusion operator searches for a pattern graph inside a graph and fuses the whole pattern into a single vertex. An empty search graph always results into an empty graph, while an empty pattern graph always returns the whole search graph. The old edges originating from a vertex in the pattern start from the fused vertex and edges that pointed to a vertex in the pattern point to the fused vertex as well. Edges between vertices in the pattern graph, therefore, result in a loop on the fused vertex.
 
+
+Consider the social graph from the quickstart example. Lets assume that the two companies are forming a merger and we want to fuse both vertices.
+
 ```java
-LogicalGraph searchGraph = ...
-LogicalGraph patternGraph = ... // or GraphCollection patternGraphs = ...
-VertexFusion f = new VertexFusion();
-LogicalGraph fusedGraph = f.execute(searchGraph, patternGraph);
+FlinkAsciiGraphLoader loader = ...;
+String patterngraphDefinition =
+    "sg1:patterngraph[" +
+        "(c1:Company {name: \"Acme Corp\"})" +
+        "(c2:Company {name: \"Globex Inc.\"})" +
+    "]";
+loader.initDatabaseFromString(patterngraphDefinition);
+LogicalGraph searchGraph = n1;
+LogicalGraph patternGraph = loader.getLogicalGraphByVariable("sg1");
+LogicalGraph fusedGraph = new VertexFusion().execute(searchGraph, patternGraph);
+```
+This operation results in the following graph:
+```java
+g0:graph [
+    (v_Person_0:Person {name:"Bob",age:24})
+    (v_Person_1:Person {name:"Jacob",age:27})
+    (v_Person_2:Person {name:"Sara",age:33})
+    (v_patterngraph_3:patterngraph )
+    (v_Person_4:Person {name:"Marc",age:40})
+    (v_Person_5:Person {name:"Alice",age:30})
+
+    (v_Person_2)-[e_friendsWith_0:friendsWith]->(v_Person_4)
+    (v_Person_4)-[e_worksAt_1:worksAt]->(v_patterngraph_3)
+    (v_Person_5)-[e_friendsWith_2:friendsWith]->(v_Person_0)
+    (v_Person_4)-[e_friendsWith_3:friendsWith]->(v_Person_1)
+    (v_Person_2)-[e_worksAt_4:worksAt]->(v_patterngraph_3)
+    (v_Person_0)-[e_friendsWith_5:friendsWith]->(v_Person_5)
+    (v_Person_1)-[e_friendsWith_6:friendsWith]->(v_Person_4)
+    (v_Person_4)-[e_friendsWith_7:friendsWith]->(v_Person_2)
+    (v_Person_0)-[e_worksAt_8:worksAt]->(v_patterngraph_3)
+    (v_Person_5)-[e_friendsWith_9:friendsWith]->(v_Person_1)
+    (v_Person_1)-[e_friendsWith_10:friendsWith]->(v_Person_5)
+    (v_Person_5)-[e_worksAt_11:worksAt]->(v_patterngraph_3)
+    (v_Person_1)-[e_worksAt_12:worksAt]->(v_patterngraph_3)
+]
 ```
