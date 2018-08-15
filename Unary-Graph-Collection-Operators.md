@@ -23,15 +23,14 @@ Consider the [Social Network example graph](https://github.com/dbs-leipzig/grado
 This example takes a single graph collection and selects a subset of logical graphs that fulfill the predicate function.  
 In order to select all graphs that contain edges labeled 'hasMember', we would do the following:
 
+1. aggregate the property `hasEdgeLabel_hasMember` for each graph in the collection
+1. use the select method to retrieve graphs for which the newly set property is `true`
+
 ```java
 FlinkAsciiGraphLoader loader = getSocialNetworkLoader();
-
 GraphCollection collection = loader.getGraphCollectionByVariables("g0", "g1", "g2", "g3");
 
-// In order to select graphs that contain a certain edge label (in this case, 'hasMember'),
-// we need to aggregate a property 'hasEdgeLabel_<label>' to determine if a give label is present or not.
-// Since aggregated properties are added to the graph head, it is then possible
-// to use the select method to retrieve graphs which are of interest to us.
+// create aggregation function
 HasEdgeLabel hasLabelHasMember = new HasEdgeLabel("hasMember"):
 
 // apply aggregation
