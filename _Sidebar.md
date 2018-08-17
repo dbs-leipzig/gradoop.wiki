@@ -21,7 +21,7 @@
 * Auxiliary Operators
 
 **Gradoop Store**
-* Store API
+* [Store API](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Store-API)
 * [Gradoop Accumulo Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Accumulo-Store)
 * [Gradoop HBase Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-HBase-Store)
 
