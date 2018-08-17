@@ -24,7 +24,8 @@ dataSource = dataSource.applyEdgePredicate(
 dataSource = dataSource.applyVertexPredicate(
   // fromAll() => No ID filter
   Query.elements().fromAll()
-    // WHERE vertex.label = 'Person' AND (vertex.name = 'Meier' OR vertex.name = 'Mueller')
+    // WHERE vertex.label = 'Person' AND
+    //       (vertex.name = 'Meier' OR vertex.name = 'Mueller')
     .where(HBaseFilters.<Vertex>labelIn("Person")
       .and(HBaseFilters.<Vertex>propEquals("name", "Meier")
         .or(HBaseFilters.<Vertex>propEquals("name", "Mueller"));
