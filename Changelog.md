@@ -1,4 +1,14 @@
-### Version [0.4.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.0) (Current Stable)
+### Version 0.4.1 (Current Stable)
+* Cypher, Subgraph and SNA Benchmarks added
+* Predicate pushdown for HBase available
+* `NULL` and `Set` support in PropertyValues
+* Code coverage report 
+* Support graphs without edges
+* `.print()` added for `LogicalGraph` and `GraphCollection`
+* Aggregation example added
+* Sampling algorithms extended incl. Graph density computation
+
+### Version [0.4.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.0)
 * Upgrade Flink from 1.3.1 to 1.5.0
 * JSONDataSource and JSONDataSink are now marked as deprecated
 * CSVDataSource and CSVDataSink supporting all available property value types
