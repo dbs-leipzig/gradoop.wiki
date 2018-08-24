@@ -1,6 +1,7 @@
 ### Version 0.4.1 (Current Stable)
 * Cypher, Subgraph and SNA Benchmarks added
 * Predicate pushdown for HBase available
+* Split property type and value in HBase table layout
 * `NULL` and `Set` support in PropertyValues
 * Code coverage report 
 * Support graphs without edges
