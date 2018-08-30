@@ -1,4 +1,4 @@
-### Version 0.4.1 (Current Stable)
+### Version [0.4.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.1) (Current Stable)
 * Cypher, Subgraph and SNA Benchmarks added
 * Predicate pushdown for HBase available
 * Split property type and value in HBase table layout
