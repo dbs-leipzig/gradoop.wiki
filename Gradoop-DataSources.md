@@ -125,7 +125,7 @@ GraphCollection collection = dataSource.getGraphCollection();
 ***
 
 ### <a name="CSVDataSource"></a>CSVDataSource
-A DataSource to create an EPGM instance from CSV files. It expects files separated by vertices, edges and metadata in the following directory structure:
+A DataSource to create an EPGM instance from CSV files. It expects files separated by graphs, vertices, edges and metadata in the following directory structure:
 
 ```
  csvRoot
