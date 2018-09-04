@@ -169,7 +169,7 @@ jsonDataSink.write(dataSource.getGraphCollection(), true);
 ***
 
 ### <a name="CSVDataSink"></a>CSVDataSink
-A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`). Three *.csv files will be created in the specified directory: `edges.csv`, `vertices.csv` and `metadata.csv`. Graph collections are not supported by this Sink at the moment.
+A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`). Four *.csv files will be created in the specified directory: `graphs.csv`, `edges.csv`, `vertices.csv` and `metadata.csv`. 
 
 **CSVDataSink example**
 ```java
@@ -177,6 +177,14 @@ LogicalGraph logicalGraph = ...
 DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", config);
 csvDataSink.write(logicalGraph, true);
 ```
+
+**CSVDataSink example (graph collection)**
+```java
+GraphCollection graphCollection = ...
+DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", config);
+csvDataSink.write(logicalGraph, true);
+```
+
  If a metadata file already exists, it can be reused.
 
 **CSVDataSink example (with existing metadata file)**
