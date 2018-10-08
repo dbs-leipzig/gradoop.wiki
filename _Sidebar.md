@@ -41,5 +41,6 @@
 [binarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators
 [unarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators
 [binarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators
+[graphanalyzingalgorithms]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
 [javadoc]: https://dbs-leipzig.github.io/gradoop/
