@@ -20,6 +20,8 @@
 * [Binary Graph Collection Operators][binarygraphcollectionoperators]
 * Auxiliary Operators
 
+**[Graph Analyzing Algorithms][graphanalyzingalgorithms]**
+
 **Gradoop Store**
 * [Store API](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Store-API)
 * [Gradoop Accumulo Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Accumulo-Store)
