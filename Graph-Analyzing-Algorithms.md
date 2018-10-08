@@ -91,11 +91,11 @@ This algorithm detects the components of a graph. Two vertices belong to the sam
 
 Wrapper | description
 ---|---
-*AnnotateWeaklyConnectedComponents* | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
-*WeaklyConnectedComponentsAsCollection* | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
-*ConnectedComponentsDistribution* | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
+``AnnotateWeaklyConnectedComponents`` | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
+``WeaklyConnectedComponentsAsCollection`` | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
+``ConnectedComponentsDistribution`` | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
 
-The application for WeaklyConnectedComponentsAsCollection works as followed:
+The application for ``WeaklyConnectedComponentsAsCollection`` and ``ConnectedComponentsDistribution`` works as followed:
 ```java
 // graph with 2 components
 String graphString = "graph[" +
@@ -110,12 +110,26 @@ String graphString = "graph[" +
     "]";
 
 // apply the algorithm
+String propertyKey = "wcc_id";
+boolean annotateEdges = true;
+int maxIterations = 20;
+
 LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
-GraphCollection result = graph.callForCollection(new WeaklyConnectedComponentsAsCollection(propertyKey, 20));
+GraphCollection result = graph.callForCollection(
+      new WeaklyConnectedComponentsAsCollection(propertyKey, maxIterations));
 
 /*
  result contains two logical graphs:
  first graph with vertex v0
  second graph with vertices v1 to v5 and corresponding edges
+*/
+
+DataSet<Tuple3<String,Long,Long>> componentDist = new ConnectedComponentsDistribution(
+      propertyKey, maxIterations, annotateEdges).execute(graph);
+
+/*
+ componentDist contains two entries with <component-id, #vertices, #edges>:
+ first entry with <v0, 1, 0>
+ second entry with <v1, 5, 5>
 */
 ```
