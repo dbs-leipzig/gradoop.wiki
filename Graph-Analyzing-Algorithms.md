@@ -1,4 +1,4 @@
-Gradoop provides a collection of classes wrapping Flink&trade; Gellys library methods for analyzing graphs. Thereby it is possible, to apply those methods to Gradoops extended property graph model. This section gives an overview of the implemented algorithms and their application.
+Gradoop provides a collection of classes wrapping Flink&trade; Gellys library methods for analyzing graphs. Thereby it is possible, to apply those methods to Gradoops extended property graph model. This section gives an overview of the [implemented algorithm wrapper](https://github.com/dbs-leipzig/gradoop/tree/develop/gradoop-flink/src/main/java/org/gradoop/flink/algorithms/gelly) and their application.
 
 | Graph Analyzing Algorithms | 
 |------------|
@@ -91,12 +91,13 @@ This algorithm detects the components of a graph. Two vertices belong to the sam
 
 Wrapper | description
 ---|---
-AnnotateWeaklyConnectedComponents | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
-WeaklyConnectedComponentsAsCollection | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
-ConnectedComponentsDistribution | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
+*AnnotateWeaklyConnectedComponents* | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
+*WeaklyConnectedComponentsAsCollection* | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
+*ConnectedComponentsDistribution* | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
 
 The application for WeaklyConnectedComponentsAsCollection works as followed:
 ```java
+// graph with 2 components
 String graphString = "graph[" +
     // First component
     "(v0 {id:0, component:1})" +
@@ -108,8 +109,8 @@ String graphString = "graph[" +
     "(v4)-[e4]->(v5 {id:5, component:2})" +
     "]";
 
-FlinkAsciiGraphLoader loader = getLoaderFromString(graphString);
-LogicalGraph graph = loader.getLogicalGraphByVariable("graph");
+// apply the algorithm
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
 GraphCollection result = graph.callForCollection(new WeaklyConnectedComponentsAsCollection(propertyKey, 20));
 
 /*
