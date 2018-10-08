@@ -91,8 +91,8 @@ This algorithm detects the components of a graph. Two vertices belong to the sam
 
 Wrapper | description
 ---|---
-AnnotateWeaklyConnectedComponents | Calls the Gelly algorithm to annotate the vertices with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine, if the edges are annotated, too.
-WeaklyConnectedComponentsAsCollection | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given property key, where each graph in this collection represents a weakly connected component.
+AnnotateWeaklyConnectedComponents | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
+WeaklyConnectedComponentsAsCollection | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
 ConnectedComponentsDistribution | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
 
 The application for WeaklyConnectedComponentsAsCollection works as followed:
