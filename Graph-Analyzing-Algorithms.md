@@ -18,9 +18,9 @@ This algorithm computes the clustering coefficient as a measure of the degree to
 
 clustering coefficient | description
 ---|---
-*local* | Measures the connectivity of a single vertex regarding the connections between all of his neighbors. Its value is between 0.0 and 1.0, where 0.0 is assigned when there are no connections between the neighbors and 1.0 if all neighbors are fully connected with each other.
+*local* | Measures the connectedness of a single vertex regarding the connections of its neighborhood. The value will be between 0.0 and 1.0, where 0.0 is assigned when there are no edges between the neighbors and 1.0 if all neighbors are fully connected with each other. Therefor the local clustering coefficient is the number of edges between neighbors divided by the number of all potential edges between neighbors.
 *average* | This is the mean over all local values.
-*global* | Measures the connectivity of the graph itself by computing the ratio from closed triplets (triangles) to all triplets, open and closed ones. Its value is between 0.0 and 1.0, where 0.0 is assigned if there aren't any closed triplets and 1.0 if all triplets are closed.
+*global* | Measures the connectedness of the graph itself by computing the ratio from closed triplets (triangles) to all triplets, open and closed ones. Its value is between 0.0 and 1.0, where 0.0 is assigned if there aren't any closed triplets and 1.0 if all triplets are closed.
 
 The values for the local coefficient are written to the corresponding vertices as property. The values for the average and global coefficient are written to the graph head as property.
 
@@ -86,3 +86,35 @@ global: 1.0
 ***
 
 ## <a name="WCC"></a>Weakly Connected Components
+
+This algorithm detects the components of a graph. Two vertices belong to the same component, if they are connected by an edge, without taking the edge direction into account. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations). Following Gradoop wrapper are provided:
+
+Wrapper | description
+---|---
+AnnotateWeaklyConnectedComponents | Calls the Gelly algorithm to annotate the vertices with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine, if the edges are annotated, too.
+WeaklyConnectedComponentsAsCollection | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given property key, where each graph in this collection represents a weakly connected component.
+ConnectedComponentsDistribution | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
+
+The application for WeaklyConnectedComponentsAsCollection works as followed:
+```java
+String graphString = "graph[" +
+    // First component
+    "(v0 {id:0, component:1})" +
+    // Second component
+    "(v1 {id:1, component:2})-[e0]->(v2 {id:2, component:2})" +
+    "(v1)-[e1]->(v3 {id:3, component:2})" +
+    "(v2)-[e2]->(v3)" +
+    "(v3)-[e3]->(v4 {id:4, component:2})" +
+    "(v4)-[e4]->(v5 {id:5, component:2})" +
+    "]";
+
+FlinkAsciiGraphLoader loader = getLoaderFromString(graphString);
+LogicalGraph graph = loader.getLogicalGraphByVariable("graph");
+GraphCollection result = graph.callForCollection(new WeaklyConnectedComponentsAsCollection(propertyKey, 20));
+
+/*
+ result contains two logical graphs:
+ first graph with vertex v0
+ second graph with vertices v1 to v5 and corresponding edges
+*/
+```
