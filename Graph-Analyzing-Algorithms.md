@@ -14,7 +14,7 @@ Gradoop provides a collection of classes wrapping Flink&trade; Gellys library me
 
 ## <a name="Clustering-Coefficient"></a>Clustering Coefficient
 
-This algorithm computes the clustering coefficient as a measure of the degree to which vertices in a graph tend to build highly connected cluster. It is provided for both, directed and undirected graphs and computes 3 values, which are:
+This algorithm computes the clustering coefficient as a measure of the degree to which vertices in a graph tend to build highly connected cluster. It is provided for both, directed and undirected graphs via ``GellyClusteringCoefficientDirected`` and ``GellyClusteringCoefficientUndirected``. 3 values will be computed, which are:
 
 clustering coefficient | description
 ---|---
