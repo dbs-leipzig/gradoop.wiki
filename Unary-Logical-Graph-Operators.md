@@ -16,7 +16,7 @@ This section provides an overview of unary graph to graph operators, which consu
 In general, aggregation operators are used to combine *N* values into a single one.
 In the case of Gradoop, they are used to reduce some kind of information that is contained in a graph down to a single value.
 The aggregate operator is implemented as `aggregate()` function for the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) class.
-It takes an aggregate function as an input and outputs the original graph with the result of the aggregate function as a new property. Most aggregate functions require a string denoting the name of the property or label they are being applied to. In the following, they shall be referred to as `[propertyName]` or `[labelName]`.
+It takes any amount of aggregate functions as an input and outputs the original graph with the result of each aggregate function as a new property. Most aggregate functions require a string denoting the name of the property or label they are being applied to. In the following, they shall be referred to as `[propertyName]` or `[labelName]`.
 Gradoop provides the following aggregate functions:
 
 Function | Description | Returns
@@ -48,8 +48,7 @@ SumVertexProperty sumPropertyAge = new SumVertexProperty("age");
 LogicalGraph meanAgeAggregation =
   n1
     .subgraph(v -> v.getLabel().equals("Person"), e -> true)
-    .aggregate(sumPropertyAge)
-    .aggregate(new VertexCount())
+    .aggregate(sumPropertyAge, new VertexCount())
     .transformGraphHead(new TransformationFunction<GraphHead>() {
       @Override
       public GraphHead apply(GraphHead graphHead, GraphHead el1) {
