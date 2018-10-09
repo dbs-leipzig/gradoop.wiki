@@ -73,6 +73,61 @@ global: 1.0
 
 ## <a name="Label-Propagation"></a>Label Propagation
 
+Label Propagation is used to discover communities in a graph by iteratively propagating labels between adjacent vertices. At each step each vertex adopts the value sent by the majority of its neighbors. If multiple values occur with the same frequency, the smaller resp. greater value will be selected as new label, depending on the implementations listed below. If a vertex changes its value, this value will be propagated to all neighbors again. The algorithm converges when no vertex changes its value or the maximum number of iterations has been reached.
+
+Following wrapper-classes are provided, both of them are implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations) and return the initial ``Logical Graph`` with the labeled vertices.
+
+wrapper-class | description
+---|---
+``GellyLabelPropagation`` | Wraps the original Gelly algorithm. If multiple values occur with the same frequency, the **greater value** will be selected. Arguments are: the maximum number of iterations and the property key access the label value.
+``GradoopLabelPropagation`` | Wraps an own implementation of a Gelly Scatter-Gather Iteration. If multiple values occur with the same frequency, the **smaller value** will be selected.  Arguments are: the maximum number of iterations and the property key access the label value.
+
+The application of ``GradoopLabelPropagation`` works as followed:
+
+```java
+String graph = "input[" +
+      "/* first community */" +
+      "(v0 {id:0, value:\"A\"})" +
+      "(v1 {id:1, value:\"A\"})" +
+      "(v2 {id:2, value:\"B\"})" +
+      "(v0)-[e0]->(v1)" +
+      "(v1)-[e1]->(v2)" +
+      "(v2)-[e2]->(v0)" +
+      "/* second community */" +
+      "(v3 {id:3, value:\"C\"})" +
+      "(v4 {id:4, value:\"D\"})" +
+      "(v5 {id:5, value:\"E\"})" +
+      "(v6 {id:6, value:\"F\"})" +
+      "(v3)-[e3]->(v1)" +
+      "(v3)-[e4]->(v4)" +
+      "(v3)-[e5]->(v5)" +
+      "(v3)-[e6]->(v6)" +
+      "(v4)-[e7]->(v3)" +
+      "(v4)-[e8]->(v5)" +
+      "(v4)-[e9]->(v6)" +
+      "(v5)-[e10]->(v3)" +
+      "(v5)-[e11]->(v4)" +
+      "(v5)-[e12]->(v6)" +
+      "(v6)-[e13]->(v3)" +
+      "(v6)-[e14]->(v4)" +
+      "(v6)-[e15]->(v5)" +
+      "]";
+
+LogicalGraph graph = getLoaderFromString(graph).getLogicalGraphByVariable("input")
+LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "value"));
+
+/*
+ labeled vertices in resultGraph will be:
+ (v0 {id:0, value:\"A\"})
+ (v1 {id:1, value:\"A\"})
+ (v2 {id:2, value:\"A\"})
+ (v3 {id:3, value:\"C\"})
+ (v4 {id:4, value:\"C\"})
+ (v5 {id:5, value:\"C\"})
+ (v6 {id:6, value:\"C\"})
+*/
+```
+
 ***
 
 ## <a name="PageRank"></a>PageRank
@@ -89,9 +144,9 @@ global: 1.0
 
 ## <a name="WCC"></a>Weakly Connected Components
 
-This algorithm detects the components of a graph. Two vertices belong to the same component, if they are connected by an edge, without taking the edge direction into account. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations). Following Gradoop wrapper are provided:
+This algorithm detects the components of a graph. Two vertices belong to the same component, if they are connected by an edge, without taking the edge direction into account. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations). Following Gradoop wrapper-classes are provided:
 
-Wrapper | description
+wrapper-class | description
 ---|---
 ``AnnotateWeaklyConnectedComponents`` | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
 ``WeaklyConnectedComponentsAsCollection`` | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
