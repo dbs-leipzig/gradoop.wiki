@@ -144,7 +144,9 @@ LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "v
 
 ## <a name="WCC"></a>Weakly Connected Components
 
-This algorithm detects the components of a graph. Two vertices belong to the same component, if they are connected by an edge, without taking the edge direction into account. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations). Following Gradoop wrapper-classes are provided:
+This algorithm detects the components of a graph. Two vertices belong to the same component, if they are connected by an edge, without taking the edge direction into account. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations). The algorithm converges when no vertex changes the value for its component or the maximum number of iterations has been reached.
+
+Following Gradoop wrapper-classes are provided:
 
 wrapper-class | description
 ---|---
