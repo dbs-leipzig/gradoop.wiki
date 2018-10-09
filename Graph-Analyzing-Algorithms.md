@@ -48,11 +48,13 @@ LogicalGraph resultGraph = graph.callForGraph(new GellyClusteringCoefficientDire
 List<Vertex> vertices = resultGraph.getVertices().collect();
 GraphHead head = resultGraph.getGraphHead().collect().get(0);
 for (Vertex v : vertices) {
-    System.out.println(v.getPropertyValue("id").toString() + ": " + 
-                       v.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_LOCAL).toString());
+    double local = v.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_LOCAL).getDouble();
+    System.out.println(v.getPropertyValue("id").toString() + ": " + local);
 }
-System.out.println("average: " + head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_AVERAGE).toString());
-System.out.println("global: " + head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_GLOBAL).toString());
+System.out.println("average: " + 
+    head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_AVERAGE).toString());
+System.out.println("global: " + 
+    head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_GLOBAL).toString());
     
 /* this will print
 0: 1.0
