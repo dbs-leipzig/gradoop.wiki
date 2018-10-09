@@ -1,4 +1,14 @@
-### Version [0.4.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.1) (Current Stable)
+### Version [0.4.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.2) (Current Stable)
+* PageRank sampling added
+* Mockito added for testing support
+* Multiple aggregation functions in a single aggregation operator
+* GraphCollection support for CSV Source/Sink
+* LGTM code quality badge
+* PropertyTransformation operator added
+* Weakly Connected Components runner added
+* CSV delimiter escaping
+
+### Version [0.4.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.1)
 * Cypher, Subgraph and SNA Benchmarks added
 * Predicate pushdown for HBase available
 * Split property type and value in HBase table layout
