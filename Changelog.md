@@ -8,7 +8,7 @@
 * Weakly Connected Components runner added
 * CSV delimiter escaping
 
-**CSV format changed!** Through the newly added graph collection support for CSVDataSource/Sink and IndexedCSVDataSource/Sink, existing graphs created by these sinks from a previous release have to be transformed into the new representation. A `GradoopFormatConverter` is available in the `gradoop-examples` package to do this conversion. Use parameter `lgcsv` (for graphs created by the `CSVDataSink`) or `lgindexed` (for graphs created by the `IndexedCSVDataSink`) as input format and `csv` or `indexed` as output format. The outdated sources and sinks are renamed as `LogicalGraphCSVDataSource` and `LogicalGraphCSVDataSink`.
+**CSV format changed!** Through the newly added graph collection support for CSVDataSource/Sink and IndexedCSVDataSource/Sink, existing graphs created by these sinks from a previous release have to be transformed into the new representation. A `GradoopFormatConverter` is available in the `gradoop-examples` package to do this conversion. Use parameter `lgcsv` (for graphs created by the `CSVDataSink`) or `lgindexed` (for graphs created by the `IndexedCSVDataSink`) as input format and `csv` or `indexed` as output format. The outdated sources and sinks are renamed as `LogicalGraphCSVDataSource` and `LogicalGraphCSVDataSink` and will be removed in version `0.5.0`.
 
 ### Version [0.4.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.1)
 * Cypher, Subgraph and SNA Benchmarks added
