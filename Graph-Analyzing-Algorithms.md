@@ -171,11 +171,11 @@ GradoopId srcVertexId = srcVertex.getId();
 String propertyKeyEdgeValue = "edgeValue";
 int maxIterations = 10;
 String propertyKeyVertexValue = "vertexValue";
-graph = graph.callForGraph(new SingleSourceShortestPaths(
+LogicalGraph resultGraph = graph.callForGraph(new SingleSourceShortestPaths(
     srcVertexId, propertyKeyEdgeValue, maxIterations, propertyKeyVertexValue));
 
 /*
- result vertices in graph will be:
+ vertices in resultGraph will be:
  (v0 {id:0, vertexValue:0.0d})
  (v1 {id:1, vertexValue:2.0d})
  (v2 {id:2, vertexValue:5.0d})
