@@ -79,8 +79,8 @@ Following wrapper-classes are provided, both of them are implemented as a [Scatt
 
 wrapper-class | description
 ---|---
-``GellyLabelPropagation`` | Wraps the original Gelly algorithm. If multiple values occur with the same frequency, the **greater value** will be selected. Arguments are: the maximum number of iterations and the property key access the label value.
-``GradoopLabelPropagation`` | Wraps an own implementation of a Gelly Scatter-Gather Iteration. If multiple values occur with the same frequency, the **smaller value** will be selected.  Arguments are: the maximum number of iterations and the property key access the label value.
+``GellyLabelPropagation`` | Wraps the original Gelly algorithm. If multiple values occur with the same frequency, the **greater value** will be selected. Arguments are: the maximum number of iterations and the property key to access the label value.
+``GradoopLabelPropagation`` | Wraps an own implementation of a Gelly Scatter-Gather Iteration. If multiple values occur with the same frequency, the **smaller value** will be selected.  Arguments are: the maximum number of iterations and the property key to access the label value.
 
 The application of ``GradoopLabelPropagation`` works as followed:
 
