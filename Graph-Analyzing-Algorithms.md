@@ -136,6 +136,54 @@ LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "v
 
 ## <a name="SSSP"></a>Single Source Shortest Path
 
+This class wrapps Gellys Single Source Shortest Path algorithm for directed weighted graphs, where the edge weight value is of type Double. It computes the shortest path from a given source vertex to all other vertices in the graph. The Gelly algorithm is implemented as a [Scatter-Gather Iteration](https://ci.apache.org/projects/flink/flink-docs-release-1.6/dev/libs/gelly/iterative_graph_processing.html#scatter-gather-iterations), where at each iteration each vertex sends the sum of its current distance and the weight of an outgoing edge to the neighbor connected by this edge. If there is a new minimum distance afterwards, a vertex updates its value. The computation terminates after the specified maximum number of iterations or when there are no value updates.
+
+``SingleSourceShortestPaths`` returns the initial graph with the shortest path from the source vertex to each other vertex written as property to the corresponding vertices. Arguments are:
+* source vertex id
+* property key to access the edge weight value
+* maximum number of iterations
+* property key to access the computed and stored shortest path in a vertex
+
+The application of ``SingleSourceShortestPaths `` works as followed:
+
+```java
+String graphString = "graph[" +
+      "(v0 {id:0, vertexValue:0.0d})" +
+      "(v1 {id:1, vertexValue:NULL})" +
+      "(v2 {id:2, vertexValue:NULL})" +
+      "(v3 {id:3, vertexValue:NULL})" +
+      "(v4 {id:4, vertexValue:NULL})" +
+      "(v0)-[e0 {edgeValue:2.0d}]->(v1)" +
+      "(v0)-[e1 {edgeValue:7.0d}]->(v2)" +
+      "(v0)-[e2 {edgeValue:6.0d}]->(v3)" +
+      "(v1)-[e3 {edgeValue:3.0d}]->(v2)" +
+      "(v1)-[e4 {edgeValue:6.0d}]->(v4)" +
+      "(v2)-[e5 {edgeValue:5.0d}]->(v4)" +
+      "(v3)-[e6 {edgeValue:1.0d}]->(v4)" +
+      "]";
+
+// load graph and get source vertex id
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
+Vertex srcVertex = getLoaderFromString(graphString).getVertexByVariable("v0");
+GradoopId srcVertexId = srcVertex.getId();
+
+// apply algorithm
+String propertyKeyEdgeValue = "edgeValue";
+int maxIterations = 10;
+String propertyKeyVertexValue = "vertexValue";
+graph = graph.callForGraph(new SingleSourceShortestPaths(
+    srcVertexId, propertyKeyEdgeValue, maxIterations, propertyKeyVertexValue));
+
+/*
+ result vertices in graph will be:
+ (v0 {id:0, vertexValue:0.0d})
+ (v1 {id:1, vertexValue:2.0d})
+ (v2 {id:2, vertexValue:5.0d})
+ (v3 {id:3, vertexValue:6.0d})
+ (v4 {id:4, vertexValue:7.0d})
+*/
+```
+
 ***
 
 ## <a name="Vertex-Degrees"></a>Vertex Degrees
