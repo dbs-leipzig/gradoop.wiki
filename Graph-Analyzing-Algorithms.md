@@ -200,7 +200,7 @@ wrapper-class | description
 ---|---
 ``AnnotateWeaklyConnectedComponents`` | Calls the Gelly algorithm to annotate the vertices (and edges if intended) with the corresponding component id. Arguments are: the maximum number of iterations, the property key to store the annotation and a boolean to determine if the edges are annotated, too.
 ``WeaklyConnectedComponentsAsCollection`` | Calls AnnotateWeaklyConnectedComponents and splits the Logical Graph into a Graph Collection by the given annotation property key, where each graph in this collection represents a weakly connected component.
-``ConnectedComponentsDistribution`` | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ```DataSet<Tuple3<String,Long,Long>>``` where each entry contains the components id, the corresponding number of vertices and edges.
+``ConnectedComponentsDistribution`` | Calls AnnotateWeaklyConnectedComponents and aggregates the number of vertices and edges for each component. Returns a ``DataSet<Tuple3<String,Long,Long>>`` where each entry contains the components id, the corresponding number of vertices and edges. If edges are not annotated, the edge value for each entry will be ``-1``.
 
 The application for ``WeaklyConnectedComponentsAsCollection`` and ``ConnectedComponentsDistribution`` works as followed:
 ```java
