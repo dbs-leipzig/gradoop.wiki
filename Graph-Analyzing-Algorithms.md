@@ -132,7 +132,7 @@ LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "v
 
 ## <a name="PageRank"></a>PageRank
 
-PageRank is actually an algorithm primary used to rank web search engine results by a calculated score, but it is also used in graph application domains for years now. The idea is, that important vertices tend to link to other important vertices. The algorithm operates in iterations, where vertices distribute their scores to their neighbors on outgoing edges, with the score divided evenly among those edges. Subsequently, the vertices update their scores based on the sum of values they receive.
+PageRank is actually an algorithm primary used to rank web search engine results by a calculated score, but it is also used in graph application domains for years now. The idea is that important vertices tend to link to other important vertices, with importance determined by a score. The algorithm operates in iterations, where vertices distribute their scores to their neighbors on outgoing edges, with the score divided evenly among those edges. Subsequently, the vertices update their scores based on the sum of values they receive.
 
 The initial score is set as the inverse of the number of vertices, the result scores will sum up to ``1.0``. The algorithm terminates after the given number of maximum iterations. ``PageRank`` returns the initial ``LogicalGraph`` with the PageRank scores written to the corresponding vertices as property. It takes 3 arguments, which are:
 * a property key to store and access the PageRank score
