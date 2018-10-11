@@ -132,6 +132,45 @@ LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "v
 
 ## <a name="PageRank"></a>PageRank
 
+PageRank is actually an algorithm primary used to rank web search engine results by a calculated score, but it is also used in graph application domains for years now. The idea is, that important vertices tend to link to other important vertices. The algorithm operates in iterations, where vertices distribute their scores to their neighbors on outgoing edges, with the score divided evenly among those edges. Subsequently, the vertices update their scores based on the sum of values they receive.
+
+The initial score is set as the inverse of the number of vertices, the result scores will sum up to ``1.0``. The algorithm terminates after the given number of maximum iterations. ``PageRank`` returns the initial ``LogicalGraph`` with the PageRank scores written to the corresponding vertices as property. It takes 3 arguments, which are:
+* a property key to store and access the PageRank score
+* a dampening factor (double between ``0.0.`` and ``1.0``), as the probability of following an out-link, otherwise jump to a random vertex
+* a maximum of iterations
+
+The application of ``PageRank`` works as followed:
+
+```java
+String graphString = "graph:[" +
+    "(eve {name:"Eve", city :"Dresden"})" +
+    "(alice {name:"Alice", city:"Leipzig"})" +
+    "(bob {name:"Bob", city:"Leipzig"})" +
+    "(eve)-[e0 {since:2013}]->(alice)" +
+    "(eve)-[e2 {since:2015}]->(bob)" +
+    "(alice)-[e1 {since:2014}]->(bob)" +
+    "(bob)-[e3 {since:2014}]->(alice)" +
+    ]";
+
+// load graph
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
+
+// apply algorithm
+String propertyKeyScore = "pageRankScore";
+double dampeningFactor = 0.85;
+int maxIterations = 40;
+
+LogicalGraph resultGraph = graph.callForGraph(new PageRank(
+    propertyKeyScore, dampeningFactor, maxIterations));
+
+/*
+ PageRank scores in result graph will converge at 
+ eve: 0.05 (only outgoing edges -> "unimportant")
+ alice: 0.475
+ bob: 0.475
+*/
+```
+
 ***
 
 ## <a name="SSSP"></a>Single Source Shortest Path
