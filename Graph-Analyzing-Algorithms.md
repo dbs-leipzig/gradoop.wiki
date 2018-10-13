@@ -67,7 +67,46 @@ global: 1.0
 
 ***
 
-## <a name="HITS"></a>Hyperlink-Induced Topic Search
+## <a name="HITS"></a>Hyperlink-Induced Topic Search (HITS)
+
+HITS, like PageRank, is a link analysis algorithm primary used to rate web pages. HITS differs between *hubs* and *authorities*, where in the graph analyzing domain a *hub* represents a vertex pointing to many other vertices and an *authority* represents a vertex linked by many different vertices. Therefor, two interdependent scores are computed and assigned to the vertices, the hub-score and the authority-score, both normalized by taking their square root.
+The algorithm terminates after either the given number of maximum iterations, when the total change in hub- and authority-scores over all vertices falls to or below a given convergence threshold value, or both.
+
+``HITS`` takes up to 4 arguments, which are:
+* a property key to store and access the authority-score
+* a property key to store and access the hub-score
+* a maximum of iterations (default: ``Integer.MAX_VALUE``)
+* a convergence threshold (default: ``Double.MAX_VALUE``)
+
+The application of ``HITS`` works as followed:
+
+```java
+String graphString = "graph[" +
+    "/* first community */" +
+    "(v0 {id:0})" +
+    "(v1 {id:1})" +
+    "(v2 {id:2})" +
+    "(v0)-[e0]->(v1)" +
+    "(v2)-[e1]->(v1)" +
+
+// read graph
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
+
+// apply algorithm
+String propertyKeyAuthorityScore = "aScore";
+String propertyKeyHubScore = "hScore";
+int maxIterations = 1;
+
+LogicalGraph resultGraph = graph.callForGraph(new HITS(
+    propertyKeyAuthorityScore, propertyKeyHubScore, maxIterations));
+
+/*
+ annotated vertices in result graph will be:
+ (v0 {id:0, aScore: 0.0d, hScore: 0.7071067811865475d}) with hScore is normalized sqrt(0.5)
+ (v1 {id:1, aScore: 1.0d, hScore: 0.0d})
+ (v2 {id:2, aScore: 0.0d, hScore: 0.7071067811865475d}) with hScore is normalized sqrt(0.5)
+*/
+```
 
 ***
 
@@ -85,7 +124,7 @@ wrapper-class | description
 The application of ``GradoopLabelPropagation`` works as followed:
 
 ```java
-String graph = "input[" +
+String graphString = "graph[" +
       "/* first community */" +
       "(v0 {id:0, value:\"A\"})" +
       "(v1 {id:1, value:\"A\"})" +
@@ -113,8 +152,14 @@ String graph = "input[" +
       "(v6)-[e15]->(v5)" +
       "]";
 
-LogicalGraph graph = getLoaderFromString(graph).getLogicalGraphByVariable("input")
-LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(10, "value"));
+// read graph
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph")
+
+// apply algorithm
+int maxIteration = 10;
+String propertyKeyLabel = "value";
+LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(
+    maxIteration, propertyKeyLabel));
 
 /*
  labeled vertices in resultGraph will be:
@@ -152,7 +197,7 @@ String graphString = "graph:[" +
     "(bob)-[e3 {since:2014}]->(alice)" +
     ]";
 
-// load graph
+// read graph
 LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
 
 // apply algorithm
