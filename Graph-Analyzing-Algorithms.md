@@ -227,6 +227,48 @@ LogicalGraph resultGraph = graph.callForGraph(new SingleSourceShortestPaths(
 
 ## <a name="Vertex-Degrees"></a>Vertex Degrees
 
+The gradoop wrapper-class ``DistinctVertexDegrees`` calls Flink Gellys ``VertexDegrees`` for directed graphs, which annotates all vertices of the graph with their degree, in-degree and out-degree. The degree value here is the number of adjacent vertices. It returns the initial ``LogicalGraph`` with the distinct degrees written to the vertices as properties. Arguments are:
+* property key to store and access the degree value
+* property key to store and access the in-degree value
+* property key to store and access the out-degree value
+* boolean to determine, if vertices with an in-degree of zero are included (optional, default: `true`)
+
+The application for ``DistinctVertexDegrees`` works as followed:
+
+```java
+String graphString = "graph[" +
+    "(v0 {id:0})" +
+    "(v1 {id:1})" +
+    "(v2 {id:2})" +
+    "(v3 {id:3})" +
+    "(v0)-[e0]->(v1)" +
+    "(v0)-[e1]->(v2)" +
+    "(v2)-[e2]->(v3)" +
+    "(v2)-[e3]->(v1)" +
+    "(v3)-[e4]->(v2)" +
+    "]";
+
+// read graph
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
+
+// apply algorithm
+String propertyKeyDegree = "degree";
+String propertyKeyInDegree = "inDegree";
+String propertyKeyOutDegree = "outDegree";
+boolean includeZeroDegreeVertices = true;
+
+LogicalGraph resultGraph = graph.callForGraph(new DistinctVertexDegrees(
+    propertyKeyDegree, propertyKeyInDegree, propertyKeyOutDegree, includeZeroDegreeVertices));
+
+/*
+ vertex annotations in result graph are
+ (v0 {id:0, degree:2L, inDegree:0L, outDegree:2L})
+ (v1 {id:1, degree:2L, inDegree:2L, outDegree:0L})
+ (v2 {id:2, degree:3L, inDegree:2L, outDegree:2L})
+ (v3 {id:3, degree:1L, inDegree:1L, outDegree:1L})
+*/
+```
+
 ***
 
 ## <a name="WCC"></a>Weakly Connected Components
@@ -255,14 +297,16 @@ String graphString = "graph[" +
     "(v4)-[e4]->(v5 {id:5, component:2})" +
     "]";
 
+// read graph
+LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
+
 // apply the algorithm
-String propertyKey = "wcc_id";
+String propertyKeyWcc = "wcc_id";
 boolean annotateEdges = true;
 int maxIterations = 20;
 
-LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
 GraphCollection result = graph.callForCollection(
-      new WeaklyConnectedComponentsAsCollection(propertyKey, maxIterations));
+      new WeaklyConnectedComponentsAsCollection(propertyKeyWcc, maxIterations));
 
 /*
  result contains two logical graphs:
