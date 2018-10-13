@@ -69,7 +69,7 @@ global: 1.0
 
 ## <a name="HITS"></a>Hyperlink-Induced Topic Search (HITS)
 
-HITS, like PageRank, is a link analysis algorithm primary used to rate web pages. HITS differs between *hubs* and *authorities*, where in the graph analyzing domain a *hub* represents a vertex pointing to many other vertices and an *authority* represents a vertex linked by many different vertices. Therefor, two interdependent scores are computed and assigned to the vertices, the hub-score and the authority-score, both normalized by taking their square root.
+HITS, like PageRank, is a link analysis algorithm primary used to rate web pages. HITS differs between *hubs* and *authorities*, where in the graph analyzing domain a *hub* represents a vertex with outgoing edges to many other vertices and an *authority* represents a vertex with incoming edges from many different vertices. Therefor, two interdependent scores are computed and assigned to the vertices, the hub-score and the authority-score, both normalized by taking their square root.
 The algorithm terminates after either the given number of maximum iterations, when the total change in hub- and authority-scores over all vertices falls to or below a given convergence threshold value, or both.
 
 ``HITS`` takes up to 4 arguments, which are:
