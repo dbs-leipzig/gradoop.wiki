@@ -82,7 +82,6 @@ The application of ``HITS`` works as followed:
 
 ```java
 String graphString = "graph[" +
-    "/* first community */" +
     "(v0 {id:0})" +
     "(v1 {id:1})" +
     "(v2 {id:2})" +
