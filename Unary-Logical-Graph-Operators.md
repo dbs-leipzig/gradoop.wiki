@@ -323,19 +323,7 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
 ```
 The resulting graph has the following structure:
 
-```java
-g0: [
-    (v_Person_0:Person {age_rounded:30,count:3L})
-    (v_Person_1:Person {age_rounded:40,count:1L})
-    (v_Person_2:Person {age_rounded:20,count:1L})
-
-    (v_Person_2)-[e_friendsWith_0:friendsWith{count:1L}]->(v_Person_0)
-    (v_Person_0)-[e_friendsWith_1:friendsWith{count:1L}]->(v_Person_2)
-    (v_Person_1)-[e_friendsWith_2:friendsWith{count:2L}]->(v_Person_0)
-    (v_Person_0)-[e_friendsWith_3:friendsWith{count:2L}]->(v_Person_0)
-    (v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
-]
-```
+[[/images/grouping-result.png|Structure of grouped graph]]
 ### Label Groups
 
 Imagine we would not have used a transformation function to remove nodes which are not of type `Person`, but still want to group over our `age_rounded` property for those nodes. For this job we could define a `VertexLabelGroup` as the following example shows:
@@ -353,23 +341,7 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
 
 This would lead to the following resulting graph:
 
-```java
-g0: [
-  (v_Company_0:Company )
-  (v_PersonAge_1:PersonAge {age_rounded:30,count:3L})
-  (v_PersonAge_2:PersonAge {age_rounded:20,count:1L})
-  (v_PersonAge_3:PersonAge {age_rounded:40,count:1L})
-
-  (v_PersonAge_1)-[e_friendsWith_0:friendsWith]->(v_PersonAge_3)
-  (v_PersonAge_2)-[e_worksAt_1:worksAt]->(v_Company_0)
-  (v_PersonAge_2)-[e_friendsWith_2:friendsWith]->(v_PersonAge_1)
-  (v_PersonAge_3)-[e_worksAt_3:worksAt]->(v_Company_0)
-  (v_PersonAge_1)-[e_friendsWith_4:friendsWith]->(v_PersonAge_1)
-  (v_PersonAge_3)-[e_friendsWith_5:friendsWith]->(v_PersonAge_1)
-  (v_PersonAge_1)-[e_worksAt_6:worksAt]->(v_Company_0)
-  (v_PersonAge_1)-[e_friendsWith_7:friendsWith]->(v_PersonAge_2)
-]
-```
+[[/images/grouping-label-groups-result.png|Structure of grouped graph]]
 
 For adding a `VertexLabelGroup` you can use one of the following four functions:
 
@@ -476,7 +448,6 @@ Method | Description
 [`RandomEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomEdgeSampling.java) | Computes an edge sampling of the graph. Retains randomly chosen edges of a given relative amount and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
 [`RandomVertexEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexEdgeSampling.java) | Computes an edge sampling of the graph. First selects randomly chosen vertices of a given relative amount and all edges which source- and target-vertices were chosen. Then randomly chooses edges of a given relative amount from this set of edges and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `vertexSampleSize`: relative amount of vertices in the sampled graph <br> `edgeSampleSize`: relative amount of edges in the sampled graph <br> `randomSeed`: seed-value for the random number generator <br> `vertexEdgeSamplingType`: can be  _simple_, _nonUniform_ or _nonUniformHybrid_
 [`PageRankSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/PageRankSampling.java) | Computes a PageRank-Sampling of the graph. Uses the [Gradoop-Wrapper of Flinks PageRank-algorithm](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#PageRank). Retains all vertices with a PageRank-score greater or equal/smaller than a given sampling threshold - depending on the Parameters set. If *all* vertices got the same PageRank-score, it can be decided whether to sample all vertices or none of them. Retains all edges which source- and target-vertices were chosen. There may retain some unconnected vertices in the sampled graph.<br>Parameters: <br> `dampeningFactor`: probability of following an out-link, otherwise jump to a random vertex <br> `maxIteration`: maximum number of algorithm iterations <br> `threshold`: threshold for the PageRank-score, determining if a vertex is sampled, e.g. 0.5 <br> `sampleGreaterThanThreshold`: sample vertices with a PageRank-score greater (`true`) or equal/smaller (`false`) the threshold <br> `keepVerticesIfSameScore`: sample all vertices (`true`) or none of them (`false`), if *all* got the same PageRank-score
-`RandomJumpSampling` | _following soon_
 
 ### Sampling example for RandomLimitedDegreeVertexSampling
 
