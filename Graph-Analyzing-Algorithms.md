@@ -7,6 +7,7 @@ Gradoop provides a collection of classes wrapping Flink&trade; Gellys library me
 | [Label Propagation](#Label-Propagation) |
 | [PageRank](#PageRank) |
 | [Single Source Shortest Path](#SSSP) |
+| [Triangle Counting](#Triangle-Counting) |
 | [Vertex Degrees](#Vertex-Degrees) |
 | [Weakly Connected Components](#WCC) |
 
@@ -14,17 +15,17 @@ Gradoop provides a collection of classes wrapping Flink&trade; Gellys library me
 
 ## <a name="Clustering-Coefficient"></a>Clustering Coefficient
 
-This algorithm computes the clustering coefficient as a measure of the degree to which vertices in a graph tend to build highly connected cluster. It is provided for both, directed and undirected graphs via ``GellyClusteringCoefficientDirected`` and ``GellyClusteringCoefficientUndirected``. 3 values will be computed, which are:
+This algorithm computes the clustering coefficient as a measure of the degree to which vertices in a graph tend to build highly connected cluster. It is provided for both, directed and undirected graphs and 3 values will be computed, which are:
 
 clustering coefficient | description
 ---|---
-*local* | Measures the connectedness of a single vertex regarding the connections of its neighborhood. The value will be between 0.0 and 1.0, where 0.0 is assigned when there are no edges between the neighbors and 1.0 if all neighbors are fully connected with each other. Therefor the local clustering coefficient is the number of edges between neighbors divided by the number of all potential edges between neighbors.
-*average* | This is the mean over all local values.
-*global* | Measures the connectedness of the graph itself by computing the ratio from closed triplets (triangles) to all triplets, open and closed ones. Its value is between 0.0 and 1.0, where 0.0 is assigned if there aren't any closed triplets and 1.0 if all triplets are closed.
+*local* | Measures the connectedness of a single vertex regarding the connections of its neighborhood. The value will be between 0.0 and 1.0, where 0.0 is assigned when there are no edges between the neighbors and 1.0 if all neighbors are fully connected with each other. Therefor the local clustering coefficient is the number of edges between neighbors divided by the number of all potential edges between neighbors. <br>- use ``GellyVertexClusteringCoefficientDirected`` resp. ``GellyVertexClusteringCoefficientUndirected``
+*average* | This is the mean over all local values. <br>- use ``AverageClusteringCoefficient``
+*global* | Measures the connectedness of the graph itself by computing the ratio from closed triplets (triangles) to all triplets, open and closed ones. Its value is between 0.0 and 1.0, where 0.0 is assigned if there aren't any closed triplets and 1.0 if all triplets are closed. <br>- use ``GellyGlobalClusteringCoefficientDirected`` resp. ``GellyGlobalClusteringCoefficientUndirected``
 
 The values for the local coefficient are written to the corresponding vertices as property. The values for the average and global coefficient are written to the graph head as property.
 
-The application for a directed graph works as followed:
+The application for a directed graph and the local clustering coefficient works as followed:
 ```java
 // graph with 3 fully connected vertices
 String graphString = "graph[" +
@@ -42,26 +43,19 @@ String graphString = "graph[" +
 
 // apply the algorithm
 LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
-LogicalGraph resultGraph = graph.callForGraph(new GellyClusteringCoefficientDirected());
+LogicalGraph resultGraph = graph.callForGraph(new GellyVertexClusteringCoefficientDirected());
 
 // read the coefficient values
 List<Vertex> vertices = resultGraph.getVertices().collect();
-GraphHead head = resultGraph.getGraphHead().collect().get(0);
 for (Vertex v : vertices) {
     double local = v.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_LOCAL).getDouble();
     System.out.println(v.getPropertyValue("id").toString() + ": " + local);
 }
-System.out.println("average: " + 
-    head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_AVERAGE).toString());
-System.out.println("global: " + 
-    head.getPropertyValue(ClusteringCoefficientBase.PROPERTY_KEY_GLOBAL).toString());
     
 /* this will print
 0: 1.0
 1: 1.0
 2: 1.0
-average: 1.0
-global: 1.0
 */
 ```
 
@@ -266,6 +260,12 @@ LogicalGraph resultGraph = graph.callForGraph(new SingleSourceShortestPaths(
  (v4 {id:4, vertexValue:7.0d})
 */
 ```
+
+***
+
+## <a name="Triangle-Counting"></a>Triangle Counting
+
+_following soon_
 
 ***
 
