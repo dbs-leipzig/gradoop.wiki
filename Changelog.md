@@ -1,4 +1,27 @@
-### Version [0.4.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.0) (Current Stable)
+### Version [0.4.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.2) (Current Stable)
+* PageRank sampling added
+* Mockito added for testing support
+* Multiple aggregation functions in a single aggregation operator
+* GraphCollection support for CSV Source/Sink
+* LGTM code quality badge
+* PropertyTransformation operator added
+* Weakly Connected Components runner added
+* CSV delimiter escaping
+
+**CSV format changed!** Through the newly added graph collection support for CSVDataSource/Sink and IndexedCSVDataSource/Sink, existing graphs created by these sinks from a previous release have to be transformed into the new representation. A `GradoopFormatConverter` is available in the `gradoop-examples` package to do this conversion. Use parameter `lgcsv` (for graphs created by the `CSVDataSink`) or `lgindexed` (for graphs created by the `IndexedCSVDataSink`) as input format and `csv` or `indexed` as output format. The outdated sources and sinks are renamed as `LogicalGraphCSVDataSource` and `LogicalGraphCSVDataSink` and will be removed in version `0.5.0`.
+
+### Version [0.4.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.1)
+* Cypher, Subgraph and SNA Benchmarks added
+* Predicate pushdown for HBase available
+* Split property type and value in HBase table layout
+* `NULL` and `Set` support in PropertyValues
+* Code coverage report 
+* Support graphs without edges
+* `.print()` added for `LogicalGraph` and `GraphCollection`
+* Aggregation example added
+* Sampling algorithms extended incl. Graph density computation
+
+### Version [0.4.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.0)
 * Upgrade Flink from 1.3.1 to 1.5.0
 * JSONDataSource and JSONDataSink are now marked as deprecated
 * CSVDataSource and CSVDataSink supporting all available property value types

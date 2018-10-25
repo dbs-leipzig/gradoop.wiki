@@ -24,7 +24,7 @@ Latest nightly build (additional repository is required):
 <repositories>
     <repository>
         <id>oss.sonatype.org-snapshot</id>
-        <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+        <url>https://oss.sonatype.org/content/repositories/snapshots</url>
         <releases><enabled>false</enabled></releases>
         <snapshots><enabled>true</enabled></snapshots>
     </repository>
@@ -104,6 +104,9 @@ LogicalGraph n2 = loader.getLogicalGraphByVariable("g2");
 LogicalGraph overlap = n2.overlap(n1);
 DataSink sink2 = new DOTDataSink("out/overlap.dot", true);
 overlap.writeTo(sink2);
+
+// Note that in flink you always need to call the execute method on the environment
+env.execute();
 ```
 To review and validate the results we use the `DOTDataSink` to write the result graphs in the `dot` format which can be compiled into an image with [Graphviz](https://www.graphviz.org). 
 

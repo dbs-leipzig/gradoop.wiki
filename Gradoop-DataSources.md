@@ -125,10 +125,11 @@ GraphCollection collection = dataSource.getGraphCollection();
 ***
 
 ### <a name="CSVDataSource"></a>CSVDataSource
-A DataSource to create an EPGM instance from CSV files. It expects files separated by vertices, edges and metadata in the following directory structure:
+A DataSource to create an EPGM instance from CSV files. It expects files separated by graphs, vertices, edges and metadata in the following directory structure:
 
 ```
  csvRoot
+   |- graphs.csv   # all graph head data
    |- vertices.csv # all vertex data
    |- edges.csv    # all edge data
    |- metadata.csv # metadata for all data contained in the graph
@@ -138,29 +139,42 @@ A DataSource to create an EPGM instance from CSV files. It expects files separat
 ```java
 DataSource dataSource = new CSVDataSource("/path/to/csv/input", config);
 ```
-Each line of the *vertices.csv* should contain an vertex identifier (12 Byte), a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
+
+Each line of the *graphs.csv* should contain a graph identifier (12 Byte), a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
+
+**Example graphs.csv**
+```
+000000000000000000000000;g1;graph1|2.75
+000000000000000000000001;g2;graph2|4
+```
+
+Each line of the *vertices.csv* should contain a vertex identifier (12 Byte), a list that stores the graphs this vertex belongs to, a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
 
 **Example vertices.csv**
 ```
-000000000000000000000000;A;foo|42|13.37
-000000000000000000000001;A;bar|23|19.84
-000000000000000000000002;B;1234|true|0.123
-000000000000000000000003;B;5678|false|4.123
-000000000000000000000004;B;2342||19.84
+000000000000000000000000;[000000000000000000000001];A;foo|42|13.37|NULL
+000000000000000000000001;[000000000000000000000001];A;bar|23|19.84|
+000000000000000000000002;[000000000000000000000000,000000000000000000000001];B;1234|true|0.123
+000000000000000000000003;[000000000000000000000000,000000000000000000000001];B;5678|false|4.123
+000000000000000000000004;[000000000000000000000001];B;2342||19.84
 ```
-Each line of the *edges.csv* should contain an edge identifier (12 Byte), the source vertex identifier, the target vertex identifier, a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
+Each line of the *edges.csv* should contain an edge identifier (12 Byte), , a list that stores the graphs this edge belongs to, the source vertex identifier, the target vertex identifier, a label and a list of properties separated by '|'. The types of the properties are defined in the *metadata.csv*.
 
 **Example edges.csv**
 ```
-000000000000000000000000;000000000000000000000000;000000000000000000000001;a;1234|13.37
-000000000000000000000002;000000000000000000000001;000000000000000000000002;b;3141
-000000000000000000000004;000000000000000000000004;000000000000000000000000;a;|19.84
-000000000000000000000005;000000000000000000000004;000000000000000000000000;b;
+000000000000000000000000;[000000000000000000000001];000000000000000000000000;000000000000000000000001;a;1234|13.37
+000000000000000000000001;[000000000000000000000001];000000000000000000000001;000000000000000000000000;a;5678|23.42
+000000000000000000000002;[000000000000000000000001];000000000000000000000001;000000000000000000000002;b;3141
+000000000000000000000003;[000000000000000000000000,000000000000000000000001];000000000000000000000002;000000000000000000000003;b;2718
+000000000000000000000004;[000000000000000000000001];000000000000000000000004;000000000000000000000000;a;|19.84
+000000000000000000000005;[000000000000000000000001];000000000000000000000004;000000000000000000000000;b;
 ```
 Each line of the *metadata.csv* should contain the entity type, label and a comma separated list of (property-label,type) tuples to define the data type of the properties of the edges and vertices.
 
 **Example metadata.csv**
 ```
+g;g1;a:string,b:double
+g;g2;a:string,b:int
 v;A;a:string,b:int,c:float
 v;B;a:long,b:boolean,c:double
 e;a;a:int,b:float
@@ -173,11 +187,22 @@ e;b;a:long
 A DataSource to create an EPGM instance from CSV files indexed by label. It expects files separated by label, e.g. in the following directory structure:
 ```
  csvRoot
-   |- Person.csv     # contains all vertices with label 'Person'
-   |- University.csv # contains all vertices with label 'University'
-   |- knows.csv      # contains all edges with label 'knows'
-   |- studyAy.csv    # contains all edges with label 'studyAt'
-   |- metadata.csv   # Meta data for all data contained in the graph
+    |- metadata.csv         # Meta data for all data contained in the graph
+    |- graphs/
+        |- g1
+            |- data.csv     # contains all graph heads with label g1
+        |- g2
+            |- data.csv     # contains all graph heads with label g2
+    |- vertices/
+        |- Person
+            |- data.csv     # contains all vertices with label 'Person'
+        |- University
+            |- data.csv     # contains all vertices with label 'University'
+    |- edges/
+        |- knows
+            |- data.csv     # contains all edges with label 'knows'
+        |- studyat
+            |- data.csv     # contains all edges with label 'studyAt' 
 ```
 The structure of the files and the call of the constructor are equal to [CSVDataSource](#CSVDataSource).
 

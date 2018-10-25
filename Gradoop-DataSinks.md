@@ -3,6 +3,7 @@ This section provides an overview of gradoop specific data sinks.
 | Gradoop Data Sinks | 
 |------------|
 | [DOTDataSink](#DOTDataSink) |
+| [GDLDataSink](#gdldatasink) |
 | [HBaseDataSink](#HBaseDataSink) |
 | [AccumuloDataSink](#AccumuloDataSink) |
 | [TLFDataSink](#TLFDataSink) |
@@ -36,6 +37,37 @@ digraph 0
 ```
 
 ***
+
+### GDLDataSink
+Writes an EPGM representation into a [GDL file](https://github.com/s1ck/gdl). The Path can be local (`file://`) or HDFS (`hdfs://`).
+
+**GDLDataSink example**
+```java
+LogicalGraph logicalGraph = ...
+DataSink dataSink = new GDLDataSink("/path/to/out.gdl");
+dataSink.write(logicalGraph);
+```
+
+**Example out.gdl**
+```
+g0:Community {interest:"Hadoop",vertexCount:3}[
+(v_Person_1:Person {gender:"m",city:"Dresden",name:"Dave",age:40})
+(v_Person_2:Person {locIP:"127.0.0.1",gender:"m",city:"Berlin",name:"Frank",age:35})
+(v_Person_3:Person {gender:"f",city:"Dresden",name:"Carol",age:30})
+
+
+(v_Person_3)-[e_knows_15:knows{since:2014}]->(v_Person_1)
+(v_Person_2)-[e_knows_1:knows{since:2015}]->(v_Person_1)
+(v_Person_2)-[e_knows_2:knows{since:2015}]->(v_Person_3)
+(v_Person_1)-[e_knows_14:knows{since:2014}]->(v_Person_3)
+(v_Person_3)-[e_knows_15]->(v_Person_1)
+(v_Person_1)-[e_knows_14]->(v_Person_3)
+(v_Person_3)-[e_knows_15]->(v_Person_1)
+]
+```
+
+***
+
 
 ### <a name="HBaseDataSink"></a>HBaseDataSink
 Converts runtime representation of EPGM elements into persistent representations and writes them to HBase. By default, graphs are stored in three tables: `graph_heads`, `vertices` and `edges`. The following example shows the result of inserting the graph below (represented as GDL) in a HBase database.
@@ -82,21 +114,6 @@ The `graph_heads` table stores the graph declaration and the row-keys of its ver
 The `vertices` table contains both vertices with five different columns: row-key of the graph (`column=m:g`), label of the vertex (`column=m:l`), row-key of the incoming/outgoing edge (`column=ie:x06` or `column=oe:x06`) and both properties. 
 
 The single edge is stored at `edges` table, including columns to reference to the row-id of the graph (`column=m:g`), label of the edge (`column=m:l`), the row-key of the source vertex (`column=m:s`) and the row-key of the target vertex (`column=m:t`).
-
-**HBaseDataSink example**
-```java
-GraphCollection graphCollection = ...
-// create hbase and gradoop-hbase configuration
-Configuration hBaseConfiguration = HBaseConfiguration.create();
-GradoopHBaseConfig gradoopConfig = GradoopHBaseConfig.getDefaultConfig(env);
-// get the EPGM store
-HBaseEPGMStore store = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hBaseConfiguration, gradoopConfig);
-// create the HBaseDataSink and write the GraphCollection
-DataSink sink = new HBaseDataSink(store, config);
-sink.write(graphCollection, true);
-store.flush();
-store.close();
-```
 
 ***
 
@@ -152,7 +169,7 @@ jsonDataSink.write(dataSource.getGraphCollection(), true);
 ***
 
 ### <a name="CSVDataSink"></a>CSVDataSink
-A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`). Three *.csv files will be created in the specified directory: `edges.csv`, `vertices.csv` and `metadata.csv`. Graph collections are not supported by this Sink at the moment.
+A graph data sink to write the logical graph as CSV files. Paths can be local (`file://`) or HDFS (`hdfs://`). Four *.csv files will be created in the specified directory: `graphs.csv`, `edges.csv`, `vertices.csv` and `metadata.csv`. 
 
 **CSVDataSink example**
 ```java
@@ -160,6 +177,14 @@ LogicalGraph logicalGraph = ...
 DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", config);
 csvDataSink.write(logicalGraph, true);
 ```
+
+**CSVDataSink example (graph collection)**
+```java
+GraphCollection graphCollection = ...
+DataSink csvDataSink = new CSVDataSink("/path/to/csv/out/", config);
+csvDataSink.write(logicalGraph, true);
+```
+
  If a metadata file already exists, it can be reused.
 
 **CSVDataSink example (with existing metadata file)**

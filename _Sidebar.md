@@ -16,16 +16,20 @@
 **Graph Operators**
 * [Unary Logical Graph Operators][unarylogicalgraphoperators]
 * [Binary Logical Graph Operators][binarylogicalgraphoperators]
-* Unary Graph Collection Operators
-* Binary Graph Collection Operators
+* [Unary Graph Collection Operators][unarygraphcollectionoperators]
+* [Binary Graph Collection Operators][binarygraphcollectionoperators]
 * Auxiliary Operators
 
+**[Graph Analyzing Algorithms][graphanalyzingalgorithms]**
+
 **Gradoop Store**
-* Store API
+* [Store API](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Store-API)
 * [Gradoop Accumulo Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-Accumulo-Store)
-* Gradoop HBase Store
+* [Gradoop HBase Store](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-HBase-Store)
 
 **[Changelog][changelog]**
+
+**[JavaDoc (Snapshot)][javadoc]**
 
 [home]: https://github.com/dbs-leipzig/gradoop/wiki
 [gettingstarted]: https://github.com/dbs-leipzig/gradoop/wiki/Getting-started
@@ -35,4 +39,8 @@
 [sinks]: https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks
 [unarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators
 [binarylogicalgraphoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators
+[unarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators
+[binarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators
+[graphanalyzingalgorithms]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
+[javadoc]: https://dbs-leipzig.github.io/gradoop/

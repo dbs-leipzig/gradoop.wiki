@@ -1,12 +1,14 @@
 This section provides an overview of unary graph to graph operators, which consume one graph as input.
 
-| Unary Logical Graph Operators | 
+| Unary Logical Graph Operators |
 |------------|
 | [Aggregation](#Aggregation) |
-| [Matching](#Matching) |
+| [Pattern Matching](#Pattern-Matching) |
 | [Transformation](#Transformation) |
+| [Property transformation](#Property-Transformation) |
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
+| [Sampling](#Sampling) |
 
 ***
 
@@ -15,7 +17,7 @@ This section provides an overview of unary graph to graph operators, which consu
 In general, aggregation operators are used to combine *N* values into a single one.
 In the case of Gradoop, they are used to reduce some kind of information that is contained in a graph down to a single value.
 The aggregate operator is implemented as `aggregate()` function for the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) class.
-It takes an aggregate function as an input and outputs the original graph with the result of the aggregate function as a new property. Most aggregate functions require a string denoting the name of the property or label they are being applied to. In the following, they shall be referred to as `[propertyName]` or `[labelName]`.
+It takes any amount of aggregate functions as an input and outputs the original graph with the result of each aggregate function as a new property. Most aggregate functions require a string denoting the name of the property or label they are being applied to. In the following, they shall be referred to as `[propertyName]` or `[labelName]`.
 Gradoop provides the following aggregate functions:
 
 Function | Description | Returns
@@ -24,7 +26,7 @@ Function | Description | Returns
 [`MinVertexProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinVertexProperty.java) | Aggregate function computing the minimum of a specified property over all vertices. | `LogicalGraph` with the aggregated property `min_[propertyName]: [value]`
 [`MaxEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/max/MaxEdgeProperty.java) | Aggregate function computing the maximum of a specified property over all edges | `LogicalGraph` with the aggregated property `max_[propertyName]: [value]`
 [`MinEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinEdgeProperty.java) | Aggregate function computing the minimum of a specified property over all edges | `LogicalGraph` with the aggregated property `min_[propertyName]: [value]`
-[`SumEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumEdgeProperty.java) | Aggregate function calculates the sum of a specified property over all edges | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]` 
+[`SumEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumEdgeProperty.java) | Aggregate function calculates the sum of a specified property over all edges | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]`
 [`SumVertexProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumVertexProperty.java) | Aggregate function calculates the sum of a specified property over all vertices | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]`
 [`EdgeCount`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/count/EdgeCount.java) | Aggregate function computing the edge count of a graph | `LogicalGraph` with the aggregated property `edgeCount: [integer]`
 [`VertexCount`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/count/VertexCount.java) | Aggregate function computing the vertex count of a graph | `LogicalGraph` with the aggregated property `vertexCount: [integer]`
@@ -33,9 +35,9 @@ Function | Description | Returns
 
 ### Aggregate example
 
-Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
-Now we could use the aggregate function to get some more insights into the information that is contained in that graph.  
-For example, we could be interested in the mean age of all persons.  
+Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).
+Now we could use the aggregate function to get some more insights into the information that is contained in that graph.
+For example, we could be interested in the mean age of all persons.
 To achieve that we would
 1. extract a sub-graph containing only the vertices labeled "Person"
 2. aggregate the sum of all the persons ages
@@ -47,8 +49,7 @@ SumVertexProperty sumPropertyAge = new SumVertexProperty("age");
 LogicalGraph meanAgeAggregation =
   n1
     .subgraph(v -> v.getLabel().equals("Person"), e -> true)
-    .aggregate(sumPropertyAge)
-    .aggregate(new VertexCount())
+    .aggregate(sumPropertyAge, new VertexCount())
     .transformGraphHead(new TransformationFunction<GraphHead>() {
       @Override
       public GraphHead apply(GraphHead graphHead, GraphHead el1) {
@@ -71,9 +72,88 @@ n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
 
 ***
 
-## <a name="Matching"></a>Matching
+## <a name="Pattern-Matching"></a>Pattern Matching
 
-tbd.
+In graph analytics, pattern matching is one of the most important and challenging tasks.
+The `LogicalGraph` class implements the method `query` to apply Cypher queries on the data graph.
+The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
+
+#### `query()`
+
+The method applies an engine that uses vertex homomorphism and edge isomorphism as default morphism strategies.
+As pattern matching is the purpose of this method, only the MATCH and WHERE keywords of the Cypher query language are supported.
+The vertex and edge data of the data graph elements is attached to the resulting vertices. In its more simple forms, the method uses no statistics about the data graph which may result in bad runtime performance.
+Use [GraphStatistics](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/matching/common/statistics/GraphStatistics.java) to provide statistics for the query planner.
+The `query` method is overloaded.
+The following table describes each form of the method in detail:
+
+Signature | Description
+---|---
+`query(String query)` | Simplest form. Works as described above
+`query(String query, String constructionPattern)` | Allows for the creation of new graph elements based on variable bindings of the match pattern
+`query(String query, GraphStatistics graphStatistics)` | Allows handling of existing graph statistics
+`query(String query, String constructionPattern, GraphStatistics graphStatistics)` | Allows for both the creation of new graph elements as well as the application of existing graph statistics
+`query(String query, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | If `attachData` is set to `true`, the original vertex and edge data is attached to the result. Possible match strategies are `ISOMORPHISM` and `HOMOMORPHISM`
+`query(String query, String constructionPattern, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | Same as above with the additional possibility to define a construction pattern
+
+### Pattern matching example using Cypher query language
+Consider the social graph form the [quickstart]().
+Say, we are interested in analyzing Marc's circle of friends. Using the `cypher` method, we could define a pattern which describes the relation "friend of Marc"
+
+```java
+String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+      " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
+      " WHERE a <> c AND b.name = \"Marc\"";
+
+GraphCollection friendsOfMarc = n1.query(cypherQuery);
+```
+
+The query above results in the following graph collection:
+
+```java
+gc[
+    g0:graph[
+	(a:Person {name: Sara, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Jacob, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a)
+    ],
+    g1:graph[
+	(a:Person {name: Jacob, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Sara, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a)
+    ]
+]
+```
+
+A useful feature of the `query` method is the ability to define new graph elements based on variable bindings of the match pattern. Let's define a new relation between Marc's friends called 'acquaintance':
+> Note: It is necessary to define the new element with an assigned variable. This could change in the future.
+
+```java
+String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+      " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
+      " WHERE a <> c AND b.name = \"Marc\"";
+
+String constructionPattern = "(b)<-[e0]-(a)-[e_new0:acquaintance]->(c)<-[e1]-(b)," +
+      " (c)-[e_new1:acquaintance]->(a)," +
+      " (c)-[e2]->(b)-[e3]->(a)";
+
+GraphCollection acquaintances = n1.query(cypherQuery, constructionPattern);
+```
+
+Resulting graph collection:
+
+```java
+gc[
+    g0:graph[
+	(a:Person {name: Sara, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Jacob, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a),
+	(a)-[:acquaintance]->(c)-[:acquaintance]->(a)
+    ],
+    g1:graph[
+	(a:Person {name: Jacob, age: 33})-[:friendsWith]->(b:Person {name: Marc, age:40})-[:friendsWith]->(c:Person {name: Sara, age:27}),
+	(c)-[:friendsWith]->(b)-[:friendsWith]->(a),
+	(c)-[:acquaintance]->(a)-[:acquaintance]->(c)
+    ]
+]
+```
 
 ***
 
@@ -128,9 +208,180 @@ g1:graph[
 
 ***
 
-## <a name="Grouping"></a>Grouping
+## <a name="Property-Transformation"></a>Property transformation
 
-tbd.
+The property transformation operation is a convenience function for a [`Transformation`](#Transformation) on properties.
+This alteration can either affect the properties of graph-head, edges or vertices.
+
+Every property transformation method of the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) expects a [`PropertyTransformationFunction`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/PropertyTransformationFunction.java) as input. This interface defines a method called `execute`.
+The method takes the current version of the [`PropertyValue`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-common/src/main/java/org/gradoop/common/model/impl/properties/PropertyValue.java) as input. The implementation is able to transform the `PropertyValue` by updating the current version and returning it.
+
+The following property transformation functions are defined as methods for the `LogicalGraph` class:
+
+Function | Description | Expects
+---------|-------------|--------
+`transformGraphHeadProperties` | Transforms the value of a graphHead property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+`transformVertexProperties` | Transforms the value of a vertex property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+`transformEdgeProperties` | Transforms the value of an edge property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+
+### Property transformation example
+
+Consider the social graph from the [quickstart](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started) example.
+Suppose that we want to round the age of every person from the graph g1.
+We could update the age property like this:
+
+```java
+PropertyTransformationFunction roundPropertyAge = new PropertyTransformationFunction() {
+      @Override
+      public PropertyValue execute(PropertyValue value) {
+        value.setLong((Long)(Math.round(value.getLong()/10.0) * 10));
+        return value;
+      }
+    };
+
+LogicalGraph n1WithRoundedAge = n1
+  .subgraph(v -> v.getLabel().equals("Person"), e -> true)
+  .transformVertexProperties("age", roundPropertyAge);
+```
+
+The resulting graph has the following structure:
+
+```java
+g1:graph[
+	(p1:Person {name: "Bob", age: 20})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
+  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 30})-[:friendsWith]->(p2)
+ 	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40})-[:friendsWith]->(p3)
+  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 30})-[:friendsWith]->(p4)
+]
+```
+
+***
+
+## <a name="Grouping"></a>Grouping
+By using the grouping operator you can achieve a structural grouping of vertices and edges to condense a graph and thus help to uncover insights about patterns and statistics hidden in the graph.
+
+### Strategies
+
+Gradoop defines the following two strategies applicable for grouping: `GROUP_REDUCE` and `GROUP_COMBINE`. By default `GROUP_REDUCE` is used.
+
+In some cases with bad distribution of vertex grouping keys it may be desirable to combine vertex tuples using a `CombineGroup` transformation to potentially reduce network traffic. This behaviour is represented by the `GROUP_COMBINE` strategy. For more information see [this](https://ci.apache.org/projects/flink/flink-docs-master/dev/batch/dataset_transformations.html#groupcombine-on-a-grouped-dataset).
+
+### Functions
+
+For grouping any of the following functions can be applied to a [`LogicalGraph`](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/epgm/LogicalGraph.html) object.
+
+Function | Description | Expects
+---------|-------------|--------
+`groupBy` | Groups vertices based on the given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html) (MaxAggregator, MinAggregator, SumAggregator) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+
+### Grouping example
+
+Consider the social graph from the quickstart example. For our grouping example we will first extract all nodes of type `Person` and then calculate a rounded age which we are going to use for grouping:
+
+```java
+LogicalGraph preprocessedGraph = n1
+  .vertexInducedSubgraph(new ByLabel<>("Person"))
+  .transformVertices(new TransformationFunction<Vertex>() {
+      @Override
+      public Vertex apply(Vertex vertex, Vertex el1) {
+        int age = vertex.getPropertyValue("age").getInt();
+        vertex.setProperty("age_rounded", (int)MathUtils.round(age, -1));
+        return vertex;
+      }
+    });
+```
+
+```java
+LogicalGraph summarizedGraph = preprocessedGraph
+  .groupBy(Arrays.asList(Grouping.LABEL_SYMBOL, "age_rounded")),
+    singletonList(new CountAggregator("count")),
+    singletonList(Grouping.LABEL_SYMBOL),
+    singletonList(new CountAggregator("count")),
+    GroupingStrategy.GROUP_REDUCE);
+```
+
+The resulting graph is shown below the next example.
+
+### Grouping example using GroupingBuilder
+
+Alternatively you can use the GroupingBuilder which offers [more options](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/Grouping.GroupingBuilder.html).
+The following example leads to the same result as the traditional grouping operation shown above.
+
+```java
+// Perform grouping on preprocessedGraph
+LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
+  .setStrategy(GroupingStrategy.GROUP_REDUCE)
+  .addVertexGroupingKey("age_rounded")
+  .useVertexLabel(true)
+  .useEdgeLabel(true)
+  .addVertexAggregator(new CountAggregator())
+  .addEdgeAggregator(new CountAggregator())
+  .build()
+  .execute(preprocessedGraph);
+```
+The resulting graph has the following structure:
+
+```java
+g0: [
+    (v_Person_0:Person {age_rounded:30,count:3L})
+    (v_Person_1:Person {age_rounded:40,count:1L})
+    (v_Person_2:Person {age_rounded:20,count:1L})
+
+    (v_Person_2)-[e_friendsWith_0:friendsWith{count:1L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_1:friendsWith{count:1L}]->(v_Person_2)
+    (v_Person_1)-[e_friendsWith_2:friendsWith{count:2L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_3:friendsWith{count:2L}]->(v_Person_0)
+    (v_Person_0)-[e_friendsWith_4:friendsWith{count:2L}]->(v_Person_1)
+]
+```
+### Label Groups
+
+Imagine we would not have used a transformation function to remove nodes which are not of type `Person`, but still want to group over our `age_rounded` property for those nodes. For this job we could define a `VertexLabelGroup` as the following example shows:
+
+```java
+// Perform grouping on preprocessedGraph
+LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
+  .setStrategy(GroupingStrategy.GROUP_REDUCE)
+  .useVertexLabel(true)
+  .useEdgeLabel(true)
+  .addVertexLabelGroup("Person", "PersonAge", Arrays.asList("age_rounded"), Arrays.asList(new CountAggregator()))
+  .build()
+  .execute(preprocessedGraph);
+```
+
+This would lead to the following resulting graph:
+
+```java
+g0: [
+  (v_Company_0:Company )
+  (v_PersonAge_1:PersonAge {age_rounded:30,count:3L})
+  (v_PersonAge_2:PersonAge {age_rounded:20,count:1L})
+  (v_PersonAge_3:PersonAge {age_rounded:40,count:1L})
+
+  (v_PersonAge_1)-[e_friendsWith_0:friendsWith]->(v_PersonAge_3)
+  (v_PersonAge_2)-[e_worksAt_1:worksAt]->(v_Company_0)
+  (v_PersonAge_2)-[e_friendsWith_2:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_3)-[e_worksAt_3:worksAt]->(v_Company_0)
+  (v_PersonAge_1)-[e_friendsWith_4:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_3)-[e_friendsWith_5:friendsWith]->(v_PersonAge_1)
+  (v_PersonAge_1)-[e_worksAt_6:worksAt]->(v_Company_0)
+  (v_PersonAge_1)-[e_friendsWith_7:friendsWith]->(v_PersonAge_2)
+]
+```
+
+For adding a `VertexLabelGroup` you can use one of the following four functions:
+
+Function | Description | Expects
+---------|-------------|--------
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. | `String` label,<br> `List<String>` groupingKeys
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. | `String` label,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
+
+
+This could be applied analogously for edges using an `EdgeLabelGroup`.
 
 ***
 
@@ -138,7 +389,7 @@ tbd.
 
 A subgraph is a logical graph which contains only vertices and edges that fulfill a given vertex and/or edge predicate. The associated operators are implemented as functions `.subgraph()`, `.vertexInducedSubgraph()` and `.edgeInducedSubgraph()` that can be called on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) instance. The former allows one of five available execution strategies to be defined, which are listed in the table below.
 
-Strategy | Description 
+Strategy | Description
 ---------|-------------
 `Subgraph.Strategy.BOTH` | Applies both filter functions on the input vertex and edge data set. This is the standard strategy of the `.subgraph()` function. Note, that this operator does not verify the consistency of the resulting graph.
 `Subgraph.Strategy.BOTH_VERIFIED` | Applies both filter functions on the input vertex and edge data set. In addition, this strategy verifies the consistency of the output graph.
@@ -148,7 +399,7 @@ Strategy | Description
 
 Frequently used filter expressions are predefined in Gradoop. The following table gives an overview of them and defines whether they can be used as filters for vertices (V) or edges (E) or both.
 
-Predefined Filter | Applicable for | Description 
+Predefined Filter | Applicable for | Description
 ---------|-------|------
 `True<>()` | V,E | Filter function represents logical true.
 `False<>()` | V,E | Filter function represents logical false.
@@ -158,29 +409,39 @@ Predefined Filter | Applicable for | Description
 `ByDifferentId<>(GradoopId id)` | V,E | Filters elements if their identifier is not equal to the given identifier.
 `ByTargetId<>(GradoopId id)` | E | Filters edges having the specified target vertex id.
 `BySourceId<>(GradoopId id)` | E | Filters edges having the specified source vertex id.
-`ByProperty<>(Property prop)`<br>`ByProperty<>(String key)`<br>`ByProperty<>(String key, PropertyValue value)`| V,E | Filter function to check if an EPGM element has a property with the specified key or key value combination. 
+`ByProperty<>(Property prop)`<br>`ByProperty<>(String key)`<br>`ByProperty<>(String key, PropertyValue value)`| V,E | Filter function to check if an EPGM element has a property with the specified key or key value combination.
 `InNoGraph<>()` | V,E | This filter returns true, if the element has not graph ids.
 `InGraph<>(GradoopId graphId)` | V,E | This filter returns true, if the element is contained in a graph specified by its id.
 `InAnyGraph<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in any of a set of given graphs.
 `InAllGraphs<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in all of a set of given graphs.
 `VertexRandomFilter<>(float sampleSize, long randomSeed)` | V | Creates a random value for each vertex and filters those that are below a given threshold.
 
+These filters (and other filters implementing the [`CombinableFilter`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/functions/filters/CombinableFilter.java) interface) may be combined using a logical `and`/`or` or inverted using a logical `not`:
+
+Filter Combination | Resulting Filter
+-------------------|-----------------
+`filter.and(otherFilter)` | Filters `filter` and `otherFilter` combined using a logical `and`, returns a filter accepting objects accepted by both filters.
+`filter.or(otherFilter)` | Filters `filter` and `otherFilter` combined using a logical `or`, returns a filter accepting objects accepted by at least one of the filters.
+`filter.negate()` | Filter `filter` inverted using a logical `not`, returns a filter accepting objects not accepted by the original filter.
+`new And<>(filter1, filter2, ...)` | Combine an arbitrary number of filters `filter1`, `filter2`, ... using a logical `and`. This is semantically equivalent to `filter1.and(filter2).and(...`.
+`new Or<>(filter1, filter2, ...)` | Combine an arbitrary number of filters `filter1`, `filter2`, ... using a logical `or`. This is semantically equivalent to `filter1.or(filter2).or(...`.
+
 ### Subgraph example
 
-The following code shows examples of the different subgraph functions:
+The following code shows examples of the different subgraph functions and the use of combined filters:
 
 ```java
 // Apply vertex and edge filter to the given graph n1 from quickstart
 LogicalGraph subgraph = n1
     .subgraph(
-        new LabelIsIn<>("Person", "Company"), 
+        new LabelIsIn<>("Person", "Company"),
         new ByLabel<>("worksAt")
     );
 
 // Apply vertex and edge filter with verifying the consistency (no "Company" vertices included)
 LogicalGraph verifiedSubgraph = n1
     .subgraph(
-        new LabelIsIn<>("Person", "Company"), 
+        new LabelIsIn<>("Person", "Company"),
         new ByLabel<>("friendsWith")
         Subgraph.Strategy.BOTH_VERIFIED
     );
@@ -192,4 +453,43 @@ LogicalGraph vertexInduced = n1
 // Apply only a edge filter function
 LogicalGraph edgeInduced = n1
     .edgeInducedSubgraph(new BySourceId<>(myGradoopId));
+
+// Apply a combined vertex filter function:
+LogicalGraph fromCombinedFilters = n1
+    .vertexInducedSubgraph(
+        new ByLabel<Vertex>("Person").and(new ByProperty<>("Name", PropertyValue.create("Marc")).negate())
+            .or(new ByLabel<>("Company")));
+```
+
+***
+
+## <a name="Sampling"></a>Sampling
+
+Graph sampling is a technique to pick a subset of vertices and/or edges from the original graph. This can be used to obtain a smaller graph if the whole graph is known or, if the graph is unknown, to explore the graph. The provided techniques are either vertex based, edge based, traversal based or a combination of these. They are implemented as operators for Gradoops [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) and return the sampled graph. The following sampling methods are provided:
+
+Method | Description
+---------|----------
+[`RandomVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount. Retains all edges which source- and target-vertices were chosen. There may retain some unconnected vertices in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomNonUniformVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomNonUniformVertexSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount and all edges which source- and target-vertices were chosen. A degree-dependent value is taken into account to have a bias towards high-degree vertices. There may retain some unconnected vertices in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomLimitedDegreeVertexSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomLimitedDegreeVertexSampling.java) | Computes a vertex sampling of the graph. Retains all vertices with a degree greater than a given degree threshold and degree type. Also retains randomly chosen vertices with a degree smaller or equal this threshold. Retains all edges which source- and target-vertices were chosen. <br> Parameters: <br> `sampleSize`: relative amount of vertices with degree smaller or equal the given degreeThreshold <br> `randomSeed`: seed-value for the random number generator <br> `degreeThreshold`: threshold for degrees of sampled vertices <br> `degreeType`: type of degree considered for sampling, see [`VertexDegree`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/functions/VertexDegree.java)
+[`RandomVertexNeighborhoodSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexNeighborhoodSampling.java) | Computes a vertex sampling of the graph. Retains randomly chosen vertices of a given relative amount and includes all neighbors of those vertices in the sampling. Retains all edges which source- and target-vertices were chosen. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator <br> `neighborType`: type of neighborhood considered for sampling, see [`Neighborhood`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/functions/Neighborhood.java)
+[`RandomEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomEdgeSampling.java) | Computes an edge sampling of the graph. Retains randomly chosen edges of a given relative amount and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `sampleSize`: relative amount of vertices in the sampled graph <br> `randomSeed`: seed-value for the random number generator
+[`RandomVertexEdgeSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/RandomVertexEdgeSampling.java) | Computes an edge sampling of the graph. First selects randomly chosen vertices of a given relative amount and all edges which source- and target-vertices were chosen. Then randomly chooses edges of a given relative amount from this set of edges and their associated source- and target-vertices. No unconnected vertices will retain in the sampled graph. <br> Parameters: <br> `vertexSampleSize`: relative amount of vertices in the sampled graph <br> `edgeSampleSize`: relative amount of edges in the sampled graph <br> `randomSeed`: seed-value for the random number generator <br> `vertexEdgeSamplingType`: can be  _simple_, _nonUniform_ or _nonUniformHybrid_
+[`PageRankSampling`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/sampling/PageRankSampling.java) | Computes a PageRank-Sampling of the graph. Uses the [Gradoop-Wrapper of Flinks PageRank-algorithm](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#PageRank). Retains all vertices with a PageRank-score greater or equal/smaller than a given sampling threshold - depending on the Parameters set. If *all* vertices got the same PageRank-score, it can be decided whether to sample all vertices or none of them. Retains all edges which source- and target-vertices were chosen. There may retain some unconnected vertices in the sampled graph.<br>Parameters: <br> `dampeningFactor`: probability of following an out-link, otherwise jump to a random vertex <br> `maxIteration`: maximum number of algorithm iterations <br> `threshold`: threshold for the PageRank-score, determining if a vertex is sampled, e.g. 0.5 <br> `sampleGreaterThanThreshold`: sample vertices with a PageRank-score greater (`true`) or equal/smaller (`false`) the threshold <br> `keepVerticesIfSameScore`: sample all vertices (`true`) or none of them (`false`), if *all* got the same PageRank-score
+
+### Sampling example for RandomLimitedDegreeVertexSampling
+
+```java
+// read the original graph
+LogicalGraph graph = readLogicalGraph("path/to/graph", "json");
+
+// define sampling parameters
+float sampleSize = 0.3; // retain vertex with degree smaller or equal degreeThreshold with a probability of 30%
+long randomSeed = 0L; // random seed can be 0
+long degreeThreshold = 3L; // sample all vertices with degree of degreeType greater than 3
+VertexDegree degreeType = VertexDegree.IN // consider in-degree for sampling
+
+// call sampling method
+LogicalGraph sample = new RandomLimitedDegreeVertexSampling(
+      sampleSize, randomSeed, degreeThreshold, degreeType)).sample(graph);
 ```
