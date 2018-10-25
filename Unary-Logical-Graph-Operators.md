@@ -1,10 +1,11 @@
 This section provides an overview of unary graph to graph operators, which consume one graph as input.
 
-| Unary Logical Graph Operators | 
+| Unary Logical Graph Operators |
 |------------|
 | [Aggregation](#Aggregation) |
 | [Pattern Matching](#Pattern-Matching) |
 | [Transformation](#Transformation) |
+| [Property transformation](#PropertyTransformation) |
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
@@ -25,7 +26,7 @@ Function | Description | Returns
 [`MinVertexProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinVertexProperty.java) | Aggregate function computing the minimum of a specified property over all vertices. | `LogicalGraph` with the aggregated property `min_[propertyName]: [value]`
 [`MaxEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/max/MaxEdgeProperty.java) | Aggregate function computing the maximum of a specified property over all edges | `LogicalGraph` with the aggregated property `max_[propertyName]: [value]`
 [`MinEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinEdgeProperty.java) | Aggregate function computing the minimum of a specified property over all edges | `LogicalGraph` with the aggregated property `min_[propertyName]: [value]`
-[`SumEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumEdgeProperty.java) | Aggregate function calculates the sum of a specified property over all edges | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]` 
+[`SumEdgeProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumEdgeProperty.java) | Aggregate function calculates the sum of a specified property over all edges | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]`
 [`SumVertexProperty`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/sum/SumVertexProperty.java) | Aggregate function calculates the sum of a specified property over all vertices | `LogicalGraph` with the aggregated property `sum_[propertyName]: [value]`
 [`EdgeCount`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/count/EdgeCount.java) | Aggregate function computing the edge count of a graph | `LogicalGraph` with the aggregated property `edgeCount: [integer]`
 [`VertexCount`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/count/VertexCount.java) | Aggregate function computing the vertex count of a graph | `LogicalGraph` with the aggregated property `vertexCount: [integer]`
@@ -34,9 +35,9 @@ Function | Description | Returns
 
 ### Aggregate example
 
-Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).  
-Now we could use the aggregate function to get some more insights into the information that is contained in that graph.  
-For example, we could be interested in the mean age of all persons.  
+Consider the social graph from our [quickstart section](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started).
+Now we could use the aggregate function to get some more insights into the information that is contained in that graph.
+For example, we could be interested in the mean age of all persons.
 To achieve that we would
 1. extract a sub-graph containing only the vertices labeled "Person"
 2. aggregate the sum of all the persons ages
@@ -83,7 +84,7 @@ The method applies an engine that uses vertex homomorphism and edge isomorphism 
 As pattern matching is the purpose of this method, only the MATCH and WHERE keywords of the Cypher query language are supported.
 The vertex and edge data of the data graph elements is attached to the resulting vertices. In its more simple forms, the method uses no statistics about the data graph which may result in bad runtime performance.
 Use [GraphStatistics](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/matching/common/statistics/GraphStatistics.java) to provide statistics for the query planner.
-The `query` method is overloaded.   
+The `query` method is overloaded.
 The following table describes each form of the method in detail:
 
 Signature | Description
@@ -202,6 +203,55 @@ g1:graph[
   (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 27, university: "University Leipzig"})-[:friendsWith]->(p2)
  	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40, university: "University Leipzig"})-[:friendsWith]->(p3)
   (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 33, university: "University Leipzig"})-[:friendsWith]->(p4)
+]
+```
+
+***
+
+## <a name="PropertyTransformation"></a>Property transformation
+
+The property transformation operation is a convenience function for a [`Transformation`](#Transformation) on properties.
+This alteration can either affect the properties of graph-head, edges or vertices.
+
+Every property transformation method of the [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) expects a [`PropertyTransformationFunction`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/PropertyTransformationFunction.java) as input. This interface defines a method called `execute`.
+The method takes the current version of the [`PropertyValue`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-common/src/main/java/org/gradoop/common/model/impl/properties/PropertyValue.java) as input. The implementation is able to transform the `PropertyValue` by updating the current version and returning it.
+
+The following property transformation functions are defined as methods for the `LogicalGraph` class:
+
+Function | Description | Expects
+---------|-------------|--------
+`transformGraphHeadProperties` | Transforms the value of a graphHead property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+`transformVertexProperties` | Transforms the value of a vertex property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+`transformEdgeProperties` | Transforms the value of an edge property matching the specified property key using the given transformation functions. | `String` propertyKey, `PropertyTransformationFunction`
+
+### Property transformation example
+
+Consider the social graph from the [quickstart](https://github.com/dbs-leipzig/gradoop/wiki/Getting-started) example.
+Suppose that we want to round the age of every person from the graph g1.
+We could update the age property like this:
+
+```java
+PropertyTransformationFunction roundPropertyAge = new PropertyTransformationFunction() {
+      @Override
+      public PropertyValue execute(PropertyValue value) {
+        value.setLong((Long)(Math.round(value.getLong()/10.0) * 10));
+        return value;
+      }
+    };
+
+LogicalGraph n1WithRoundedAge = n1
+  .subgraph(v -> v.getLabel().equals("Person"), e -> true)
+  .transformVertexProperties("age", roundPropertyAge);
+```
+
+The resulting graph has the following structure:
+
+```java
+g1:graph[
+	(p1:Person {name: "Bob", age: 20})-[:friendsWith]->(p2:Person{name: "Alice", age: 30})-[:friendsWith]->(p1)
+  (p2)-[:friendsWith]->(p3:Person {name: "Jacob", age: 30})-[:friendsWith]->(p2)
+ 	(p3)-[:friendsWith]->(p4:Person{name: "Marc", age: 40})-[:friendsWith]->(p3)
+  (p4)-[:friendsWith]->(p5:Person{name: "Sara", age: 30})-[:friendsWith]->(p4)
 ]
 ```
 
@@ -339,7 +389,7 @@ This could be applied analogously for edges using an `EdgeLabelGroup`.
 
 A subgraph is a logical graph which contains only vertices and edges that fulfill a given vertex and/or edge predicate. The associated operators are implemented as functions `.subgraph()`, `.vertexInducedSubgraph()` and `.edgeInducedSubgraph()` that can be called on a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/LogicalGraph.java) instance. The former allows one of five available execution strategies to be defined, which are listed in the table below.
 
-Strategy | Description 
+Strategy | Description
 ---------|-------------
 `Subgraph.Strategy.BOTH` | Applies both filter functions on the input vertex and edge data set. This is the standard strategy of the `.subgraph()` function. Note, that this operator does not verify the consistency of the resulting graph.
 `Subgraph.Strategy.BOTH_VERIFIED` | Applies both filter functions on the input vertex and edge data set. In addition, this strategy verifies the consistency of the output graph.
@@ -349,7 +399,7 @@ Strategy | Description
 
 Frequently used filter expressions are predefined in Gradoop. The following table gives an overview of them and defines whether they can be used as filters for vertices (V) or edges (E) or both.
 
-Predefined Filter | Applicable for | Description 
+Predefined Filter | Applicable for | Description
 ---------|-------|------
 `True<>()` | V,E | Filter function represents logical true.
 `False<>()` | V,E | Filter function represents logical false.
@@ -359,7 +409,7 @@ Predefined Filter | Applicable for | Description
 `ByDifferentId<>(GradoopId id)` | V,E | Filters elements if their identifier is not equal to the given identifier.
 `ByTargetId<>(GradoopId id)` | E | Filters edges having the specified target vertex id.
 `BySourceId<>(GradoopId id)` | E | Filters edges having the specified source vertex id.
-`ByProperty<>(Property prop)`<br>`ByProperty<>(String key)`<br>`ByProperty<>(String key, PropertyValue value)`| V,E | Filter function to check if an EPGM element has a property with the specified key or key value combination. 
+`ByProperty<>(Property prop)`<br>`ByProperty<>(String key)`<br>`ByProperty<>(String key, PropertyValue value)`| V,E | Filter function to check if an EPGM element has a property with the specified key or key value combination.
 `InNoGraph<>()` | V,E | This filter returns true, if the element has not graph ids.
 `InGraph<>(GradoopId graphId)` | V,E | This filter returns true, if the element is contained in a graph specified by its id.
 `InAnyGraph<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in any of a set of given graphs.
@@ -384,14 +434,14 @@ The following code shows examples of the different subgraph functions and the us
 // Apply vertex and edge filter to the given graph n1 from quickstart
 LogicalGraph subgraph = n1
     .subgraph(
-        new LabelIsIn<>("Person", "Company"), 
+        new LabelIsIn<>("Person", "Company"),
         new ByLabel<>("worksAt")
     );
 
 // Apply vertex and edge filter with verifying the consistency (no "Company" vertices included)
 LogicalGraph verifiedSubgraph = n1
     .subgraph(
-        new LabelIsIn<>("Person", "Company"), 
+        new LabelIsIn<>("Person", "Company"),
         new ByLabel<>("friendsWith")
         Subgraph.Strategy.BOTH_VERIFIED
     );
