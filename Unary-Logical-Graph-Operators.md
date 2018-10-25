@@ -5,7 +5,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Aggregation](#Aggregation) |
 | [Pattern Matching](#Pattern-Matching) |
 | [Transformation](#Transformation) |
-| [Property transformation](#PropertyTransformation) |
+| [Property transformation](#Property-Transformation) |
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
@@ -208,7 +208,7 @@ g1:graph[
 
 ***
 
-## <a name="PropertyTransformation"></a>Property transformation
+## <a name="Property-Transformation"></a>Property transformation
 
 The property transformation operation is a convenience function for a [`Transformation`](#Transformation) on properties.
 This alteration can either affect the properties of graph-head, edges or vertices.
