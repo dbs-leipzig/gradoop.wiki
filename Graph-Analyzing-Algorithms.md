@@ -6,6 +6,7 @@ Gradoop provides a collection of classes wrapping Flink&trade; Gellys library me
 | [Hyperlink-Induced Topic Search](#HITS) |
 | [Label Propagation](#Label-Propagation) |
 | [PageRank](#PageRank) |
+| [Random Jump](#Random-Jump) |
 | [Single Source Shortest Path](#SSSP) |
 | [Triangle Counting](#Triangle-Counting) |
 | [Vertex Degrees](#Vertex-Degrees) |
@@ -208,6 +209,12 @@ LogicalGraph resultGraph = graph.callForGraph(new PageRank(
  bob: 0.475
 */
 ```
+
+***
+
+## <a name="Random-Jump"></a>Random Jump
+
+_following soon_
 
 ***
 
