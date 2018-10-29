@@ -1,4 +1,4 @@
-Gradoop provides a collection of classes wrapping Flink&trade; Gellys library methods for analyzing graphs. Thereby it is possible to apply those methods to Gradoops extended property graph model. This section gives an overview of the [implemented wrapper-classes](https://github.com/dbs-leipzig/gradoop/tree/develop/gradoop-flink/src/main/java/org/gradoop/flink/algorithms/gelly) and their application.
+Gradoop provides a collection of classes for analyzing graphs by either wrapping Flink&trade; Gelly library methods or implementing own algorithms. Thereby it is possible to apply those methods to Gradoops extended property graph model. This section gives an overview of the [implemented classes](https://github.com/dbs-leipzig/gradoop/tree/develop/gradoop-flink/src/main/java/org/gradoop/flink/algorithms/gelly) and their application.
 
 | Graph Analyzing Algorithms | 
 |------------|
