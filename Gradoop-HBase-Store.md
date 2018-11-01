@@ -36,7 +36,8 @@ GradoopHBaseConfig config = GradoopHBaseConfig.getDefaultConfig();
 HBaseConfiguration hbconfig = HBaseConfiguration.create();
 
 // create store
-HBaseEPGMStore graphStore = HBaseEPGMStoreFactory.createOrOpenEPGMStore(hbconfig, config);
+HBaseEPGMStore graphStore = HBaseEPGMStoreFactory
+    .createOrOpenEPGMStore(hbconfig, config);
 ```
 
 Now let's add some graph elements
@@ -57,7 +58,8 @@ Read data from store
 
 ```
 // data source
-GradoopFlinkConfig flinkConfig = GradoopFlinkConfig.createConfig(getExecutionEnvironment());
+GradoopFlinkConfig flinkConfig = GradoopFlinkConfig
+    .createConfig(getExecutionEnvironment());
 DataSource hbaseDataSource = new HBaseDataSource(graphStore, flinkConfig);
 GraphCollection result = HBaseDataSource.cypher(
     "MATCH (u1:Person)<-[:hasModerator]-(f:Forum)" +
@@ -69,7 +71,8 @@ Write data to store
 
 ```
 // data sink
-GradoopFlinkConfig flinkConfig = GradoopFlinkConfig.createConfig(getExecutionEnvironment());
+GradoopFlinkConfig flinkConfig = GradoopFlinkConfig
+    .createConfig(getExecutionEnvironment());
 DataSink HBaseSink = new HBaseDataSink(graphStore, flinkConfig);
 HBaseSink.write(result);
 ```
@@ -79,47 +82,46 @@ HBaseSink.write(result);
 ```
 GraphData (table 'graph_heads')
 
-----------*-------------*-------------------------*------------*-----------------------
-  row     |     cf      |           cq            |  timestamp |   value
-----------*-------------*-------------------------*------------*-----------------------
-          |     m       |           l             |            |  {label}
-  {id}    *-------------*-------------------------*------------*-----------------------
-          |   p_type    |      {property key}     |            |  {property type byte}
-          *-------------*-------------------------*------------*-----------------------
-          |   p_value   |      {property key}     |            |  {property value}
-----------*-------------*-------------------------*------------*-----------------------
+----------*-------------*-----------------------*------------*-----------------------
+  row     |     cf      |           cq          |  timestamp |   value
+----------*-------------*-----------------------*------------*-----------------------
+          |     m       |           l           |            |  {label}
+  {id}    *-------------*-----------------------*------------*-----------------------
+          |   p_type    |      {property key}   |            |  {property type byte}
+          *-------------*-----------------------*------------*-----------------------
+          |   p_value   |      {property key}   |            |  {property value}
+----------*-------------*-----------------------*------------*-----------------------
 
 
 VertexData (table 'vertices')
 
-----------*-------------*-------------------------*------------*-----------------------
-  row     |     cf      |           cq            |  timestamp |   value
-----------*-------------*-------------------------*------------*-----------------------
-          |      m      |            l            |            |  {label}
-  {id}    *-------------*-------------------------*------------*-----------------------
-          |      m      |            g            |            |  {graph id}
-          *-------------*-------------------------*------------*-----------------------
-          |   p_type    |      {property key}     |            |  {property type byte}
-          *-------------*-------------------------*------------*-----------------------
-          |   p_value   |      {property key}     |            |  {property value}
-----------*-------------*-------------------------*------------*-----------------------
-
+----------*-------------*-----------------------*------------*-----------------------
+  row     |     cf      |           cq          |  timestamp |   value
+----------*-------------*-----------------------*------------*-----------------------
+          |      m      |            l          |            |  {label}
+  {id}    *-------------*-----------------------*------------*-----------------------
+          |      m      |            g          |            |  {graph id}
+          *-------------*-----------------------*------------*-----------------------
+          |   p_type    |      {property key}   |            |  {property type byte}
+          *-------------*-----------------------*------------*-----------------------
+          |   p_value   |      {property key}   |            |  {property value}
+----------*-------------*-----------------------*------------*-----------------------
 
 EdgeData (table 'edges')
 
-----------*-------------*-------------------------*------------*-----------------------
-  row     |     cf      |           cq            |  timestamp |   value
-----------*-------------*-------------------------*------------*-----------------------
-          |      m      |            l            |            |  {label}
-          *-------------*-------------------------*------------*-----------------------
-          |      m      |            g            |            |  {graph id}
-  {id}    *-------------*-------------------------*------------*-----------------------
-          |      m      |            s            |            |  {source vertex id}
-          *-------------*-------------------------*------------*-----------------------
-          |      m      |            t            |            |  {varget vertex id}
-          *-------------*-------------------------*------------*-----------------------
-          |   p_type    |      {property key}     |            |  {property type byte}
-          *-------------*-------------------------*------------*-----------------------
-          |   p_value   |      {property key}     |            |  {property value}
-----------*-------------*-------------------------*------------*-----------------------
+----------*-------------*-----------------------*------------*-----------------------
+  row     |     cf      |           cq          |  timestamp |   value
+----------*-------------*-----------------------*------------*-----------------------
+          |      m      |            l          |            |  {label}
+          *-------------*-----------------------*------------*-----------------------
+          |      m      |            g          |            |  {graph id}
+  {id}    *-------------*-----------------------*------------*-----------------------
+          |      m      |            s          |            |  {source vertex id}
+          *-------------*-----------------------*------------*-----------------------
+          |      m      |            t          |            |  {varget vertex id}
+          *-------------*-----------------------*------------*-----------------------
+          |   p_type    |      {property key}   |            |  {property type byte}
+          *-------------*-----------------------*------------*-----------------------
+          |   p_value   |      {property key}   |            |  {property value}
+----------*-------------*-----------------------*------------*-----------------------
 ```
