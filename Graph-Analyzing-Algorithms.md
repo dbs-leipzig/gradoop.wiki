@@ -5,7 +5,7 @@ Gradoop provides a collection of classes for analyzing graphs by either wrapping
 | [Clustering Coefficient](#Clustering-Coefficient) |
 | [Hyperlink-Induced Topic Search](#HITS) |
 | [Label Propagation](#Label-Propagation) |
-| [PageRank](#PageRank) |
+| [Page Rank](#PageRank) |
 | [Random Jump](#Random-Jump) |
 | [Single Source Shortest Path](#SSSP) |
 | [Triangle Counting](#Triangle-Counting) |
@@ -169,7 +169,7 @@ LogicalGraph resultGraph = graph.callForGraph(new GradoopLabelPropagation(
 
 ***
 
-## <a name="PageRank"></a>PageRank
+## <a name="PageRank"></a>Page Rank
 
 PageRank is actually an algorithm primary used to rank web search engine results by a calculated score, but it is also used in graph application domains for years now. The idea is that important vertices tend to link to other important vertices, with importance determined by a score. The algorithm operates in iterations, where vertices distribute their scores to their neighbors on outgoing edges, with the score divided evenly among those edges. Subsequently, the vertices update their scores based on the sum of values they receive.
 
