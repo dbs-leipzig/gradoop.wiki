@@ -9,7 +9,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
-
+| [RollUp](#Rollup) |
 ***
 
 ## <a name="Aggregation"></a>Aggregation
@@ -464,4 +464,46 @@ VertexDegree degreeType = VertexDegree.IN // consider in-degree for sampling
 // call sampling method
 LogicalGraph sample = new RandomLimitedDegreeVertexSampling(
       sampleSize, randomSeed, degreeThreshold, degreeType)).sample(graph);
+```
+## <a name="Rollup"></a>RollUp
+
+The rollUp operation allows aggregations at multiple levels using a single query.
+
+The operator can be used by instantiating the class directly with the desired options or by calling one of the shown convenience methods of `LogicalGraph`:
+
+Function | Description | Returns
+---------|-------------|---------
+[`groupVerticesByRollUp`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/max/MaxVertexProperty.java) | Runs rollUp operation by grouping on vertices. | `GraphCollection` with the differently grouped graphs
+[`groupEdgesByRollUp`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinVertexProperty.java) | Runs rollUp operation by grouping on edges. | `GraphCollection` with the differently grouped graphs
+
+Both methods require the same parameters:
+
+1. A list containing the vertex property keys used for grouping.
+2. A list of property value aggregators used for grouping on vertices.
+3. A list containing the edge property keys used for grouping.
+4. A list of property value aggregators used for grouping on edges.
+
+For the following examples consider a graph containing persons as vertices and phone calls between those persons as edges. Vertices do contain the country, state and city as separate properties and edges on the other hand the time of calling with year, month, day, hour and minute as separate properties.
+
+The following code would lead to a graph collection containing graphs grouped by {(:label, country, state, city), (:label, country, state), (:label, country), (:label)}. You would be able to see how many persons initiated a phone call living in the exact same city, state, country and for all persons using a single query.
+
+```java
+// Apply vertex based rollUp on previously described graph
+List<String> vertexGroupingKeys = Arrays.asList(Grouping.LABEL_SYMBOL, "country", "state", "city");
+List<PropertyValueAggregator> vertexAggregators = Collections.singletonList(new CountAggregator("count"));
+List<String> edgeGroupingKeys = Collections.emptyList();
+List<PropertyValueAggregator> edgeAggregators = Collections.emptyList();
+
+GraphCollection output = n1.groupVerticesByRollUp(vertexGroupingKeys, vertexAggregators, edgeGroupingKeys, edgeAggregators);
+```
+Analogously the following code would lead to an edge based rollUp and therefore to a graph collection containing graphs grouped by {(year, month, day, hour, minute), (year, month, day, hour), (year, month, day), (year, month,), (year)}. You would be able to see how many persons initiated a phone call in the exact same minute, hour, on the same day, month and year.
+
+```java
+// Apply edge based rollUp on previously described graph
+List<String> vertexGroupingKeys = Collections.emptyList();
+List<PropertyValueAggregator> vertexAggregators = Collections.emptyList();
+List<String> edgeGroupingKeys = Arrays.asList("year", "month", "day", "hour", "minute");
+List<PropertyValueAggregator> edgeAggregators = Collections.singletonList(new CountAggregator("count"));
+
+GraphCollection output = n1.groupVerticesByRollUp(vertexGroupingKeys, vertexAggregators, edgeGroupingKeys, edgeAggregators);
 ```
