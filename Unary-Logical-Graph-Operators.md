@@ -9,7 +9,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Grouping](#Grouping) |
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
-| [RollUp](#Rollup) |
+| [Group by RollUp](#Rollup) |
 ***
 
 ## <a name="Aggregation"></a>Aggregation
@@ -465,7 +465,7 @@ VertexDegree degreeType = VertexDegree.IN // consider in-degree for sampling
 LogicalGraph sample = new RandomLimitedDegreeVertexSampling(
       sampleSize, randomSeed, degreeThreshold, degreeType)).sample(graph);
 ```
-## <a name="Rollup"></a>RollUp
+## <a name="Rollup"></a>Group by RollUp
 
 The rollUp operation allows aggregations at multiple levels using a single query.
 
@@ -473,8 +473,8 @@ The operator can be used by instantiating the class directly with the desired op
 
 Function | Description | Returns
 ---------|-------------|---------
-[`groupVerticesByRollUp`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/max/MaxVertexProperty.java) |Runs rollUp operation with changing aggregation level via varying combinations of vertex grouping keys. | `GraphCollection` with the differently grouped graphs
-[`groupEdgesByRollUp`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/aggregation/functions/min/MinVertexProperty.java) | Runs rollUp operation with changing aggregation level via varying combinations of edge grouping keys. | `GraphCollection` with the differently grouped graphs
+[`groupVerticesByRollUp`](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/epgm/LogicalGraph.html#groupVerticesByRollUp-java.util.List-java.util.List-java.util.List-java.util.List-) |Runs rollUp operation with changing aggregation level via varying combinations of vertex grouping keys. | `GraphCollection` with the differently grouped graphs
+[`groupEdgesByRollUp`](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/epgm/LogicalGraph.html#groupEdgesByRollUp-java.util.List-java.util.List-java.util.List-java.util.List-) | Runs rollUp operation with changing aggregation level via varying combinations of edge grouping keys. | `GraphCollection` with the differently grouped graphs
 
 Both methods require the same parameters:
 
@@ -503,7 +503,7 @@ GraphCollection output =
     edgeGroupingKeys,
     edgeAggregators);
 ```
-Analogously the following code would lead to an edge based rollUp and therefore to a graph collection containing graphs grouped by {(year, month, day, hour, minute), (year, month, day, hour), (year, month, day), (year, month,), (year)}. You would be able to see how many persons initiated a phone call within the exact same minute, hour, on the same day, month and year.
+Analogously the following code would lead to an edge based rollUp and therefore to a graph collection containing graphs grouped by {(year, month, day, hour, minute), (year, month, day, hour), (year, month, day), (year, month), (year)}. You would be able to see how many persons initiated a phone call within the exact same minute, hour, on the same day, month and year.
 
 ```java
 // Apply edge based rollUp on previously described graph
