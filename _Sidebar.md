@@ -18,7 +18,7 @@
 * [Binary Logical Graph Operators][binarylogicalgraphoperators]
 * [Unary Graph Collection Operators][unarygraphcollectionoperators]
 * [Binary Graph Collection Operators][binarygraphcollectionoperators]
-* Auxiliary Operators
+* [Auxiliary Operators][auxiliaryoperators]
 
 **[Graph Analyzing Algorithms][graphanalyzingalgorithms]**
 
