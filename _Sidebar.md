@@ -44,3 +44,4 @@
 [graphanalyzingalgorithms]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
 [javadoc]: https://dbs-leipzig.github.io/gradoop/
+[auxiliaryoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators
