@@ -132,4 +132,13 @@ GraphCollection result = collection.limit(limit);
 The resulting graph collection `result` contains the first two arbitrary logical graphs, which are `g0` and `g1`.
 
 ## <a name="Distinct"></a>Distinct
-tbd.
+
+Given a graph collection, the distinct operators return a distinct collection of logical graphs.
+Because graph equality can be based on the graph id or graph isomorphism, there exist two implementations.
+
+Method | Returns
+---|---
+distinctById | Distinct [`GraphCollection`][graphcollection]
+distinctByIsomorphism | Distinct [`GraphCollection`][graphcollection]
+
+[graphcollection]: https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/GraphCollection.java
