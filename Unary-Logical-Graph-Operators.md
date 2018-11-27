@@ -274,7 +274,7 @@ Function | Description | Expects
 ---------|-------------|--------
 `groupBy` | Groups vertices based on the given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
 `groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
-`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregator functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/impl/operators/grouping/functions/aggregation/PropertyValueAggregator.html) (MaxAggregator, MinAggregator, SumAggregator) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<PropertyValueAggregator>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<PropertyValueAggregator>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregate functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/functions/AggregateFunction.html) (MaxProperty, MinProperty, SumProperty, Count) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<AggregateFunction>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<AggregateFunction>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
 
 ### Grouping example
 
@@ -296,9 +296,9 @@ LogicalGraph preprocessedGraph = n1
 ```java
 LogicalGraph summarizedGraph = preprocessedGraph
   .groupBy(Arrays.asList(Grouping.LABEL_SYMBOL, "age_rounded")),
-    singletonList(new CountAggregator("count")),
+    singletonList(new Count("count")),
     singletonList(Grouping.LABEL_SYMBOL),
-    singletonList(new CountAggregator("count")),
+    singletonList(new Count("count")),
     GroupingStrategy.GROUP_REDUCE);
 ```
 
@@ -316,8 +316,8 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .addVertexGroupingKey("age_rounded")
   .useVertexLabel(true)
   .useEdgeLabel(true)
-  .addVertexAggregator(new CountAggregator())
-  .addEdgeAggregator(new CountAggregator())
+  .addVertexAggregateFunction(new Count())
+  .addEdgeAggregateFunction(new Count())
   .build()
   .execute(preprocessedGraph);
 ```
@@ -334,7 +334,7 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .setStrategy(GroupingStrategy.GROUP_REDUCE)
   .useVertexLabel(true)
   .useEdgeLabel(true)
-  .addVertexLabelGroup("Person", "PersonAge", Arrays.asList("age_rounded"), Arrays.asList(new CountAggregator()))
+  .addVertexLabelGroup("Person", "PersonAge", Arrays.asList("age_rounded"), Arrays.asList(new Count()))
   .build()
   .execute(preprocessedGraph);
 ```
@@ -349,11 +349,11 @@ Function | Description | Expects
 ---------|-------------|--------
 `addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. | `String` label,<br> `List<String>` groupingKeys
 `addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys
-`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. | `String` label,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
-`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregator functions. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys, `List<PropertyValueAggregator>` aggregators
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregate functions. | `String` label,<br> `List<String>` groupingKeys, `List<AggregateFunction>` aggregateFunctions
+`addVertexLabelGroup` | Groups vertices with the specified label based on the given grouping keys which can be property keys or labels and calculate aggregates using the supplied aggregate functions. Super vertices are created using the supplied super vertex label. | `String` label,<br> `String` superVertexLabel,<br> `List<String>` groupingKeys, `List<AggregateFunction>` aggregateFunctions
 
 
-This could be applied analogously for edges using an `EdgeLabelGroup`.
+This can be applied analogously for edges using an `EdgeLabelGroup`.
 
 ***
 
