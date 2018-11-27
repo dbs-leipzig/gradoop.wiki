@@ -1,4 +1,15 @@
-### Version [0.4.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.2) (Current Stable)
+### Version [0.4.3](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.3) (Current Stable)
+* Upgrade Flink dependency from `1.5.0` to `1.6.0`
+* `gradoop-data-integration` module added
+* Fixed bugs in IndexedCSVDataSink
+* Sampling Benchmarks added
+* Datagen-package removed from Gradoop
+* Clustering coefficient computation addded
+* Triangle counting added
+* Rollup-Operator added
+* Unified aggregate functions now applicable to both aggregate and grouping operator
+
+### Version [0.4.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.2)
 * PageRank sampling added
 * Mockito added for testing support
 * Multiple aggregation functions in a single aggregation operator
