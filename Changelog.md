@@ -9,6 +9,8 @@
 * Rollup-Operator added
 * Unified aggregate functions now applicable to both aggregate and grouping operator
 
+**Location of LogicalGraph and GraphCollection changed!** Through a refactoring, the location of the classes `LogicalGraph` and `GraphCollection` has changed from package `org.gradoop.flink.model.api.epgm` to `org.gradoop.flink.model.impl.epgm`.
+
 ### Version [0.4.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.2)
 * PageRank sampling added
 * Mockito added for testing support
