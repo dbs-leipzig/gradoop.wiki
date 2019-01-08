@@ -50,11 +50,11 @@ Or you can simply use maven pom as below:
 ```
 // create gradoop accumulo configuration
 GradoopAccumuloConfig config = GradoopAccumuloConfig.getDefaultConfig()
-  .set(GradoopAccumuloProperty.ACCUMULO_USER, {user})
-  .set(GradoopAccumuloProperty.ACCUMULO_INSTANCE, {instance})
-  .set(GradoopAccumuloProperty.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
-  .set(GradoopAccumuloProperty.ACCUMULO_PASSWD, {password})
-  .set(GradoopAccumuloProperty.ACCUMULO_TABLE_PREFIX, {table prefix});
+  .set(GradoopAccumuloConfig.ACCUMULO_USER, {user})
+  .set(GradoopAccumuloConfig.ACCUMULO_INSTANCE, {instance})
+  .set(GradoopAccumuloConfig.ZOOKEEPER_HOSTS, {comma separated zookeeper host list})
+  .set(GradoopAccumuloConfig.ACCUMULO_PASSWD, {password})
+  .set(GradoopAccumuloConfig.ACCUMULO_TABLE_PREFIX, {table prefix});
 
 // create store
 AccumuloStore graphStore = new AccumuloStore(config);
