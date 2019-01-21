@@ -18,3 +18,31 @@ Paths to files can point to local (`file://`) or distributed (`hdfs://`) files.
 ```java
 DataSource importer = new MinimalJSONImporter("/path/to/jsonfile");
 ```
+
+***
+
+### MinimalCSVImporter
+The MinimalCSVImporter can be used to create an EPGM instance from a CSV file of vertices that are not already in Gradoop format. Each line will imported as a vertex and each row will set as a property of this vertex. To set the name of each property it is possible to read the first line of the file and set it as property key or to pass a list of the property names to the constructor. The checkReoccurringHeader parameter specifies if each line of the file should be checked for reoccurring of the column property names. In case of reoccuring this line will be skipped.
+
+
+#### MinimalCSVImporter examples
+Paths to files can point to local (`file://`) or distributed (`hdfs://`) files.
+The delimiter attribute specifies which token delimiter should be used.
+If each line of the file should be checked for the reoccurring of the header set the checkReoccurringHeaderFlag to true.
+
+##### With header line
+```java
+DataSource importVertexImporter = new MinimalCSVImporter("/path/to/csvfile", delimiter, gradoopFlinkConfig, checkReoccurringHeaderFlag);
+```
+
+##### Without header line
+```java
+DataSource importer = new MinimalCSVImporter("/path/to/csvfile", delimiter, gradoopFlinkConfig, listOfColumnNames, checkReoccurringHeaderFlag);
+```
+In case the file does not contain a header line the constructor need a list of the names of the column.
+
+##### With charset
+```java
+DataSource importVertexImporter = new MinimalCSVImporter("/path/to/csvfile", delimiter, gradoopFlinkConfig, charset, checkReoccurringHeaderFlag) ;
+```
+The default charset is `UTF-8`.
