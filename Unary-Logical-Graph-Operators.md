@@ -10,6 +10,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
 | [Group by RollUp](#Rollup) |
+| [Split](#Split) |
 ***
 
 ## <a name="Aggregation"></a>Aggregation
@@ -520,4 +521,47 @@ GraphCollection output =
     vertexAggregators,
     edgeGroupingKeys,
     edgeAggregators);
+```
+
+## <a name="Split"></a>Split (WIP)
+
+The split operator splits a given `LogicalGraph` into a `GraphCollection` based on the values of a pre-defined `Property` that is present for a set of vertices in the graph. The operator supports overlapping logical graphs, where a vertex can be in more than one logical graph. Edges, where source and target vertex have no graphs in common, are removed from the resulting collection.
+
+The following code showcases the simplest application of the split operator, which is `LogicalGraph`'s `splitBy` method:
+  
+Given is an undirected graph which models the relationships of employees. The graph consists of five vertices labeled `employee` which are connected by edges labeled `worksWith`.
+```java
+String coworkingGraph = "coworking[" +
+                "(v0:employee {age: 30, employedSince: 2010, role: \"developer\"})" +
+                "(v1:employee {age: 25, employedSince: 2010, role: \"developer\"})" +
+                "(v2:employee {age: 36, employedSince: 2013, role: \"manager\"})" +
+                "(v3:employee {age: 29, employedSince: 2013, role: \"developer\"})" +
+                "(v4:employee {age: 35, employedSince: 2013, role: \"manager\"})" +
+                "(v0)-[:worksWith]->(v1)-[:worksWith]->(v0)" +
+                "(v0)-[:worksWith]->(v3)-[:worksWith]->(v0)" +
+                "(v1)-[:worksWith]->(v2)-[:worksWith]->(v1)" +
+                "(v1)-[:worksWith]->(v4)-[:worksWith]->(v1)" +
+                "(v2)-[:worksWith]->(v4)-[:worksWith]->(v2)" +
+                "(v2)-[:worksWith]->(v3)-[:worksWith]->(v2)" +
+                "(v3)-[:worksWith]->(v4)-[:worksWith]->(v1)" +
+                "]";
+```
+After we initialized the database and retrieved a `LogicalGraph`, we can use `splitBy` as follows:
+```java
+GraphCollection result = coworking.splitBy("role");
+```
+This yields the following `GraphCollection`:
+```java
+gc [
+  g0: [
+    (v2)-[:worksWith]->(v4)
+    (v4)-[:worksWith]->(v2)
+  ]
+  g1: [
+    (v0)-[:worksWith]->(v1)
+    (v1)-[:worksWith]->(v0)
+    (v3)-[:worksWith]->(v0)
+    (v0)-[:worksWith]->(v3)
+  ]
+]
 ```
