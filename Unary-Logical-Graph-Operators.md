@@ -523,11 +523,11 @@ GraphCollection output =
     edgeAggregators);
 ```
 
-## <a name="Split"></a>Split (WIP)
+## <a name="Split"></a>Split
 
-The split operator splits a given `LogicalGraph` into a `GraphCollection` based on the values of a pre-defined `Property` that is present for a set of vertices in the graph. The operator supports overlapping logical graphs, where a vertex can be in more than one logical graph. Edges, where source and target vertex have no graphs in common, are removed from the resulting collection.
+The split operator splits a given [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/LogicalGraph.java) into a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/GraphCollection.java) based on the values of a pre-defined `Property` that is present for a set of vertices in the graph. The operator supports overlapping logical graphs, where a vertex can be in more than one logical graph. Edges, where source and target vertex have no graphs in common, are removed from the resulting collection.
 
-The following code showcases the simplest application of the split operator, which is `LogicalGraph`'s `splitBy` method:
+The following code showcases the simplest application of the split operator, which is [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/LogicalGraph.java)'s `splitBy` method:
   
 Given is an undirected graph which models the relationships of employees. The graph consists of five vertices labeled `employee` which are connected by edges labeled `worksWith`.
 ```java
@@ -546,7 +546,7 @@ String coworkingGraph = "coworking[" +
                 "(v3)-[:worksWith]->(v4)-[:worksWith]->(v1)" +
                 "]";
 ```
-After we initialized the database and retrieved a `LogicalGraph`, we can use `splitBy` as follows:
+After we initialized the database and retrieved a [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/LogicalGraph.java), we can use `splitBy` as follows:
 ```java
 GraphCollection result = coworking.splitBy("role");
 ```
