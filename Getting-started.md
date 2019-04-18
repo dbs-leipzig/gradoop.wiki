@@ -15,7 +15,7 @@ Stable:
 <dependency>
     <groupId>org.gradoop</groupId>
     <artifactId>gradoop-flink</artifactId>
-    <version>0.4.4</version>
+    <version>0.4.5</version>
 </dependency>
 ```
 
@@ -38,17 +38,17 @@ Latest nightly build (additional repository is required):
 </dependency>
 ```
 
-In any case you also need Apache Flink (version 1.7.0):
+In any case you also need Apache Flink (version 1.7.2):
 ```
 <dependency>
     <groupId>org.apache.flink</groupId>
     <artifactId>flink-java</artifactId>
-    <version>1.7.0</version>
+    <version>1.7.2</version>
 </dependency>
 <dependency>
     <groupId>org.apache.flink</groupId>
     <artifactId>flink-clients_2.11</artifactId>
-    <version>1.7.0</version>
+    <version>1.7.2</version>
 </dependency>
 ```
 Now you are able to run your gradoop application.
