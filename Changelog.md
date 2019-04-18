@@ -1,4 +1,13 @@
-### Version [0.4.4](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.4) (Current Stable)
+### Version [0.4.5](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.5) (Current Stable)
+* Upgrade Flink dependency from `1.7.0` to `1.7.2`
+* Added Graph ETL operators to module `gradoop-data-integration`
+* Added DegreeCentrality operator
+* Refactored GradoopId to no longer use MongoDB
+* Added RollUp example
+* Added support to construct GraphCollection from mutliple LogicalGraphs
+* Added simple importers for CSV and JSON files
+
+### Version [0.4.4](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.4)
 * Upgrade Flink dependency from `1.6.0` to `1.7.0`
 * Generalized Subgraph, Transformation and Property Transformation operators
 * Generalized MetaData construct
