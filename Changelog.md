@@ -1,11 +1,14 @@
 ### Version [0.4.5](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.5) (Current Stable)
 * Upgrade Flink dependency from `1.7.0` to `1.7.2`
+* Integration of [Cypher on Apache Flink (CAPF)](https://github.com/soerenreichardt/cypher-for-apache-flink) to support cypher queries
+* Improvement of CSVDataSource
 * Added Graph ETL operators to module `gradoop-data-integration`
-* Added DegreeCentrality operator
-* Refactored GradoopId to no longer use MongoDB
-* Added RollUp example
-* Added support to construct GraphCollection from mutliple LogicalGraphs
-* Added simple importers for CSV and JSON files
+* Added Degree Centrality operator
+* Added Random Walk operator
+* Added Verify operator to remove dangling edges
+* Refactored PropertyValue class according to strategy pattern
+* Added overwrite support for HBaseDataSink
+
 
 ### Version [0.4.4](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.4)
 * Upgrade Flink dependency from `1.6.0` to `1.7.0`
