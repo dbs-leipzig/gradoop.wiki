@@ -11,7 +11,7 @@ To get started with gradoop, we will walk through the setup, and use some basic 
 The easiest way to use gradoop in your project is via maven. Add one of the following dependencies to your project file:
 
 Stable:
-```
+```xml
 <dependency>
     <groupId>org.gradoop</groupId>
     <artifactId>gradoop-flink</artifactId>
@@ -20,7 +20,7 @@ Stable:
 ```
 
 Latest nightly build (additional repository is required):
-```
+```xml
 <repositories>
     <repository>
         <id>oss.sonatype.org-snapshot</id>
@@ -30,7 +30,7 @@ Latest nightly build (additional repository is required):
     </repository>
 </repositories>
 ```
-```
+```xml
 <dependency>
     <groupId>org.gradoop</groupId>
     <artifactId>gradoop-flink</artifactId>
@@ -39,7 +39,7 @@ Latest nightly build (additional repository is required):
 ```
 
 In any case you also need Apache Flink (version 1.7.2):
-```
+```xml
 <dependency>
     <groupId>org.apache.flink</groupId>
     <artifactId>flink-java</artifactId>
