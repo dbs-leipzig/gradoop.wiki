@@ -18,17 +18,17 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | Cloning                       | G        | Creates a copy of a logical graph                                                  | Yes    |
 | [Sampling](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#sampling)                      | G        | Create samplings of logical graphs (e.g PageRank-Sampling)                         | Yes    |
 | [Split](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#split)                      | GC        | Splits a logical graph into a graph collection                        | Yes    |
-| AverageClusteringCoefficient  | G        | Calculates the average local clustering coefficient                                | Yes    |
+| [AverageClusteringCoefficient](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#clustering-coefficient)  | G        | Calculates the average local clustering coefficient                                | Yes    |
 | AverageDegree                 | G        | Calculates the average degree of a logical graph                                   | Yes    |
 | GraphDensity                  | G        | Calculates the density of a logical graph                                          | Yes    |
-| ClusteringCoefficient         | G        | Calculates the local/ global clustering coefficient                                | Yes    |
-| WeaklyConnectedComponents     | G/GC     | Calculates or annotates weakly connected components using Flink&reg; Gelly         | Yes    |
-| HITS                          | G        | Operator wrapping Flink&reg; Gelly's Hyperlink-Induced Topic Search                | Yes    |
-| LabelPropagation              | G        | Operator executing label propagation integrated in Flink&reg; Gelly                | Yes    |
-| PageRank                      | G        | Operator wrapping PageRank integrated in Flink&reg; Gelly                          | Yes    |
-| RandomJump                    | G        | Performs RandomJump, using VertexCentricIteration Flink&reg; Gelly                 | Yes    |
-| SingleSourceShortestPaths     | G        | Operator wrapping SingleSourceShortestPaths integrated in Flink&reg; Gelly         | Yes    |
-| TriangleCounting              | G        | Operator wrapping TriangleCounting integrated in Flink&reg; Gelly                  | Yes    |
+| [ClusteringCoefficient](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#clustering-coefficient)         | G        | Calculates the local/ global clustering coefficient                                | Yes    |
+| [WeaklyConnectedComponents](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#weakly-connected-components)     | G/GC     | Calculates or annotates weakly connected components using Flink&reg; Gelly         | Yes    |
+| [HITS](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#hyperlink-induced-topic-search-hits)                          | G        | Operator wrapping Flink&reg; Gelly's Hyperlink-Induced Topic Search                | Yes    |
+| [LabelPropagation](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#label-propagation)              | G        | Operator executing label propagation integrated in Flink&reg; Gelly                | Yes    |
+| [PageRank](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#pagerank)                      | G        | Operator wrapping PageRank integrated in Flink&reg; Gelly                          | Yes    |
+| [RandomJump](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#random-jump)                    | G        | Performs RandomJump, using VertexCentricIteration Flink&reg; Gelly                 | Yes    |
+| [SingleSourceShortestPaths](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#single-source-shortest-path)     | G        | Operator wrapping SingleSourceShortestPaths integrated in Flink&reg; Gelly         | Yes    |
+| [TriangleCounting](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#triangle-counting)              | G        | Operator wrapping TriangleCounting integrated in Flink&reg; Gelly                  | Yes    |
 | DistinctVertexDegrees         | G        | Operator VertexDegrees calculation integrated in Flink&reg; Gelly                  | Yes    |
 | PropertyExtraction            | G        | Extracts a property of a vertex to a new vertex                                    | Yes    |
 | ConnectNeighbors              | G        | Connects neighbors of a vertex with newly created edges                            | Yes    |
