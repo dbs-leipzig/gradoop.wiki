@@ -15,6 +15,7 @@
 * [Gradoop Data Importers][importers]
 
 **Graph Operators**
+* [List of Operators][alloperators]
 * [Unary Logical Graph Operators][unarylogicalgraphoperators]
 * [Binary Logical Graph Operators][binarylogicalgraphoperators]
 * [Unary Graph Collection Operators][unarygraphcollectionoperators]
