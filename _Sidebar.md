@@ -48,3 +48,4 @@
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
 [javadoc]: https://dbs-leipzig.github.io/gradoop/
 [auxiliaryoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators
+[alloperators]: https://github.com/dbs-leipzig/gradoop/wiki/List-of-all-Operators
