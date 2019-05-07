@@ -8,15 +8,16 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 
 | Operator                      | Output   | Output description                                                                 | Impl   |
 | :---------------------------- | :------- | :--------------------------------------------------------------------------------- | :----: |
-| Aggregation                   | G        | Graph with result of an aggregate function as a new property                       | Yes    |
-| Cypher                        | GC       | Graphs that match a given Cypher graph pattern                                     | Yes    |
-| Query                         | GC       | Graphs that match a given Cypher-based GDL graph pattern                           | Yes    |
-| Transformation                | G        | Graph with transformed (graph, vertex, edge) data                                  | Yes    |
-| Grouping                      | G        | Structural condense of the input graph                                             | Yes    |
-| RollUp                        | GC       | Graphs representing structural condense of the input graph according to SQL RollUp | Yes    |
-| Subgraph                      | G        | Subgraph that fulfils given vertex and edge predicates                             | Yes    |
+| [Aggregation](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#Aggregation)                   | G        | Graph with result of an aggregate function as a new property                       | Yes    |
+| [Cypher](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#pattern-matching)                        | GC       | Graphs that match a given Cypher graph pattern                                     | Yes    |
+| [Query](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#pattern-matching)                         | GC       | Graphs that match a given Cypher-based GDL graph pattern                           | Yes    |
+| [Transformation](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#transformation)                | G        | Graph with transformed (graph, vertex, edge) data                                  | Yes    |
+| [Grouping](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#grouping)                      | G        | Structural condense of the input graph                                             | Yes    |
+| [RollUp](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#group-by-rollup)                        | GC       | Graphs representing structural condense of the input graph according to SQL RollUp | Yes    |
+| [Subgraph](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#subgraph)                      | G        | Subgraph that fulfils given vertex and edge predicates                             | Yes    |
 | Cloning                       | G        | Creates a copy of a logical graph                                                  | Yes    |
-| Sampling                      | G        | Create samplings of logical graphs (e.g PageRank-Sampling)                         | Yes    |
+| [Sampling](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#sampling)                      | G        | Create samplings of logical graphs (e.g PageRank-Sampling)                         | Yes    |
+| [Split](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators#split)                      | GC        | Splits a logical graph into a graph collection                        | Yes    |
 | AverageClusteringCoefficient  | G        | Calculates the average local clustering coefficient                                | Yes    |
 | AverageDegree                 | G        | Calculates the average degree of a logical graph                                   | Yes    |
 | GraphDensity                  | G        | Calculates the density of a logical graph                                          | Yes    |
@@ -37,37 +38,37 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 
 | Operator        | Output          | Output description                                                       | Impl   |
 | :-------------- | :-------------- | :----------------------------------------------------------------------- | :----: |
-| Combination     | G               | Graph with vertices and edges from both input graphs                     | Yes    |
-| Overlap         | G               | Graph with vertices and edges that exist in both input graphs            | Yes    |
-| Exclusion       | G               | Graph with vertices and edges that exist only in the first graph         | Yes    |
-| Equality        | {true, false}   | Compare graphs in terms of identity or equality of contained elements    | Yes    |
-| VertexFusion    | G               | The second graph is fused to a single vertex within the first graph      | Yes    |
+| [Combination](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#combination)     | G               | Graph with vertices and edges from both input graphs                     | Yes    |
+| [Overlap](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#overlap)         | G               | Graph with vertices and edges that exist in both input graphs            | Yes    |
+| [Exclusion](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#exclusion)       | G               | Graph with vertices and edges that exist only in the first graph         | Yes    |
+| [Equality](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#equality)        | {true, false}   | Compare graphs in terms of identity or equality of contained elements    | Yes    |
+| [VertexFusion](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#vertexfusion)    | G               | The second graph is fused to a single vertex within the first graph      | Yes    |
 
 #### Unary graph collection operators (one collection as input):
 
 | Operator        | Output    | Output description                                                    | Impl   |
 | :-------------- | :-------- | :-------------------------------------------------------------------- | :----: |
-| Cypher          | GC        | Graphs that match a given Cypher graph pattern                        | Yes    |
-| Query           | GC        | Graphs that match a given Cypher-based GDL graph pattern              | Yes    |
-| Selection       | GC        | Filter graphs based on their attached data (i.e. label, properties)   | Yes    |
-| Distinct        | GC        | Collection with no duplicate graphs                                   | Yes    |
+| [Cypher](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#matching)          | GC        | Graphs that match a given Cypher graph pattern                        | Yes    |
+| [Query](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#matching)            | GC        | Graphs that match a given Cypher-based GDL graph pattern              | Yes    |
+| [Selection](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#selection)       | GC        | Filter graphs based on their attached data (i.e. label, properties)   | Yes    |
+| [Distinct](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#distinct)        | GC        | Collection with no duplicate graphs                                   | Yes    |
 | SortBy          | GC        | Collection sorted by values of a given property key                   | No     |
-| Limit           | GC        | The first n arbitrary elements of the input collection                | Yes    |
+| [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)           | GC        | The first n arbitrary elements of the input collection                | Yes    |
 
 #### Binary graph collection operators (two collections as input):
 
 | Operator        | Output          | Output description                                                           | Impl   |
 | :-------------- | :-------------- | :--------------------------------------------------------------------------- | :----: |
-| Union           | GC              | All graphs from both input collections                                       | Yes    |
-| Intersection    | GC              | Only graphs that exist in both collections                                   | Yes    |
-| Difference      | GC              | Only graphs that exist only in the first collection                          | Yes    |
-| Equality        | {true, false}   | Compare collections in terms of identity or equality of contained elements   | Yes    |
+| [Union](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#union)           | GC              | All graphs from both input collections                                       | Yes    |
+| [Intersection](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#intersection)    | GC              | Only graphs that exist in both collections                                   | Yes    |
+| [Difference](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#difference)      | GC              | Only graphs that exist only in the first collection                          | Yes    |
+| [Equality](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#equality)        | {true, false}   | Compare collections in terms of identity or equality of contained elements   | Yes    |
 
 #### Auxiliary operators:
 
 | Operator        | In     | Out    | Output description                                                        | Impl   |
 | :-------------- | :----- | :----- | :------------------------------------------------------------------------ | :----: |
-| Apply           | GC     | GC     | Applies unary operator (e.g. aggregate) on each graph in the collection   | Yes    |
-| Reduce          | GC     | G      | Reduces collection to single graph using binary operator (e.g. combine)   | Yes    |
-| Call            | GC/G   | GC/G   | Applies external algorithm on graph or graph collection                   | Yes    |
+| [Apply](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators#apply)           | GC     | GC     | Applies unary operator (e.g. aggregate) on each graph in the collection   | Yes    |
+| [Reduce](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators#reduce)          | GC     | G      | Reduces collection to single graph using binary operator (e.g. combine)   | Yes    |
+| [Call](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators#call)            | GC/G   | GC/G   | Applies external algorithm on graph or graph collection                   | Yes    |
 
