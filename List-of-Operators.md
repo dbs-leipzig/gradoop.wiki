@@ -4,7 +4,7 @@ The EPGM provides operators for both single logical graphs as well as collection
 of logical graphs; operators may also return single graphs or graph collections. 
 The following tables contains an overview (GC = Graph Collection, G = Logical Graph).
 
-#### Unary logical graph operators (one graph as input):
+#### [Unary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Logical-Graph-Operators) (one graph as input):
 
 | Operator                      | Output   | Output description                                                                 | Impl   |
 | :---------------------------- | :------- | :--------------------------------------------------------------------------------- | :----: |
@@ -34,7 +34,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | ConnectNeighbors              | G        | Connects neighbors of a vertex with newly created edges                            | Yes    |
 | EdgeToVertex                  | G        | Converts an edge to a vertex                                                       | Yes    |
 
-#### Binary logical graph operators (two graphs as input):
+#### [Binary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators) (two graphs as input):
 
 | Operator        | Output          | Output description                                                       | Impl   |
 | :-------------- | :-------------- | :----------------------------------------------------------------------- | :----: |
@@ -44,7 +44,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [Equality](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#equality)        | {true, false}   | Compare graphs in terms of identity or equality of contained elements    | Yes    |
 | [VertexFusion](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators#vertexfusion)    | G               | The second graph is fused to a single vertex within the first graph      | Yes    |
 
-#### Unary graph collection operators (one collection as input):
+#### [Unary graph collection operators](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators) (one collection as input):
 
 | Operator        | Output    | Output description                                                    | Impl   |
 | :-------------- | :-------- | :-------------------------------------------------------------------- | :----: |
@@ -55,7 +55,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | SortBy          | GC        | Collection sorted by values of a given property key                   | No     |
 | [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)           | GC        | The first n arbitrary elements of the input collection                | Yes    |
 
-#### Binary graph collection operators (two collections as input):
+#### [Binary graph collection operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators) (two collections as input):
 
 | Operator        | Output          | Output description                                                           | Impl   |
 | :-------------- | :-------------- | :--------------------------------------------------------------------------- | :----: |
@@ -64,7 +64,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [Difference](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#difference)      | GC              | Only graphs that exist only in the first collection                          | Yes    |
 | [Equality](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators#equality)        | {true, false}   | Compare collections in terms of identity or equality of contained elements   | Yes    |
 
-#### Auxiliary operators:
+#### [Auxiliary operators](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators):
 
 | Operator        | In     | Out    | Output description                                                        | Impl   |
 | :-------------- | :----- | :----- | :------------------------------------------------------------------------ | :----: |
