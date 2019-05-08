@@ -9,14 +9,12 @@
 
 **[Data Model][model]**
 
-**[List of Operators][alloperators]**
-
 **Sources and Sinks**
 * [Gradoop Data Sources][sources]
 * [Gradoop Data Sinks][sinks]
 * [Gradoop Data Importers][importers]
 
-**Graph Operators**
+**[Graph Operators][alloperators]**
 * [Unary Logical Graph Operators][unarylogicalgraphoperators]
 * [Binary Logical Graph Operators][binarylogicalgraphoperators]
 * [Unary Graph Collection Operators][unarygraphcollectionoperators]
