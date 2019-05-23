@@ -45,6 +45,6 @@
 [binarygraphcollectionoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators
 [graphanalyzingalgorithms]: https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms
 [changelog]: https://github.com/dbs-leipzig/gradoop/wiki/Changelog
-[javadoc]: https://dbs-leipzig.github.io/gradoop/
+[javadoc]: https://dbs-leipzig.github.io/gradoop/apidocs/
 [auxiliaryoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators
 [alloperators]: https://github.com/dbs-leipzig/gradoop/wiki/List-of-Operators
