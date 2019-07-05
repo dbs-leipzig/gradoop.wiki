@@ -283,7 +283,7 @@ Function | Description | Expects
 ---------|-------------|--------
 `groupBy` | Groups vertices based on the given vertex grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys
 `groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. | `List<String>` vertexGroupingKeys,<br> `List<String>` edgeGroupingKeys
-`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregate functions](https://dbs-leipzig.github.io/gradoop/org/gradoop/flink/model/api/functions/AggregateFunction.html) (MaxProperty, MinProperty, SumProperty, Count) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<AggregateFunction>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<AggregateFunction>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
+`groupBy` | Groups vertices and edges based on the given grouping keys which can be property keys or labels. Additionally aggregates are calculated using the given [aggregate functions](#Aggregation) (MaxProperty, MinProperty, SumProperty, Count) and a strategy has to be chosen. | `List<String>` vertexGroupingKeys,<br> `List<AggregateFunction>` vertexAggregateFunctions,<br> `List<String>` edgeGroupingKeys,<br> `List<AggregateFunction>` edgeAggregateFunctions, `GroupingStrategy` groupingStrategy
 
 ### Grouping example
 
