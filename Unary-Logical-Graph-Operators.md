@@ -327,7 +327,7 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .useEdgeLabel(true)
   .addVertexAggregateFunction(new Count())
   .addEdgeAggregateFunction(new Count())
-  .build()
+  .<>build()
   .execute(preprocessedGraph);
 ```
 The resulting graph has the following structure:
