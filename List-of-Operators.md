@@ -54,8 +54,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [Selection](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#selection)       | GC       | Filter graphs based on their attached data (i.e. label, properties)   | Yes    |
 | [Distinct](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#distinct)        | GC       | Collection with no duplicate graphs                                   | Yes    |
 | SortBy          | GC        | Collection sorted by values of a given property key                   | No     |
-| [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)           | GC   
-| The first n arbitrary elements of the input collection                | Yes    |
+| [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)           | GC          | The first n arbitrary elements of the input collection                | Yes    |
 | Verify          | GC        | Graphs with dangling edges removed      | Yes    |
 
 #### [Binary graph collection operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators) (two collections as input):
