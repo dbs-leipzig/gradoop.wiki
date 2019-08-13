@@ -59,14 +59,11 @@ LogicalGraph meanAgeAggregation =
   n1
     .subgraph(v -> v.getLabel().equals("Person"), e -> true)
     .aggregate(sumPropertyAge, new VertexCount())
-    .transformGraphHead(new TransformationFunction<GraphHead>() {
-      @Override
-      public GraphHead apply(GraphHead graphHead, GraphHead el1) {
-        int sumAge = graphHead.getPropertyValue("sum_age").getInt();
-        Long numPerson = graphHead.getPropertyValue("vertexCount").getLong();
-        graphHead.setProperty("meanAge", (double) sumAge / numPerson);
-        return graphHead;
-      }
+    .transformGraphHead((currentGraphHead, transformedGraphHead) -> {
+      int sumAge = currentGraphHead.getPropertyValue("sum_age").getInt();
+      long numPerson = currentGraphHead.getPropertyValue("vertexCount").getLong();
+      currentGraphHead.setProperty("meanAge", (double) sumAge / numPerson);
+      return currentGraphHead;
     });
 ```
 The resulting graph has the following structure:
