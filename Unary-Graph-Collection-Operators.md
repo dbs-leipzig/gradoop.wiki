@@ -30,13 +30,13 @@ In order to select all graphs that contain edges labeled 'hasMember', we would d
 FlinkAsciiGraphLoader loader = getSocialNetworkLoader();
 GraphCollection collection = loader.getGraphCollectionByVariables("g0", "g1", "g2", "g3");
 
-// create aggregation function
+// create aggregation and filter function
 HasEdgeLabel hasLabelHasMember = new HasEdgeLabel("hasMember");
 
-// apply aggregation
+// apply aggregation with aggregation function
 collection = collection.apply(new ApplyAggregation<>(hasLabelHasMember));
 
-// select graphs
+// select graphs with filter function
 GraphCollection result = collection.select(hasLabelHasMember);
 
 ```
