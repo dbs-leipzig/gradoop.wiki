@@ -280,19 +280,16 @@ Consider the social graph from the quickstart example. For our grouping example 
 ```java
 LogicalGraph preprocessedGraph = n1
   .vertexInducedSubgraph(new ByLabel<>("Person"))
-  .transformVertices(new TransformationFunction<Vertex>() {
-      @Override
-      public Vertex apply(Vertex vertex, Vertex el1) {
-        int age = vertex.getPropertyValue("age").getInt();
-        vertex.setProperty("age_rounded", (int)MathUtils.round(age, -1));
-        return vertex;
-      }
+  .transformVertices((currentVertex, transformedVertex) -> {
+      int age = currentVertex.getPropertyValue("age").getInt();
+    currentVertex.setProperty("age_rounded", (int) MathUtils.round(age, -1));
+      return currentVertex;
     });
 ```
 
 ```java
 LogicalGraph summarizedGraph = preprocessedGraph
-  .groupBy(Arrays.asList(Grouping.LABEL_SYMBOL, "age_rounded")),
+  .groupBy(Arrays.asList(Grouping.LABEL_SYMBOL, "age_rounded"),
     singletonList(new Count("count")),
     singletonList(Grouping.LABEL_SYMBOL),
     singletonList(new Count("count")),
@@ -332,7 +329,7 @@ LogicalGraph summarizedGraph = new Grouping.GroupingBuilder()
   .useVertexLabel(true)
   .useEdgeLabel(true)
   .addVertexLabelGroup("Person", "PersonAge", Arrays.asList("age_rounded"), Arrays.asList(new Count()))
-  .build()
+  .<...>build()
   .execute(preprocessedGraph);
 ```
 
@@ -412,8 +409,8 @@ LogicalGraph verifiedSubgraph = n1
     .subgraph(
         new LabelIsIn<>("Person", "Company"),
         new ByLabel<>("friendsWith")
-        Subgraph.Strategy.BOTH_VERIFIED
-    );
+        Subgraph.Strategy.BOTH
+    ).verify();
 
 // Apply only a vertex filter function
 LogicalGraph vertexInduced = n1
@@ -426,7 +423,7 @@ LogicalGraph edgeInduced = n1
 // Apply a combined vertex filter function:
 LogicalGraph fromCombinedFilters = n1
     .vertexInducedSubgraph(
-        new ByLabel<Vertex>("Person").and(new ByProperty<>("Name", PropertyValue.create("Marc")).negate())
+        new ByLabel<EPGMVertex>("Person").and(new ByProperty<>("Name", PropertyValue.create("Marc")).negate())
             .or(new ByLabel<>("Company")));
 ```
 
@@ -453,14 +450,14 @@ Method | Description
 LogicalGraph graph = readLogicalGraph("path/to/graph", "json");
 
 // define sampling parameters
-float sampleSize = 0.3; // retain vertex with degree smaller or equal degreeThreshold with a probability of 30%
+float sampleSize = 0.3f; // retain vertex with degree smaller or equal degreeThreshold with a probability of 30%
 long randomSeed = 0L; // random seed can be 0
 long degreeThreshold = 3L; // sample all vertices with degree of degreeType greater than 3
-VertexDegree degreeType = VertexDegree.IN // consider in-degree for sampling
+VertexDegree degreeType = VertexDegree.IN; // consider in-degree for sampling
 
 // call sampling method
 LogicalGraph sample = new RandomLimitedDegreeVertexSampling(
-      sampleSize, randomSeed, degreeThreshold, degreeType)).sample(graph);
+      sampleSize, randomSeed, degreeThreshold, degreeType).sample(graph);
 ```
 ## <a name="Rollup"></a>Group by RollUp
 
@@ -488,10 +485,10 @@ The following code would lead to a graph collection containing graphs grouped by
 // Apply vertex based rollUp on previously described graph
 List<String> vertexGroupingKeys =
   Arrays.asList(Grouping.LABEL_SYMBOL, "country", "state", "city");
-List<PropertyValueAggregator> vertexAggregators =
-  Collections.singletonList(new CountAggregator("count"));
+List<AggregateFunction> vertexAggregators =
+  Collections.singletonList(new Count("count"));
 List<String> edgeGroupingKeys = Collections.emptyList();
-List<PropertyValueAggregator> edgeAggregators = Collections.emptyList();
+List<AggregateFunction> edgeAggregators = Collections.emptyList();
 
 GraphCollection output =
   n1.groupVerticesByRollUp(
@@ -505,11 +502,11 @@ Analogously the following code would lead to an edge based rollUp and therefore 
 ```java
 // Apply edge based rollUp on previously described graph
 List<String> vertexGroupingKeys = Collections.emptyList();
-List<PropertyValueAggregator> vertexAggregators = Collections.emptyList();
+List<AggregateFunction> vertexAggregators = Collections.emptyList();
 List<String> edgeGroupingKeys =
   Arrays.asList("year", "month", "day", "hour", "minute");
-List<PropertyValueAggregator> edgeAggregators =
-  Collections.singletonList(new CountAggregator("count"));
+List<AggregateFunction> edgeAggregators =
+  Collections.singletonList(new Count("count"));
 
 GraphCollection output =
   n1.groupVerticesByRollUp(
