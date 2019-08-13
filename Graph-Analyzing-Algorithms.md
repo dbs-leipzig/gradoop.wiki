@@ -182,14 +182,14 @@ The application of ``PageRank`` works as followed:
 
 ```java
 String graphString = "graph:[" +
-    "(eve {name:"Eve", city :"Dresden"})" +
-    "(alice {name:"Alice", city:"Leipzig"})" +
-    "(bob {name:"Bob", city:"Leipzig"})" +
-    "(eve)-[e0 {since:2013}]->(alice)" +
-    "(eve)-[e2 {since:2015}]->(bob)" +
-    "(alice)-[e1 {since:2014}]->(bob)" +
-    "(bob)-[e3 {since:2014}]->(alice)" +
-    ]";
+  "(eve {name:\"Eve\", city :\"Dresden\"})" +
+  "(alice {name:\"Alice\", city:\"Leipzig\"})" +
+  "(bob {name:\"Bob\", city:\"Leipzig\"})" +
+  "(eve)-[e0 {since:2013}]->(alice)" +
+  "(eve)-[e2 {since:2015}]->(bob)" +
+  "(alice)-[e1 {since:2014}]->(bob)" +
+  "(bob)-[e3 {since:2014}]->(alice)" +
+  "]";
 
 // read graph
 LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
