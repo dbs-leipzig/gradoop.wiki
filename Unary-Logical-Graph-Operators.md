@@ -188,17 +188,12 @@ Suppose every person from the graph g1 attended the same university.
 We could add this new information to the graph like this:
 
 ```java
-TransformationFunction<Vertex> addPropertyUni = new TransformationFunction<Vertex>() {
-      @Override
-      public Vertex apply(Vertex vertex, Vertex el1) {
-        vertex.setProperty("university", "Leipzig University");
-        return vertex;
-      }
-    };
-
 LogicalGraph n1WithUni = n1
   .subgraph(v -> v.getLabel().equals("Person"), e -> true)
-  .transformVertices(addPropertyUni);
+  .transformVertices((currentVertex, transformedVertex) -> {
+    currentVertex.setProperty("university", "Leipzig University");
+    return currentVertex;
+  });
 ```
 
 The resulting graph has the following structure:
