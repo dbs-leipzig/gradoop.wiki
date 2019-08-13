@@ -34,7 +34,7 @@ GraphCollection collection = loader.getGraphCollectionByVariables("g0", "g1", "g
 HasEdgeLabel hasLabelHasMember = new HasEdgeLabel("hasMember");
 
 // apply aggregation
-collection = collection.apply(new ApplyAggregation(hasLabelHasMember));
+collection = collection.apply(new ApplyAggregation<>(hasLabelHasMember));
 
 // select graphs
 GraphCollection result = collection.select(hasLabelHasMember);
@@ -66,8 +66,8 @@ GraphCollection collection = loader.getGraphCollectionByVariables("g0", "g1", "g
 // define match pattern
 String pattern = "(v0)-[:hasModerator]->(v1)";
 
-GraphCollection containsPatternCollection = collection.match(pattern, new DepthSearchMatching(), false);
-GraphCollection containsEmbeddingsCollection = collection.match(pattern, new DepthSearchMatching(), true);
+GraphCollection containsPatternCollection = collection.query(pattern, new DepthSearchMatching(), false);
+GraphCollection containsEmbeddingsCollection = collection.query(pattern, new DepthSearchMatching(), true);
 
 ```
 
