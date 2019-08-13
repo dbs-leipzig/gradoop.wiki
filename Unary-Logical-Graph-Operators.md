@@ -232,17 +232,13 @@ Suppose that we want to round the age of every person from the graph g1.
 We could update the age property like this:
 
 ```java
-PropertyTransformationFunction roundPropertyAge = new PropertyTransformationFunction() {
-      @Override
-      public PropertyValue execute(PropertyValue value) {
-        value.setLong((Long)(Math.round(value.getLong()/10.0) * 10));
-        return value;
-      }
-    };
-
 LogicalGraph n1WithRoundedAge = n1
   .subgraph(v -> v.getLabel().equals("Person"), e -> true)
-  .transformVertexProperties("age", roundPropertyAge);
+  .callForGraph(new PropertyTransformation<>("age",
+    null, property -> {
+    property.setLong(((long)(Math.round(property.getLong()/10.0) * 10)));
+    return property;
+  }, null));
 ```
 
 The resulting graph has the following structure:
