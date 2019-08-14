@@ -363,7 +363,7 @@ Strategy | Description
 `Subgraph.Strategy.EDGE_INDUCED` | Only applies the edge filter function and computes the connecting vertices. This strategy is applied by the `.edgeInducedSubgraph()` function.
 `Subgraph.Strategy.EDGE_INDUCED_PROJECT_FIRST` | Only applies the edge filter function and computes the resulting vertices via: `DISTINCT((π_source(E) U π_target(E))) \|><\| V`
 
-Frequently used [`filter expressions`](https://github.com/dbs-leipzig/gradoop/wiki/Filter-Expressions) are predefined in Gradoop. Make sure to check, if the filter is applicable for vertices (V) or edges (E) or both.
+Frequently used [filter expressions](https://github.com/dbs-leipzig/gradoop/wiki/Filter-Expressions) are predefined in Gradoop. Make sure to check, if the filter is applicable for vertices (V) or edges (E) or both.
 
 ### Subgraph example
 
