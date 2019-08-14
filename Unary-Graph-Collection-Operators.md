@@ -17,6 +17,8 @@ Method | Expects | Returns
 ---|---|---
 select | Predicate function (`FilterFunction<GraphHead>`) for a graph head | [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) which contains all logical graphs that fulfill the predicate.
 
+Frequently used [filter expressions](https://github.com/dbs-leipzig/gradoop/wiki/Filter-Expressions) are predefined in Gradoop. Make sure to check, if the filter is applicable for graph heads (G).
+
 ### Selection example
 
 Consider the [Social Network example graph](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-common/src/test/resources/data/gdl/social_network.gdl), which contains multiple logical graphs with different relations.
