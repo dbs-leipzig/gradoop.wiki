@@ -19,8 +19,6 @@ Predefined Filter | Applicable for | Description
 `InAnyGraph<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in any of a set of given graphs.
 `InAllGraphs<>(GradoopIdSet graphIds)` | V,E | This filter returns true, if an element is contained in all of a set of given graphs.
 `RandomFilter<>(float sampleSize, long randomSeed)` | G,V,E | Creates a random value for each vertex and filters those that are below a given threshold.
-`LimitedDegreeVertexRandomFilter<>(float sampleSize, long randomSeed, long degreeThreshold, VertexDegree degreeType)` | V | Retains all vertices with degrees greater than the degree threshold. Also creates a random value for other vertices and retains those that are below the given threshold for sampleSize.
-`NonUniformVertexRandomFilter<>(float sampleSize, long randomSeed, String propertyNameOfDegree, String propertyNameOfMaxDegree)` | V | Creates a random value for each vertex and filters those that are below a given threshold. A degree-dependent value is taken into account to have a bias towards high-degree vertices.
 `HasLabel<>(String label)`<br>`HasVertexLabel<>(String label)`<br>`HasEdgeLabel<>(String label)` | G | This is a aggregation function and a filter. It can be used as a filter after aggregating a graph with it. It returns true, if the aggregation found any elements having the specified label.
 `IsInstance<>(Class clazz)` | G,V,E | Checks, if a given object is instance of the specified class clazz.
 
