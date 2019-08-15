@@ -20,7 +20,7 @@ This algorithm computes the clustering coefficient as a measure of the degree to
 
 clustering coefficient | description
 ---|---
-*local* | Measures the connectedness of a single vertex regarding the connections of its neighborhood. The value will be between 0.0 and 1.0, where 0.0 is assigned when there are no edges between the neighbors and 1.0 if all neighbors are fully connected with each other. Therefor the local clustering coefficient is the number of edges between neighbors divided by the number of all potential edges between neighbors. <br>- use ``GellyVertexClusteringCoefficientDirected`` resp. ``GellyVertexClusteringCoefficientUndirected``
+*local* | Measures the connectedness of a single vertex regarding the connections of its neighborhood. The value will be between 0.0 and 1.0, where 0.0 is assigned when there are no edges between the neighbors and 1.0 if all neighbors are fully connected with each other. Therefor the local clustering coefficient is the number of edges between neighbors divided by the number of all potential edges between neighbors. <br>- use ``GellyLocalClusteringCoefficientDirected`` resp. ``GellyLocalClusteringCoefficientUndirected``
 *average* | This is the mean over all local values. <br>- use ``AverageClusteringCoefficient``
 *global* | Measures the connectedness of the graph itself by computing the ratio from closed triplets (triangles) to all triplets, open and closed ones. Its value is between 0.0 and 1.0, where 0.0 is assigned if there aren't any closed triplets and 1.0 if all triplets are closed. <br>- use ``GellyGlobalClusteringCoefficientDirected`` resp. ``GellyGlobalClusteringCoefficientUndirected``
 
@@ -44,7 +44,7 @@ String graphString = "graph[" +
 
 // apply the algorithm
 LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
-LogicalGraph resultGraph = graph.callForGraph(new GellyVertexClusteringCoefficientDirected());
+LogicalGraph resultGraph = graph.callForGraph(new GellyLocalClusteringCoefficientDirected());
 
 // read the coefficient values
 List<Vertex> vertices = resultGraph.getVertices().collect();
