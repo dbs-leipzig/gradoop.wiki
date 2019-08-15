@@ -28,8 +28,8 @@ digraph 0
 {
    gradoopId1 [label="person",name="Bob",age="20"];
    gradoopId2 [label="person",name="Alice",age="20"];
-   gradoopID3;
-   gradoopID4;
+   gradoopId3;
+   gradoopId4;
    gradoopId1->gradoopId2 [label="knows",since="2003"];
    gradoopId2->gradoopId1 [label="knows",since="2003"];
    gradoopId3->gradoopId4;
