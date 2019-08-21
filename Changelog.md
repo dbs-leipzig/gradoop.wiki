@@ -1,10 +1,10 @@
 ### Version [0.5.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.0) (Current Stable)
-* API Changes - Interfaces EPGMEdge, EPGMVertex, EPGMGraphHead renamed to Edge, Vertex and GraphHead
-* API Changes - Instance classes Edge, Vertex and GraphHead renamed to EPGMEdge, EPGMVertex, EPGMGraphHead
+* API Changes - Interfaces `EPGMEdge`, `EPGMVertex`, `EPGMGraphHead` renamed to `Edge`, `Vertex` and `GraphHead`
+* API Changes - Instance classes `Edge`, `Vertex` and `GraphHead` renamed to `EPGMEdge`, `EPGMVertex`, `EPGMGraphHead`
 * Logical Graph Operators generalized
 * Graph Collection operators generalized
 * VerifyGraph(s)Containment operator added
-* gradoop-examples module is refactored
+* `gradoop-examples` module is refactored
 * ElementFactories are now part of the BaseFactory (not part of config)
 * Enhanced comparison of property values
 * Deprecated JSON source and sink removed
