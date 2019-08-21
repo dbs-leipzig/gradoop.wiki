@@ -1,4 +1,16 @@
-### Version [0.4.5](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.5) (Current Stable)
+### Version [0.5.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.0) (Current Stable)
+* API Changes - Interfaces EPGMEdge, EPGMVertex, EPGMGraphHead renamed to Edge, Vertex and GraphHead
+* API Changes - Instance classes Edge, Vertex and GraphHead renamed to EPGMEdge, EPGMVertex, EPGMGraphHead
+* Logical Graph Operators generalized
+* Graph Collection operators generalized
+* VerifyGraph(s)Containment operator added
+* gradoop-examples module is refactored
+* ElementFactories are now part of the BaseFactory (not part of config)
+* Enhanced comparison of property values
+* Deprecated JSON source and sink removed
+* Support for Maven 3.6
+
+### Version [0.4.5](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.4.5)
 * Upgrade Flink dependency from `1.7.0` to `1.7.2`
 * Integration of [Cypher on Apache Flink (CAPF)](https://github.com/soerenreichardt/cypher-for-apache-flink) to support cypher queries
 * Improvement of CSVDataSource
