@@ -15,7 +15,7 @@ Stable:
 <dependency>
     <groupId>org.gradoop</groupId>
     <artifactId>gradoop-flink</artifactId>
-    <version>0.4.5</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 
@@ -34,7 +34,7 @@ Latest nightly build (additional repository is required):
 <dependency>
     <groupId>org.gradoop</groupId>
     <artifactId>gradoop-flink</artifactId>
-    <version>0.5.0-SNAPSHOT</version>
+    <version>0.6.0-SNAPSHOT</version>
 </dependency>
 ```
 
