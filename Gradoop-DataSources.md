@@ -9,7 +9,7 @@ This section provides an overview of gradoop specific data sources.
 | [AccumuloDataSource](#AccumuloDataSource) |
 | [CSVDataSource](#CSVDataSource) |
 | [IndexedCSVDataSource](#IndexedCSVDataSource) |
-| [JSONDataSource](#JSONDataSource) |
+| [JSONDataSource](#JSONDataSource) (deprecated since v0.5.0)|
 | [TLFDataSource](#TLFDataSource) |
 | [FlinkAsciiGraphLoader](#FlinkAsciiGraphLoader) |
 
@@ -208,7 +208,7 @@ The structure of the files and the call of the constructor are equal to [CSVData
 
 ***
 
-### <a name="JSONDataSource"></a>JSONDataSource
+### <a name="JSONDataSource"></a>JSONDataSource (deprecated since v0.5.0)
 A DataSource to create an EPGM instance from JSON files: one for vertex declaration, one for edge declaration and one for the graph declaration. Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in the classes [JSONToGraphHead](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToGraphHead.java), [JSONToVertex](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToVertex.java), [JSONToEdge](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/JSONToEdge.java).
 
 **JSONDataSource example**
