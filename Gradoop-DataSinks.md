@@ -7,7 +7,7 @@ This section provides an overview of gradoop specific data sinks.
 | [HBaseDataSink](#HBaseDataSink) |
 | [AccumuloDataSink](#AccumuloDataSink) |
 | [TLFDataSink](#TLFDataSink) |
-| [JSONDataSink](#JSONDataSink) |
+| [JSONDataSink](#JSONDataSink) (deprecated since v0.5.0) |
 | [CSVDataSink](#CSVDataSink) |
 
 ***
@@ -153,7 +153,7 @@ dataSink.write(dataSource.getGraphCollection(), true);
 
 ***
 
-### <a name="JSONDataSink"></a>JSONDataSink
+### <a name="JSONDataSink"></a>JSONDataSink (deprecated since v0.5.0)
 Write an EPGM representation into three separate JSON files: one for vertex declaration, one for edge declaration and one for the graph declaration.Paths can be local (`file://`) or HDFS (`hdfs://`). The exact format is documented in the classes [GraphHeadToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/GraphHeadToJSON.java), [VertexToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/VertexToJSON.java), [EdgeToJSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/io/impl/json/functions/EdgeToJSON.java).
 
 **JSONDataSink example**
