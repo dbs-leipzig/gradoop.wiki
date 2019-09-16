@@ -34,8 +34,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | ConnectNeighbors              | G        | Connects neighbors of a vertex with newly created edges                            | Yes    |
 | EdgeToVertex                  | G        | Converts an edge to a vertex                                                       | Yes    |
 | Verify                        | G        | Removes dangling edges                                                       | Yes    |
-| VerifyGraphContainment        | G        | Removes dangling graph ids, i.e. ids different from this graphs id
-| Yes    |
+| VerifyGraphContainment        | G        | Removes graph ids different from this graphs id                          | Yes    |
 
 #### [Binary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators) (two graphs as input):
 
