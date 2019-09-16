@@ -9,6 +9,8 @@
 
 **[Data Model][model]**
 
+**[Temporal Graph Support][tpgm]**
+
 **Sources and Sinks**
 * [Gradoop Data Sources][sources]
 * [Gradoop Data Sinks][sinks]
@@ -48,3 +50,4 @@
 [javadoc]: https://dbs-leipzig.github.io/gradoop/apidocs/
 [auxiliaryoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators
 [alloperators]: https://github.com/dbs-leipzig/gradoop/wiki/List-of-Operators
+[tpgm]: https://github.com/dbs-leipzig/gradoop/wiki/Temporal-Graph-Support
