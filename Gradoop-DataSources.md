@@ -158,7 +158,7 @@ Each line of the *vertices.csv* should contain a vertex identifier (12 Bytes hex
 000000000000000000000003;[000000000000000000000000,000000000000000000000001];B;5678|false|4.123
 000000000000000000000004;[000000000000000000000001];B;2342||19.84
 ```
-Each line of the *edges.csv* should contain an edge identifier (12 Bytes hexadecimal), a list that stores the graphs this edge belongs to, the source vertex identifier, the target vertex identifier, a label and a list of properties separated by '|'. The types of properties are defined in the *metadata.csv*.
+Each line of the *edges.csv* should contain an edge identifier (12 Bytes hexadecimal string), a list that stores the graphs this edge belongs to, the source vertex identifier, the target vertex identifier, a label and a list of properties separated by '|'. The types of properties are defined in the *metadata.csv*.
 
 **Example edges.csv**
 ```
