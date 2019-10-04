@@ -99,6 +99,9 @@ and [JSON](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/
 ### Graph Operators
 With the overlap operator we can find all elements that are contained in both our logical graphs:
 ```java
+ExecutionEnvironment env = ExecutionEnvironment.getExecutionEnvironment();
+GradoopFlinkConfig cfg = GradoopFlinkConfig.createConfig(env);
+
 LogicalGraph n1 = loader.getLogicalGraphByVariable("g1");
 LogicalGraph n2 = loader.getLogicalGraphByVariable("g2");
 LogicalGraph overlap = n2.overlap(n1);
