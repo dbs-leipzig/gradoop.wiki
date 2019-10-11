@@ -117,7 +117,7 @@ temporalGraph = temporalGraph.transform(
 );
 ```
 
-### Grouping (work in progress)
+### Grouping
 
 A structural grouping of vertices and edges is an important task in temporal graph analytics. 
 Since temporal graphs can become very large, a condensation can facilitate deeper insights about 
