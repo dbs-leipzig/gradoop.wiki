@@ -7,6 +7,7 @@ This section provides an overview of unary graph to graph operators, which consu
 | [Transformation](#Transformation) |
 | [Property transformation](#Property-Transformation) |
 | [Grouping](#Grouping) |
+| [KeyedGrouping](#keyedgrouping) |
 | [Subgraph](#Subgraph) |
 | [Sampling](#Sampling) |
 | [Group by RollUp](#Rollup) |
@@ -348,6 +349,71 @@ Function | Description | Expects
 
 
 This can be applied analogously for edges using an `EdgeLabelGroup`.
+
+## <a name="keyedgrouping">KeyedGrouping</a>
+The keyed grouping operator provides an alternative implementation of graph grouping. This operator can be used to gain insight into the structor of a graph.  
+While the [Grouping](#grouping) operator only supports grouping on labels, properties and label groups,
+any attribute (or derived attribute) of an element may be used for grouping. This is achieved through
+the use of user-definable [key-functions](#keyedgrouping_keyfunctions).
+### <a name="keyedgrouping_keyfunctions">Key functions</a>
+Key-functions are used to extract a key from an element. This key may have any type supported by Flink.
+Elements with the same key according to all key-functions set on the operator are reduced to a single
+super-element. The user may define their own key-functions by implementing the [`KeyFunction`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/KeyFunction.java)
+interface. Some functions are also provided by Gradoop, they may be instantiated from the [`GroupingKeys`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/keyedgrouping/GroupingKeys.java)
+factory class.
+Currently the following keys are provided:
+
+Function | Description | Parameters | Key type
+---------|-------------|------------|----------
+`label`¹  | Extract the label of elements. | None. | `String`
+`labelSpecific` | Extract different keys for elements, based on the label of the element. | A `Map` mapping labels to `List`s of key functions and (optionally) a `Map` from old label to new label, which may be used to change the labels of elements. | A `Tuple` containing an internal reference to the label of the element and the values of key-functions defined for that label.
+`nothing`¹ | Extract a constant value for each element. This will result in all elements having the same key, which may be used to reduce all elements to a single element. | None. | `Boolean`
+`property`¹ | Extract a property from each element. | The property key. | `byte[]` (the internal representation of a `PropertyValue`
+
+_Note_: `labelSpecific` only supports key-functions that provide a default value. Provided functions annotated with ¹
+are examples of those functions.
+
+### Operator usage
+The `KeyedGrouping` operator has to called using the `callForGraph` method. It may be instantiated using the constructor of the [`KeyedGrouping`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/keyedgrouping/KeyedGrouping.java) class or from the `createInstance` methods of [`KeyedGroupingUtils`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/operators/keyedgrouping/KeyedGroupingUtils.java). The latter provides compatibility with the
+older `Grouping` operator.  
+The constructor takes the following parameters:
+ * A `List` of vertex-grouping keys. (`KeyFunction`s)
+ * A `List` of vertex-aggregate functions. (`AggregateFunction`s)
+ * A `List` of edge-grouping keys. (`KeyFunction`s)
+ * A `List` of edge-aggregate functions. (`AggregateFunction`s)
+
+All of there parameters are optional and may be `null` or empty lists.
+
+### Example
+```java
+# Assuming the same input as the Grouping example.
+List<KeyFunction<EPGMVertex, ?>> vertexKeys = Arrays.asList(
+  GroupingKeys.label(), GroupingKeys.property("age_rounded"));
+LogicalGraph summarizedGraph = preprocessedGraph.callForGraph(new KeyedGrouping<>(
+  vertexKeys,
+  singletonList(new Count("count")),
+  singletonList(GroupingKeys.label()),
+  singletonList(new Count("count"))));
+```
+Taking the same input graph as with the [Grouping example](#grouping-example) and running the same
+preprocessing steps, the result should be identical to that example.
+
+### Implementing a key-function
+When the user wants to use a custom key, they have to implement the [`KeyFunction`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/KeyFunction.java) interface.
+This interface contains multiple functions:
+
+| Name | Description | Parameters | Return value |
+|------|-------------|------------|--------------|
+|`getKey` | Extracts the key object from an element. | The element from which the key is extracted. | The key object. (may not be `null`)|
+|`getType` | Gets type information about the keys extracted by the `getKey` method. | None. | A `TypeInformation` object used by Flink to determine the type of extracted keys. |
+| (`addKeyToElement`) | Add extracted keys back to elements. This method is called on super-elements to store the key of the group on the super-element. | An element and a key. | Nothing. (`void`) |
+
+_Note_: Implementing the `addKeyToElement` method is optional. A default implementation, which simply discards the key and leaves the element unchanged, is provided by the interface. It is, however, recommended to overwrite this method
+to identify element groups in the resulting summary graph of the KeyedGrouping operator.
+
+To support label-specific grouping with the `labelSpecific` key-function, [`KeyFunctionWithDefaultValue`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/KeyFunctionWithDefaultValue.java) has to be implemented instead. This interface only extends the `KeyFunction`
+interface by one method, namely `getDefaultKey`. This method has no parameters and should return the default key used
+for all elements. This key has the be of the same type as returned by `getKey` and may also not be `null`.
 
 ***
 
