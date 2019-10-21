@@ -386,7 +386,7 @@ All of there parameters are optional and may be `null` or empty lists.
 
 ### Example
 ```java
-# Assuming the same input as the Grouping example.
+// Assuming the same input as the Grouping example.
 List<KeyFunction<EPGMVertex, ?>> vertexKeys = Arrays.asList(
   GroupingKeys.label(), GroupingKeys.property("age_rounded"));
 LogicalGraph summarizedGraph = preprocessedGraph.callForGraph(new KeyedGrouping<>(
@@ -414,6 +414,37 @@ to identify element groups in the resulting summary graph of the KeyedGrouping o
 To support label-specific grouping with the `labelSpecific` key-function, [`KeyFunctionWithDefaultValue`](https://github.com/dbs-leipzig/gradoop/blob/v0.5.1/gradoop-flink/src/main/java/org/gradoop/flink/model/api/functions/KeyFunctionWithDefaultValue.java) has to be implemented instead. This interface only extends the `KeyFunction`
 interface by one method, namely `getDefaultKey`. This method has no parameters and should return the default key used
 for all elements. This key has the be of the same type as returned by `getKey` and may also not be `null`.
+
+#### Example
+The [grouping example](#grouping-example) is using a preprocessing step before executing the grouping step.
+The same result may be achieved by defining a custom key-function:
+```java
+// Define the key-function.
+KeyFunction<EPGMVertex, Integer> customKey = new KeyFunction<EPGMVertex, Integer>() {
+  @Override public Integer getKey(EPGMVertex v) {
+    return (int) MathUtils.round(v.getPropertyValue("age").getInt(), -1);
+  }
+
+  @Override public TypeInformation<Integer> getType() {
+    return BasicTypeInfo.INT_TYPE_INFO;
+  }
+
+  @Override public void addKeyToElement(T element, Object key) {
+    element.setProperty("age_rounded", PropertyValue.create(key));
+  }
+}
+// This key function extracts the property "age" and rounds it.
+// The rounded property is stored as "age_rounded" on the super-vertex.
+List<KeyFunction<EPGMVertex, ?>> vertexKeys = Arrays.asList(
+  GroupingKeys.label(), customKey);
+LogicalGraph summarizedGraph = n1
+  .vertexInducedSubgraph(new ByLabel<>("Person"))
+  .callForGraph(new KeyedGrouping<>(
+  vertexKeys,
+  singletonList(new Count("count")),
+  singletonList(GroupingKeys.label()),
+  singletonList(new Count("count"))));
+```
 
 ***
 
