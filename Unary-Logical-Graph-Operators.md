@@ -82,10 +82,15 @@ n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
 ## <a name="Pattern-Matching"></a>Pattern Matching
 
 In graph analytics, pattern matching is one of the most important and challenging tasks.
-The `LogicalGraph` class implements the method `query` to apply Cypher queries on the data graph.
-The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
 
-#### `query()`
+In Gradoop, pattern matching can be achieved either by defining a query graph using the GDL, or by executing a cypher
+query. While the former method is straight forward and simple to use, the cypher query language is more powerful.
+In the following we are going to showcase the advantages and possibilities of both approaches.
+
+### GDL pattern matching with `query()`
+
+The `LogicalGraph` class implements the method `query` to apply GDL queries on the data graph.
+The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
 
 The method applies an engine that uses vertex homomorphism and edge isomorphism as default morphism strategies.
 As pattern matching is the purpose of this method, only the MATCH and WHERE keywords of the Cypher query language are supported.
@@ -103,16 +108,17 @@ Signature | Description
 `query(String query, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | If `attachData` is set to `true`, the original vertex and edge data is attached to the result. Possible match strategies are `ISOMORPHISM` and `HOMOMORPHISM`
 `query(String query, String constructionPattern, boolean attachData, MatchStrategy vertexStrategy, MatchStrategy edgeStrategy, GraphStatistics graphStatistics)` | Same as above with the additional possibility to define a construction pattern
 
-### Pattern matching example using Cypher query language
+#### `query` example
+
 Consider the social graph form the [quickstart]().
-Say, we are interested in analyzing Marc's circle of friends. Using the `cypher` method, we could define a pattern which describes the relation "friend of Marc"
+Say, we are interested in analyzing Marc's circle of friends. Using the `query` method, we could define a pattern which describes the relation "friend of Marc"
 
 ```java
-String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+String gdlQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
       " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
       " WHERE a <> c AND b.name = \"Marc\"";
 
-GraphCollection friendsOfMarc = n1.query(cypherQuery);
+GraphCollection friendsOfMarc = n1.query(gdlQuery);
 ```
 
 The query above results in the following graph collection:
@@ -130,11 +136,12 @@ gc[
 ]
 ```
 
-A useful feature of the `query` method is the ability to define new graph elements based on variable bindings of the match pattern. Let's define a new relation between Marc's friends called 'acquaintance':
+A useful feature of the `query` method is the ability to define new graph elements based on variable bindings of the match pattern. 
+Let's define a new relation between Marc's friends called 'acquaintance':
 > Note: It is necessary to define the new element with an assigned variable. This could change in the future.
 
 ```java
-String cypherQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
+String gdlQuery = "MATCH (a:Person)-[e0:friendsWith]->(b:Person)-[e1:friendsWith]->(c:Person)," +
       " (c)-[e2:friendsWith]->(b)-[e3:friendsWith]->(a)" +
       " WHERE a <> c AND b.name = \"Marc\"";
 
@@ -142,7 +149,7 @@ String constructionPattern = "(b)<-[e0]-(a)-[e_new0:acquaintance]->(c)<-[e1]-(b)
       " (c)-[e_new1:acquaintance]->(a)," +
       " (c)-[e2]->(b)-[e3]->(a)";
 
-GraphCollection acquaintances = n1.query(cypherQuery, constructionPattern);
+GraphCollection acquaintances = n1.query(gdlQuery, constructionPattern);
 ```
 
 Resulting graph collection:
@@ -159,6 +166,41 @@ gc[
 	(c)-[:friendsWith]->(b)-[:friendsWith]->(a),
 	(c)-[:acquaintance]->(a)-[:acquaintance]->(c)
     ]
+]
+```
+
+### Cypher pattern matching with CAPF
+
+CAPF (Cypher for Apache Flink) aims to bring the [openCypher](https://www.opencypher.org/) grammar to Gradoop.
+The operator is currently work in progress, with the repository being [here](https://github.com/dbs-leipzig/gradoop-capf).
+CAPF is based on Neo4j's [Morpheus](https://github.com/opencypher/morpheus) project.
+
+#### CAPF example
+
+In order to answer find out who the second grade friends of Marc are, one could write a cypher query as follows:
+
+```java
+String cypherQuery = "MATCH (a:Person {name: \"Marc\"})-[:friendsWith]->(b:Person)-[:friendsWith]->(c:Person)" +
+ "WHERE a <> c" +
+ "RETURN c";
+
+// `env` refers to the execution environment
+CAPFQuery query = new CAPFQuery(cypherQuery, env);
+
+// `nc` refers to the combination of the LogicalGraph's n1 and n2 from our quickstart
+CAPFQueryResult result = query.execute(nc);
+
+GraphCollection resultCollection = result.getGraphs();
+```
+
+The resulting `GraphCollection` looks as follows:
+
+```
+g0:graph[
+    (v0:Person {name: "Mike"})
+],
+g1:graph[
+    (v1:Person {name: "Alice"})
 ]
 ```
 
