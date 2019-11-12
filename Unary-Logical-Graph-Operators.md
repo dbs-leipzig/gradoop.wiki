@@ -83,13 +83,13 @@ n1:graph { meanAge: 30.8, vertexCount: 5, sum_age: 154, } [
 
 In graph analytics, pattern matching is one of the most important and challenging tasks.
 
-In Gradoop, pattern matching can be achieved either by defining a query graph using the GDL, or by executing a cypher
+In Gradoop, pattern matching can be achieved either by defining a query graph using the [GDL](https://github.com/s1ck/gdl), or by executing a cypher
 query. While the former method is straight forward and simple to use, the cypher query language is more powerful.
-In the following we are going to showcase the advantages and possibilities of both approaches.
+In the following we are going to showcase the usage and capabilities of both approaches.
 
 ### GDL pattern matching with `query()`
 
-The `LogicalGraph` class implements the method `query` to apply GDL queries on the data graph.
+The [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/LogicalGraph.java) class implements the method `query` to apply GDL queries on the data graph.
 The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
 
 The method applies an engine that uses vertex homomorphism and edge isomorphism as default morphism strategies.
@@ -175,7 +175,36 @@ CAPF (Cypher for Apache Flink) aims to bring the [openCypher](https://www.opency
 The operator is currently work in progress, with the repository being [here](https://github.com/dbs-leipzig/gradoop-capf).
 CAPF is based on Neo4j's [Morpheus](https://github.com/opencypher/morpheus) project.
 
-#### CAPF example
+#### CAPFQuery
+
+This class enables the execution of a cypher query on a LogicalGraph via the CAPF API. When instantiating a [`CAPFQuery`](https://github.com/dbs-leipzig/gradoop-capf/blob/develop/src/main/java/org/gradoop/flink/model/impl/operators/cypher/capf/query/CAPFQuery.java)
+, it is always necessary to provide a cypher query string as well as the current `ExecutionEnvironment`. Optionally, one
+might also provide an [`MetaData`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-common/src/main/java/org/gradoop/common/model/impl/metadata/MetaData.java)
+object in order to speed up the execution time.
+For a detailed discussion of the cypher syntax please look [here](https://neo4j.com/docs/cypher-manual/current/introduction/).
+
+Currently supported clauses:
+
+|Clause|
+|---|
+| MATCH |
+| RETURN |
+| UNION |
+
+Also, all aggregating function are supported. A detailed discussion of them can be found [here](https://neo4j.com/docs/cypher-manual/current/functions/aggregating/).
+
+#### CAPFQueryResult
+
+This class is a wrapper containing the results of a CAPF query. Since the executed cypher query can either result in a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/GraphCollection.java)
+or in Flink Table, this class provides methods to access both representations of the data.
+> Handling a Flink Table is a bit messy at the moment, but there will be support for it in Gradoop in the near future.
+
+#### CAPF examples
+
+The following examples operate on the combination of the LogicalGraph's `n1` and `n2` from our quickstart example.
+The variable `env` refers the the current `ExecutionEnvironment`.
+
+_Simple matching example_
 
 In order to answer find out who the second grade friends of Marc are, one could write a cypher query as follows:
 
@@ -204,6 +233,43 @@ g1:graph[
 ]
 ```
 
+***
+
+_UNION example_
+
+```java
+String cypherQuery = "MATCH (v:Person) RETURN v.name AS name UNION MATCH (v:Company) RETURN v.name AS name"
+CAPFQueryResult result = new CAPFQuery(cypherQuery, env).execute(nc);
+
+// this query does not result in a graph so we need to access the data via Flink's Table API
+BatchTableEnvironment tableEnvironment = (BatchTableEnvironment) result.getTable().tableEnv();
+DataSet<Row> resultDataSet = tableEnvironment.toDataSet(result.getTable(), TypeInformation.of(Row.class)).javaSet();
+List<Row> resultList = resultDataSet.collect();
+
+System.out.println(resultList);
+```
+
+The code results in the following output: `[Jil, Mike, Acme Corp, Globex Inc., Marc, Bob, Paul, Sara, Alice, Jacob]`
+
+***
+
+_Aggregating example_
+
+Compute the average age of all persons in our graph:
+
+```java
+String cypherQuery = "MATCH (v:Person) RETURN avg(v.age)"
+CAPFQueryResult result = new CAPFQuery(cypherQuery, env).execute(nc);
+
+// this query does not result in a graph so we need to access the data via Flink's Table API
+BatchTableEnvironment tableEnvironment = (BatchTableEnvironment) result.getTable().tableEnv();
+DataSet<Row> resultDataSet = tableEnvironment.toDataSet(result.getTable(), TypeInformation.of(Row.class)).javaSet();
+List<Row> resultList = resultDataSet.collect();
+
+System.out.println(resultList);
+```
+
+The code results in the following output: `[30]`
 ***
 
 ## <a name="Transformation"></a>Transformation
