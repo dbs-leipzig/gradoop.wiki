@@ -87,7 +87,7 @@ In Gradoop, pattern matching can be achieved either by defining a query graph us
 query. While the former method is straight forward and simple to use, the cypher query language is more powerful.
 In the following we are going to showcase the usage and capabilities of both approaches.
 
-### GDL pattern matching with `query()`
+### <a name="GDL"></a>GDL pattern matching with `query()`
 
 The [`LogicalGraph`](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-flink/src/main/java/org/gradoop/flink/model/impl/epgm/LogicalGraph.java) class implements the method `query` to apply GDL queries on the data graph.
 The method returns a [`GraphCollection`](https://github.com/dbs-leipzig/gradoop/blob/master/gradoop-flink/src/main/java/org/gradoop/flink/model/api/epgm/GraphCollection.java) containing the matching subgraphs.
@@ -169,7 +169,7 @@ gc[
 ]
 ```
 
-### Cypher pattern matching with CAPF
+### <a name="CAPF"></a>Cypher pattern matching with CAPF
 
 CAPF (Cypher for Apache Flink) aims to bring the [openCypher](https://www.opencypher.org/) grammar to Gradoop.
 The operator is currently work in progress, with the repository being [here](https://github.com/dbs-leipzig/gradoop-capf).
