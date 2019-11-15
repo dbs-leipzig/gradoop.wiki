@@ -1,4 +1,20 @@
-### Version [0.5.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.0) (Current Stable)
+### Version [0.5.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.1) (Current Stable)
+ * `gradoop-temporal` module added
+   * [Temporal Property Graph Model (TPGM)](https://dl.gi.de/bitstream/handle/20.500.12116/21797/C2-1.pdf) implementation
+   * diff and snapshot operators for TPGM
+   * some commonly used temporal predicates
+   * examples for temporal operator usages
+   * equals and print support
+   * support for generified operators
+ * Fixed bug in cypher constructor patterns
+ * Reorganized `hbase` dependency
+   * Remove `hbase` dependencies from `gradoop-flink`
+ * Fixed incorrectly escaped chars in DOT output
+ * Added overwrite parameter for CSV output
+ * Added new grouping operator using key functions (KeyedGrouping`)
+   * Added key functions for grouping on temporal infos
+
+### Version [0.5.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.0)
 * API Changes - Interfaces `EPGMEdge`, `EPGMVertex`, `EPGMGraphHead` renamed to `Edge`, `Vertex` and `GraphHead`
 * API Changes - Instance classes `Edge`, `Vertex` and `GraphHead` renamed to `EPGMEdge`, `EPGMVertex`, `EPGMGraphHead`
 * Logical Graph Operators generalized
