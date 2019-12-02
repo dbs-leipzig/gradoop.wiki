@@ -32,12 +32,7 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | DistinctVertexDegrees         | G        | Operator VertexDegrees calculation integrated in Flink&reg; Gelly                  | Yes    |
 | Verify                        | G        | Removes dangling edges                                                       | Yes    |
 | VerifyGraphContainment        | G        | Removes graph ids different from this graphs id                          | Yes    |
-| [VertexToEdge](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexToEdge)                  | G        | Converts all vertices of a given label into edges | Yes    |
-| [EdgeToVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#EdgeToVertex)                  | G        | Converts all edges of a given label into vertices | Yes    |
-| [ConnectNeighbors](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ConnectNeighbors)              | G        | Connects neighbors of a vertex with newly created edges | Yes    |
-| [VertexDeduplication](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexDeduplication)           | G        | Deletes duplicates of vertices | Yes    |
-| [ExtractPropertyFromVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ExtractPropertyFromVertex)     | G        | Extracts properties to a newly created vertex | Yes    |
-| [PropagatePropertyToNeighbor](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#PropagatePropertyToNeighbor)   | G        | Operator to copy properties to neighbored vertices | Yes    |
+
 
 
 #### [Binary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators) (two graphs as input):
@@ -80,3 +75,13 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [Reduce](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators#reduce)          | GC     | G      | Reduces collection to single graph using binary operator (e.g. combine)   | Yes    |
 | [Call](https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators#call)            | GC/G   | GC/G   | Applies external algorithm on graph or graph collection                   | Yes    |
 
+#### [Data Integration Operators](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators):
+
+| Operator                      | Output   | Output description                                                                 | Impl   |
+| :---------------------------- | :------- | :--------------------------------------------------------------------------------- | :----: |
+| [VertexToEdge](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexToEdge)                  | G        | Converts all vertices of a given label into edges | Yes    |
+| [EdgeToVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#EdgeToVertex)                  | G        | Converts all edges of a given label into vertices | Yes    |
+| [ConnectNeighbors](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ConnectNeighbors)              | G        | Connects neighbors of specific vertices with newly created edges | Yes    |
+| [VertexDeduplication](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexDeduplication)           | G        | Deletes duplicates of vertices | Yes    |
+| [ExtractPropertyFromVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ExtractPropertyFromVertex)     | G        | Extracts properties to newly created vertices | Yes    |
+| [PropagatePropertyToNeighbor](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#PropagatePropertyToNeighbor)   | G        | Operator to copy properties to neighbored vertices | Yes    |
