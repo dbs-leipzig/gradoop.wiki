@@ -30,11 +30,16 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [SingleSourceShortestPaths](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#single-source-shortest-path)     | G        | Operator wrapping SingleSourceShortestPaths integrated in Flink&reg; Gelly         | Yes    |
 | [TriangleCounting](https://github.com/dbs-leipzig/gradoop/wiki/Graph-Analyzing-Algorithms#triangle-counting)              | G        | Operator wrapping TriangleCounting integrated in Flink&reg; Gelly                  | Yes    |
 | DistinctVertexDegrees         | G        | Operator VertexDegrees calculation integrated in Flink&reg; Gelly                  | Yes    |
-| PropertyExtraction            | G        | Extracts a property of a vertex to a new vertex                                    | Yes    |
-| ConnectNeighbors              | G        | Connects neighbors of a vertex with newly created edges                            | Yes    |
-| EdgeToVertex                  | G        | Converts an edge to a vertex                                                       | Yes    |
 | Verify                        | G        | Removes dangling edges                                                       | Yes    |
 | VerifyGraphContainment        | G        | Removes graph ids different from this graphs id                          | Yes    |
+| [VertexToEdge](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexToEdge)                  | G        | Converts all vertices of a given label to edges | Yes    |
+| [EdgeToVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#EdgeToVertex)                  | G        | Converts all edges of a given label to vertices | Yes    |
+| [ConnectNeighbors](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ConnectNeighbors)              | G        | Connects neighbors of a vertex with newly created edges | Yes    |
+| [VertexDeduplication](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexDeduplication)           | G        | Deletes duplicates of vertices | Yes    |
+| [ExtractPropertyFromVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ExtractPropertyFromVertex)     | G        | Extracts properties to a newly created vertex | Yes    |
+| [PropagatePropertyToNeighbor](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#PropagatePropertyToNeighbor)   | G        | Operator to copy properties to neighbored vertices | Yes    |
+| [InvertEdges](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#InvertEdges)                   | G        | Swap the sources and targets of edges with a given label | Yes    |
+
 
 #### [Binary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators) (two graphs as input):
 
