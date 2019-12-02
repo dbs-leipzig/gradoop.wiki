@@ -32,8 +32,8 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | DistinctVertexDegrees         | G        | Operator VertexDegrees calculation integrated in Flink&reg; Gelly                  | Yes    |
 | Verify                        | G        | Removes dangling edges                                                       | Yes    |
 | VerifyGraphContainment        | G        | Removes graph ids different from this graphs id                          | Yes    |
-| [VertexToEdge](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexToEdge)                  | G        | Converts all vertices of a given label to edges | Yes    |
-| [EdgeToVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#EdgeToVertex)                  | G        | Converts all edges of a given label to vertices | Yes    |
+| [VertexToEdge](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexToEdge)                  | G        | Converts all vertices of a given label into edges | Yes    |
+| [EdgeToVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#EdgeToVertex)                  | G        | Converts all edges of a given label into vertices | Yes    |
 | [ConnectNeighbors](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ConnectNeighbors)              | G        | Connects neighbors of a vertex with newly created edges | Yes    |
 | [VertexDeduplication](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexDeduplication)           | G        | Deletes duplicates of vertices | Yes    |
 | [ExtractPropertyFromVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ExtractPropertyFromVertex)     | G        | Extracts properties to a newly created vertex | Yes    |
