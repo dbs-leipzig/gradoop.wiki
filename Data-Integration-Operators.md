@@ -79,7 +79,7 @@ This will create no new elements and retain the graph head.
 
 
 **VertexDeduplication Example**
-The code shown bellow will delete all vertices of the input graph with the label "a" and the property keys "key" and "key2" except one random vector with these specs:
+The code shown bellow will delete all vertices of the input graph with the label "a" and the property keys "key" and "key2" except one random vector with these specs.
 
 ```java
 LogicalGraph input = (...)
@@ -110,7 +110,7 @@ ExtractPropertyFromVertex extract = new ExtractPropertyFromVertex("Country", "ca
 LogicalGraph transformed = input.callForGraph(extract);
 ```
 
-This code fragment does the same as the above example but creates an edge in adition labeled "isCapitalOf" pointing from the newly created "capital" vertex to the "country" vertex.
+This code fragment does the same as the above example but creates an edge in addition labeled "isCapitalOf" pointing from the newly created "capital" vertex to the "country" vertex.
 
 ```java
 LogicalGraph input = (...)
