@@ -1,5 +1,3 @@
-# Data Integration Operators
-
 
 This section provides an overview of the operators the Data Integration Module delivers. After the graph data got imported with the provided [`GradoopDataSources`](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources) all the following graph transformation can help to bring the data structure into the required shape.
     
