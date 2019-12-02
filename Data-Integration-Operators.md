@@ -31,8 +31,11 @@ LogicalGraph input = (...)
 VertexToEdge vertexToEdge = new VertexToEdge("Message", "Writes Message To");
 LogicalGraph transformed = input.callForGraph(vertexToEdge);
 ```
-**input:** ![InputGraphVertexToEdge](https://github.com/xnqio/pictures_wiki/blob/master/InputGraphVertexToEdge.png) **transformed:** ![OutputGraphVertexToEdge](https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphVertexToEdge.png)
+**input:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/InputGraphVertexToEdge.png" height="500"> **transformed:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphVertexToEdge.png" height="500">
+
 ***
+
+
 
 
 ### EdgeToVertex
@@ -44,7 +47,8 @@ LogicalGraph input = (...)
 EdgeToVertex edgeToVertex = new EdgeToVertex("Message", "Message", "writes", "to");
 LogicalGraph transformed = input.callForGraph(edgeToVertex);
 ```
-**input:** ![InputGraphVertexToEdge](https://github.com/xnqio/pictures_wiki/blob/master/InputGraphEdgeToVertex.png) **transformed:** ![OutputGraphVertexToEdge](https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphEdgeToVertex.png)
+**input:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/InputGraphEdgeToVertex.png" height="400"> **transformed:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphEdgeToVertex.png" height="500">
+
 ***
 
 ### ConnectNeighbors
