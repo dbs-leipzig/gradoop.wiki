@@ -22,6 +22,7 @@
 * [Unary Graph Collection Operators][unarygraphcollectionoperators]
 * [Binary Graph Collection Operators][binarygraphcollectionoperators]
 * [Auxiliary Operators][auxiliaryoperators]
+* [Data Integration Operators][dataintegrationoperators]
 
 **[Graph Analyzing Algorithms][graphanalyzingalgorithms]**
 
@@ -51,3 +52,4 @@
 [auxiliaryoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Auxiliary-Operators
 [alloperators]: https://github.com/dbs-leipzig/gradoop/wiki/List-of-Operators
 [tpgm]: https://github.com/dbs-leipzig/gradoop/wiki/Temporal-Graph-Support
+[dataintegrationoperators]: https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators
