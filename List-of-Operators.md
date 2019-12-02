@@ -38,7 +38,6 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 | [VertexDeduplication](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#VertexDeduplication)           | G        | Deletes duplicates of vertices | Yes    |
 | [ExtractPropertyFromVertex](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#ExtractPropertyFromVertex)     | G        | Extracts properties to a newly created vertex | Yes    |
 | [PropagatePropertyToNeighbor](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#PropagatePropertyToNeighbor)   | G        | Operator to copy properties to neighbored vertices | Yes    |
-| [InvertEdges](https://github.com/dbs-leipzig/gradoop/wiki/Data-Integration-Operators#InvertEdges)                   | G        | Swap the sources and targets of edges with a given label | Yes    |
 
 
 #### [Binary logical graph operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Logical-Graph-Operators) (two graphs as input):
