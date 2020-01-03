@@ -29,7 +29,7 @@ LogicalGraph input = (...)
 VertexToEdge vertexToEdge = new VertexToEdge("Message", "Writes Message To");
 LogicalGraph transformed = input.callForGraph(vertexToEdge);
 ```
-**input:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/InputGraphVertexToEdge.png" height="400"> **transformed:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphVertexToEdge.png" height="400">
+**input:** <img src="https://github.com/dbs-leipzig/gradoop/wiki/images/data-integration/InputGraphVertexToEdge.png" height="400"> **transformed:** <img src="https://github.com/dbs-leipzig/gradoop/wiki/images/data-integration/OutputGraphVertexToEdge.png" height="400">
 
 ***
 
@@ -45,7 +45,7 @@ LogicalGraph input = (...)
 EdgeToVertex edgeToVertex = new EdgeToVertex("Message", "Message", "writes", "to");
 LogicalGraph transformed = input.callForGraph(edgeToVertex);
 ```
-**input:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/InputGraphEdgeToVertex.png" height="300"> **transformed:** <img src="https://github.com/xnqio/pictures_wiki/blob/master/OutputGraphEdgeToVertex.png" height="400">
+**input:** <img src="https://github.com/dbs-leipzig/gradoop/wiki/images/data-integration/InputGraphEdgeToVertex.png" height="300"> **transformed:** <img src="https://github.com/dbs-leipzig/gradoop/wiki/images/data-integration/OutputGraphEdgeToVertex.png" height="400">
 
 ***
 
