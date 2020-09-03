@@ -135,6 +135,7 @@ gc[
     ]
 ]
 ```
+#### `construct` example
 
 A useful feature of the `query` method is the ability to define new graph elements based on variable bindings of the match pattern. 
 Let's define a new relation between Marc's friends called 'acquaintance':
