@@ -49,14 +49,15 @@ The following tables contains an overview (GC = Graph Collection, G = Logical Gr
 
 | Operator        | Output    | Output description                                                    | Impl   |
 | :-------------- | :-------- | :-------------------------------------------------------------------- | :----: |
-| [Cypher](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#matching)          | GC        | Graphs that match a given Cypher graph pattern                         | Yes    |
+| [Cypher](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#matching)          | GC       | Graphs that match a given Cypher graph pattern                         | Yes    |
 | [Query](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#matching)           | GC       | Graphs that match a given Cypher-based GDL graph pattern               | Yes    |
 | [Selection](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#selection)      | GC       | Filter graphs based on their attached data (i.e. label, properties)    | Yes    |
 | [Distinct](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#distinct)        | GC       | Collection with no duplicate graphs                                    | Yes    |
-| SortBy                                                                                                   | GC        | Collection sorted by values of a given property key                    | No     |
-| [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)              | GC          | The first n arbitrary elements of the input collection                 | Yes    |
-| VerifyCollection                                                                                         | GC        | Graphs with dangling edges removed                                     | Yes    |
-| VerifyGraphsContainment                                                                                  | GC        | Collection with graph ids from graphs not in the collection removed    | Yes    |
+| SortBy                                                                                                   | GC       | Collection sorted by values of a given property key                    | No     |
+| TransactionalFSM                                                                                         | GC       | Collection of frequent subgraphs | Yes    |
+| [Limit](https://github.com/dbs-leipzig/gradoop/wiki/Unary-Graph-Collection-Operators#limit)              | GC       | The first n arbitrary elements of the input collection                 | Yes    |
+| VerifyCollection                                                                                         | GC       | Graphs with dangling edges removed                                     | Yes    |
+| VerifyGraphsContainment                                                                                  | GC       | Collection with graph ids from graphs not in the collection removed    | Yes    |
 
 #### [Binary graph collection operators](https://github.com/dbs-leipzig/gradoop/wiki/Binary-Graph-Collection-Operators) (two collections as input):
 
