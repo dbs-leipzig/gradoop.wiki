@@ -4,7 +4,7 @@
 
 ## Gradoop Quickstart
 
-To get started with gradoop, we will walk through the setup, and use some basic operators on an example graph. You can find the whole sourcecode of the quickstart [here](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-examples/src/main/java/org/gradoop/examples/quickstart/GradoopQuickstart.java).
+To get started with gradoop, we will walk through the setup, and use some basic operators on an example graph. You can find the whole sourcecode of the quickstart [here](https://github.com/dbs-leipzig/gradoop/blob/develop/gradoop-examples/gradoop-examples-operators/src/main/java/org/gradoop/examples/quickstart/QuickstartExample.java).
 
 ### Setup
 
