@@ -2,6 +2,7 @@
 * Changed Flink version to `1.9.3`
 * Temporal Pattern Matching using [Temporal-GDL](https://github.com/dbs-leipzig/gdl) added
 * Temporal verify operator added
+* More Gelly-based algorithms are available for `TemporalGraph`
 * Min and Max aggregations can now applied on date and datetime types
 * Duration aggregations have now an optional `unit` parameter to define a time unit (e.g., Minutes)
 * Indexed CSV Source/Sink added (also for temporal graphs)
