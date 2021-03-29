@@ -1,4 +1,21 @@
-### Version [0.5.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.1) (Current Stable)
+### Version [0.6.0](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.6.0) (Current Stable)
+* Changed Flink version to `1.9.3`
+* Temporal Pattern Matching using [Temporal-GDL](https://github.com/dbs-leipzig/gdl) added
+* Temporal verify operator added
+* Min and Max aggregations can now applied on date and datetime types
+* Duration aggregations have now an optional `unit` parameter to define a time unit (e.g., Minutes)
+* Indexed CSV Source/Sink added (also for temporal graphs)
+* Some bugfixes in MinimalCSVImporter
+
+### Version [0.5.2](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.2)
+* Improved testing and stability
+* Improved gdl error handling
+* Added basic vertex deduplication
+* Implemented distributed graph layouting
+* Moved capf into new repository [gradoop-capf](https://github.com/dbs-leipzig/gradoop-capf)
+* Improved temporal graph handling
+
+### Version [0.5.1](https://github.com/dbs-leipzig/gradoop/releases/tag/v0.5.1) 
  * `gradoop-temporal` module added
    * [Temporal Property Graph Model (TPGM)](https://dl.gi.de/bitstream/handle/20.500.12116/21797/C2-1.pdf) implementation
    * diff and snapshot operators for TPGM
