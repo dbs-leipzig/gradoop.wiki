@@ -1,26 +1,28 @@
 # Temporal Property Graph Model (TPGM)
 
 The temporal analysis of evolving graphs is an important requirement in many domains but hardly
-supported in current graph database and graph processing systems. We therefore have started with extending Gradoop for temporal graph analysis by adding time properties to vertices, edges and graphs and using them within graph operators. 
+supported in current graph databases and graph processing systems. We, therefore, have started with extending Gradoop for temporal graph analysis by adding time properties to vertices, edges, and graphs and using them within graph operators. 
 
 The key features of our model are:
 * Bi-temporal time dimension support
-* Backwards compatible to the most EPGM operators
-* Flexible time representation: can be empty, a timestamp or a time-interval
+* Backwards compatible with the most EPGM operators
+* Flexible time representation: can be empty, a timestamp, or a time-interval
 
 **See our publications**
 
+* [Exploration and Analysis of Temporal Property Graphs (Demo @ EDBT 2021)](https://edbt2021proceedings.github.io/docs/p178.pdf)
+* [Distributed temporal graph analytics with GRADOOP (VLDB Journal 2021)](https://link.springer.com/article/10.1007/s00778-021-00667-4)
 * [Evolution Analysis of Large Graphs with Gradoop (LEG @ ECML PKDD 2019)](https://dbs.uni-leipzig.de/file/LEGECML-PKDD_2019_paper_9.pdf)
 * [Temporal Graph Analysis using Gradoop (Workshop @ BTW 2019)](https://dbs.uni-leipzig.de/file/TemporalGraphAnalysisUsingGradoop-BTW2019.pdf)
 
 ## Data Model
 The data model is an extension of the EPGM data model. Each graph element (i.e., logical graph, vertex and edge) has two additional time intervals to enable **bi-temporal** time semantics. One interval represents the transaction time, i.e. the time the fact is current in the graph. It represents rollback information that is maintained by Gradoop. The other interval represents the valid time dimension (also referred to as application time) that represents the time when the information is valid in the real world. It represents historical information. Valid times are typically embedded within the context of the application before they enter Gradoop.
 
-[[/images/tpgm/tpgm-example.png|An example of an TPGM graph]]
+[[/images/tpgm/tpgm-example.png|An example of a TPGM graph]]
 
 ## Operators
 
-We added two new operators to the TPGM model that can be exclusively applied on a `TemporalGraph` instance: _Snapshot_ and _Difference_. Besides that, we extended some EPGM operators like _Transformation_, _Grouping_ and _Aggregation_ with additional features to enable different temporal analysis. 
+We added two new operators to the TPGM model that can be exclusively applied on a `TemporalGraph` instance: _Snapshot_ and _Difference_. Besides that, we extended some EPGM operators like _Transformation_, _Grouping_, and _Aggregation_ with additional features to enable different temporal analyses. 
 
 ### Snapshot
 
