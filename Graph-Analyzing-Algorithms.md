@@ -231,41 +231,38 @@ This class wrapps Gellys Single Source Shortest Path algorithm for directed weig
 The application of ``SingleSourceShortestPaths `` works as followed:
 
 ```java
-String graphString = "graph[" +
-      "(v0 {id:0, vertexValue:0.0d})" +
-      "(v1 {id:1, vertexValue:NULL})" +
-      "(v2 {id:2, vertexValue:NULL})" +
-      "(v3 {id:3, vertexValue:NULL})" +
-      "(v4 {id:4, vertexValue:NULL})" +
-      "(v0)-[e0 {edgeValue:2.0d}]->(v1)" +
-      "(v0)-[e1 {edgeValue:7.0d}]->(v2)" +
-      "(v0)-[e2 {edgeValue:6.0d}]->(v3)" +
-      "(v1)-[e3 {edgeValue:3.0d}]->(v2)" +
-      "(v1)-[e4 {edgeValue:6.0d}]->(v4)" +
-      "(v2)-[e5 {edgeValue:5.0d}]->(v4)" +
-      "(v3)-[e6 {edgeValue:1.0d}]->(v4)" +
-      "]";
+    // Load a graph
+    TemporalGraph graph = new TemporalCSVDataSource("path", config).getTemporalGraph();
 
-// load graph and get source vertex id
-LogicalGraph graph = getLoaderFromString(graphString).getLogicalGraphByVariable("graph");
-Vertex srcVertex = getLoaderFromString(graphString).getVertexByVariable("v0");
-GradoopId srcVertexId = srcVertex.getId();
+    // Add a weight to edges via transformation
+    graph = graph.transformEdges((e1, e2) -> {
+      e1.setProperty("weight", 1);
+      return e1;
+    });
 
-// apply algorithm
-String propertyKeyEdgeValue = "edgeValue";
-int maxIterations = 10;
-String propertyKeyVertexValue = "vertexValue";
-LogicalGraph resultGraph = graph.callForGraph(new SingleSourceShortestPaths(
-    srcVertexId, propertyKeyEdgeValue, maxIterations, propertyKeyVertexValue));
+    // Determine the Gradoop-Id of a SOURCE vertex for SSSP 
+    TemporalVertex v =
+      graph.getVertices()
+        .filter( ver -> ver.hasProperty("id"))
+        .filter( ver -> ver.getPropertyValue("id").getString().equals("470")).collect()
+        .get(0);
 
-/*
- vertices in resultGraph will be:
- (v0 {id:0, vertexValue:0.0d})
- (v1 {id:1, vertexValue:2.0d})
- (v2 {id:2, vertexValue:5.0d})
- (v3 {id:3, vertexValue:6.0d})
- (v4 {id:4, vertexValue:7.0d})
-*/
+    // Apply SSSP, the result is again a temporal graph
+    graph = graph
+      .callForGraph(
+        new SingleSourceShortestPaths<>(
+          // The source vertex id
+          v.getId(),
+          // The name of the weiht property of the edges
+          "weight", 
+          // The number of iterations
+          20, 
+          // The property value, where the distance is stored in the result
+          "distance"));
+
+    // Print the vertices
+    graph.getVertices().print();
+  }
 ```
 
 ***
