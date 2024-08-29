@@ -3,6 +3,18 @@
 The temporal analysis of evolving graphs is an important requirement in many domains but hardly
 supported in current graph databases and graph processing systems. We, therefore, have started with extending Gradoop for temporal graph analysis by adding time properties to vertices, edges, and graphs and using them within graph operators. 
 
+See the following sections:
+* [Data Model](#model)
+* [Temporal Analytical Operators](#operators)
+  * [Snapshot](#snapshot)
+  * [Difference](#difference)
+  * [Transformation](#transformation)
+  * [Aggregation](#aggregation)
+  * [Temporal Pattern Matching](#pattern)
+* [Data Sources and Sinks](#sources)
+* [EPGM Compatiblity](#epgm)
+* [Example Workflow](#example)
+
 The key features of our model are:
 * Bi-temporal time dimension support
 * Backwards compatible with the most EPGM operators
@@ -15,16 +27,16 @@ The key features of our model are:
 * [Evolution Analysis of Large Graphs with Gradoop (LEG @ ECML PKDD 2019)](https://dbs.uni-leipzig.de/file/LEGECML-PKDD_2019_paper_9.pdf)
 * [Temporal Graph Analysis using Gradoop (Workshop @ BTW 2019)](https://dbs.uni-leipzig.de/file/TemporalGraphAnalysisUsingGradoop-BTW2019.pdf)
 
-## Data Model
+## <a name="model"></a>Data Model
 The data model is an extension of the EPGM data model. Each graph element (i.e., logical graph, vertex and edge) has two additional time intervals to enable **bi-temporal** time semantics. One interval represents the transaction time, i.e. the time the fact is current in the graph. It represents rollback information that is maintained by Gradoop. The other interval represents the valid time dimension (also referred to as application time) that represents the time when the information is valid in the real world. It represents historical information. Valid times are typically embedded within the context of the application before they enter Gradoop.
 
 [[/images/tpgm/tpgm-example.png|An example of a TPGM graph]]
 
-## Operators
+## <a name="operators"></a>Operators
 
 We added two new operators to the TPGM model that can be exclusively applied on a `TemporalGraph` instance: _Snapshot_ and _Difference_. Besides that, we extended some EPGM operators like _Transformation_, _Grouping_, and _Aggregation_ with additional features to enable different temporal analyses. 
 
-### Snapshot
+### <a name="snapshot"></a>Snapshot
 
 The TPGM snapshot operator allows one to retrieve a valid snapshot of the whole temporal graph
 either at a specific point in time or a subgraph that is valid during a given time range by 
@@ -49,7 +61,7 @@ TemporalGraph historicalGraph = temporalGraph
       .snapshot(new AsOf(queryTimestamp));
 ```
 
-### Difference
+### <a name="difference"></a>Difference
 
 The evolution of graphs over time can be represented by the difference of two graph snapshots,
 i.e., by a difference graph that is the union of both snapshots where each graph element is 
@@ -82,7 +94,7 @@ TemporalGraph differenceGraph = temporalGraph
       .diff(new AsOf(firstQueryTimestamp), new AsOf(secondQueryTimestamp));
 ```
 
-### Transformation
+### <a name="transformation"></a>Transformation
 
 The transform operator defines a structure-preserving modification of graph, vertex and
 edge data. User-defined transformation functions can be applied to a temporal graph, which results 
@@ -119,7 +131,7 @@ temporalGraph = temporalGraph.transform(
 );
 ```
 
-### Grouping
+### <a name="grouping"></a>Time-dependent Graph Grouping
 
 A structural grouping of vertices and edges is an important task in temporal graph analytics. 
 Since temporal graphs can become very large, a condensation can facilitate deeper insights about 
@@ -154,7 +166,7 @@ TemporalGraph groupedGraph = temporalGraph.groupBy(
 );
 ```
 
-### Aggregation
+### <a name="aggregation"></a>Aggregation
 
 The aggregation operator is used to reduce some kind of information that is contained in a graph 
 down to a single value by given aggregations. The operator can be called by the `aggregate()` 
@@ -166,9 +178,13 @@ require a string denoting the name of the property or label they are being appli
 The temporal extension of the aggregation operator introduces new aggregation functions, that are 
 listed under [Temporal Aggregations](#TemporalAggregations).
 
+### <a name="pattern"></a>Temporal Graph Pattern Matching
+
+tbd.
+
 ## <a name="TemporalPredicates">Temporal Predicates
 
-The following temporal predicates are available for snapshot and difference operator.
+The following temporal predicates are available for [Snapshot](#snapshot) and [Difference](#difference) operators.
 
 The placeholder named `queryTimestamp`, `queryFrom` and `queryTo` has to be specified as arguments by the user. 
 
@@ -187,7 +203,7 @@ Name | Description | Predicate
 
 ## <a name="TemporalAggregations"></a>Temporal Aggregations
 
-The following aggregations are available for temporal grouping and aggregation. The two available
+The following aggregations are available for [Teime-dependent Grouping](#grouping) and [Aggregation](#aggregation). The two available
 time dimensions `TRANSACTION_TIME` and `VALID_TIME` can be specified by the usage of the enum called `TimeDimension`. To specify the beginning or end of an interval of a time dimension, the enum `TimeDimension.Field` can be used.
 
 Function | Description | Input
@@ -202,14 +218,15 @@ Function | Description | Input
 `AverageVertexDuration` | Calculate the average duration of vertices of a specified time dimension. Time intervals with either the start or end time set to the respective default value will be ignored. | Same as `AverageDuration`
 `AverageEdgeDuration` | Calculate the average duration of edges of a specified time dimension. Time intervals with either the start or end time set to the respective default value will be ignored. | Same as `AverageDuration`
 
-## Sources and Sinks
+## <a name="sources"></a> Data Sources and Sinks for Temporal Property Graphs
 
-The TPGM provides a source (`TemporalCSVDataSource`) and sink (`TemporalCSVDataSink`) to read or write temporal graph data. Both working the 
-same way as [CSVDataSource](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSources#csvdatasource)
-and [CSVDataSource](https://github.com/dbs-leipzig/gradoop/wiki/Gradoop-DataSinks#CSVDataSink)
-except that four `long` values are attached to each graph element additionally holding the bitemporal time attributes.
+The TPGM provides several data sources and sinks to read and persist a TPGM graph to a file system, e.g., HDFS.
 
-The following is an example line of an edge.csv file written by a temporal data sink:
+Data Sources: [TemporalCSVDataSource](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/csv/TemporalCSVDataSource.html), [TemporalIndexedCSVDataSource](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/csv/indexed/TemporalIndexedCSVDataSource.html), [TemporalParquetDataSource](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/parquet/plain/TemporalParquetDataSource.html), [TemporalParquetProtobufDataSource](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/parquet/protobuf/TemporalParquetProtobufDataSource.html)
+
+Data Sinks: [TemporalCSVDataSink](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/csv/TemporalCSVDataSink.html), [TemporalIndexedCSVDataSink](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/csv/indexed/TemporalIndexedCSVDataSink.html), [TemporalParquetDataSink](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/parquet/plain/TemporalParquetDataSink.html), [TemporalParquetProtobufDataSink](https://dbs-leipzig.github.io/gradoop/apidocs/org/gradoop/temporal/io/impl/parquet/protobuf/TemporalParquetProtobufDataSink.html)
+
+The following is an example line of an edge.csv file written by the temporal csv data sink:
 
 ```csv
 5d777236ed08fd369d717ab2;[5d777162ed08fd369d6f2cd5];5d7771d5ed08fd369d6f77d7;5d7771bded08fd369d6f63c0;Owner;;(1568108898709,9223372036854775807),(-9223372036854775808,9223372036854775807)
@@ -221,12 +238,14 @@ with the respective signature:
 EdgeId;[GraphId(s)];SourceVertexId;TargetVertexId;Label;Properties;(tx-from,tx-to),(val-from,val-to)
 ```
 
-## Compatiblity with EPGM
+## <a name="epgm"></a>Compatiblity with EPGM
 
 The TPGM is mainly compatible to all operators of the EPGM, i.e., an operator like Subgraph can be
 easily applied on a `TemporalGraph` instance.
 
-## Example workflow
+If you want to use EPGM operators that are not available on a TPGM graph, just call the `.toLogicalGraph()` or `.toLogicalGraphCollection()` function.
+
+## <a name="example"></a>Example workflow
 
 Below we provided an exemplary workflow of a typical temporal graph analysis.
 
