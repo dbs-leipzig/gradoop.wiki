@@ -180,7 +180,25 @@ listed under [Temporal Aggregations](#TemporalAggregations).
 
 ### <a name="pattern"></a>Temporal Graph Pattern Matching
 
-tbd.
+Gradoop uses the **Temporal-GDL** as pattern matching language. [Temporal-GDL](https://github.com/dbs-leipzig/gdl) is a fork of the _Graph Definition Language (GDL)_ of [s1ck](https://github.com/s1ck/gdl) and extends it with several temporal constraints to support bitemporal property graphs. In Gradoop, you can use it by calling the `.temporalQuery()` function on your temporal graph.
+
+Please see the respective repo for further information: [Temporal-GDL](https://github.com/dbs-leipzig/gdl).
+
+** Example usage **
+
+```java
+TemporalGraph matchResult = myTemporalGraph
+      // Pattern matching
+      .temporalQuery("MATCH (v1:Station {cellId: 2883})-[t1:Trip]->(v2:Station)-[t2:Trip]->(v3:Station) " +
+        "WHERE v2.id != v1.id " +
+        "AND v2.id != v3.id " +
+        "AND v3.id != v1.id " +
+        "AND t1.val.precedes(t2.val) " +
+        "AND t1.val.lengthAtLeast(Minutes(30)) " +
+        "AND t2.val.lengthAtLeast(Minutes(30))")
+      // Reduce collection to graph
+      .reduce(new ReduceCombination<>())
+``` 
 
 ## <a name="TemporalPredicates">Temporal Predicates
 
